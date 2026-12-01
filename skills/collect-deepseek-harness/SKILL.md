@@ -13,7 +13,7 @@ description: 收集 DeepSeek Harness（DeepSeek）的资料时使用：DeepSeek 
 | --- | --- |
 | 优先级 | P0（见 `skills/collect-sources/references/tracking.md`） |
 | 产品目录 | `content/zh-cn/docs/deepseek-harness/`（2026-12-01 建立） |
-| 最后收集日期 | 2026-12-01（第一批，见下面「收集进度」） |
+| 最后收集日期 | 2026-12-01（第一、二批，见下面「收集进度」） |
 
 ## 背景
 
@@ -49,13 +49,19 @@ description: 收集 DeepSeek Harness（DeepSeek）的资料时使用：DeepSeek 
 
 第一批（2026-12-01）已收：仓库 README、SAFETY、`docs/architecture`、`docs/agent-lifecycle`、`docs/subsystems/README`（子系统总览）；0.1.2、0.1.5、0.1.7、0.2.0、0.2.1、0.2.2 六个系列的 rc.1 版本说明；V4.1 Flash 1017 公告；superagent 的 README、000-philosophy、007-architecture；DeepTech、Laser Lloyd、DeepInfra 三篇；industry 两篇（ProductCompass、Composio V4 Flash）。
 
-下一批待收（按优先级，新会话接着做）：
+第二批（2026-12-01，用户要求在同一会话继续）已收：
 
-1. `docs/subsystems/` 下与 harness 设计直接相关的子系统文档（都有 `.zh.md` 中文版）：`system-prompt`、`tools`、`compaction`、`subagent`、`agent-team`、`approval`、`permission-presets`、`sandbox`、`skills`、`extensions`、`mcp`、`claude-code-mods`、`goal`、`plan`、`workflow`、`ptc-runtime`。另有 `docs/tool-catalog.md`、`docs/tool-execution-pipeline.md`、`docs/capability-seams.md` 可评估。
-2. 用户指南 `docs/user/guide/` 中讲功能而非操作细节的：`plugin-market`、`python-sdk`、`schedule`、`github-review`、`mcp-memory`、`public-deployments`；`providers`、`network-proxy`、`desktop-uninstall-cleanup` 属操作细节，默认不收。
-3. superagent 其余设计文档 `docs/001-domain` 到 `006-deployment`、`008-cookbook`，以及 `SETUP.md`。
-4. 0.2.3 系列出 rc.1 后收其汇总说明。
-5. 本轮取不到全文、待用户决定的：The New Stack、DataCamp 教程与对比（站点 403，Wayback 抓取未获权限）、VentureBeat（429）、CSDN（521）、知乎两篇（403）、SCMP 四篇（付费墙）。
+- `docs/subsystems/` 16 篇：`system-prompt`、`tools`、`compaction`、`subagent`、`agent-team`、`approval`、`permission-presets`、`sandbox`、`skills`、`extensions`、`mcp`、`claude-code-mods`（文档站无此页）、`goal`、`plan`、`workflow`、`ptc-runtime`。
+- `docs/tool-execution-pipeline`、`docs/capability-seams`。
+- 用户指南 5 篇：`plugin-market`、`python-sdk`、`schedule`、`github-review`、`mcp-memory`。`public-deployments`（反向代理部署）、`providers`、`network-proxy`、`desktop-uninstall-cleanup` 属操作细节，未收。
+- superagent 设计文档 001–006、008（全部待翻译）；`SETUP.md` 是安装步骤，按边缘资料未收。
+
+以后待收：
+
+1. 0.2.3 系列出 rc.1 后收其汇总说明；之后每个新系列的 rc.1 同样处理。
+2. 已收仓库文档的原文更新：重新取文件最后提交日期，与 `updatedAt` 中的提交号对比，有变化按 source-page.md「原文更新」处理。
+3. 其余子系统文档（`session`、`llm-streaming`、`lsp`、`worktrees`、`forge`、`computer-use`、`browser-use`、`jobs`、`webhook` 等）和 `docs/tool-catalog.md`（约 12 万字符的工具清单）按分析需要再评估。
+4. 本轮取不到全文、待用户决定的：The New Stack、DataCamp 教程与对比（站点 403，Wayback 抓取未获权限）、VentureBeat（429）、CSDN（521）、知乎两篇（403）、SCMP 四篇（付费墙）。
 
 ## 媒体与社区检索
 
