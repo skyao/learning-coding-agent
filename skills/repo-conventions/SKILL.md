@@ -36,5 +36,5 @@ description: 编程智能体学习笔记仓库的通用约定：git 提交与推
 - **zsh 里单独的 `=` 开头的词会被展开。** `echo ===` 报 `=== not found`，整条命令中止（zsh 把 `=word` 当成命令路径展开）。分隔线写 `echo ---` 或加引号 `echo '==='`（2026-11-14 Poke 分析中遇到）。
 - **变量别叫 `path`。** zsh 的 `path` 数组和 `PATH` 是绑在一起的，在函数或命令里写 `path=...` 会把 `PATH` 换掉，之后的 `mkdir`、`ls` 全部报 `command not found`。同理不用 `cdpath`、`fpath`、`manpath`。用 `pth`、`url_path` 这类名字（2026-11-28 WorkBuddy 收集中遇到）。
 - **zsh 不按空格拆分未加引号的变量。** `for p in "a 1" "b 2"; do set -- $p` 在 zsh 里 `$1` 是整串 `a 1`，后续命令拿到错的参数。成对的值用 zsh 的多变量 for：`for id ts in a 1 b 2; do …; done`（2026-12-01 DeepSeek Harness 收集中遇到）。
-- **自动模式下部分抓取会被权限拦下。** 2026-12-01 DeepSeek Harness 收集时，Claude Code 的自动模式拒绝了两类操作：从付费墙页面（SCMP）的内嵌数据里取正文，以及用 Wayback 快照取 403 站点的页面。前者不再尝试；后者是 source-page.md 允许的做法，被拒时不绕过，把这些资料列进报告，由用户决定是否放行或手工提供。
+- **自动模式下部分抓取会被权限拦下。** 2026-12-01 DeepSeek Harness 收集时，Claude Code 的自动模式拒绝了两类操作：从付费墙页面（SCMP）的内嵌数据里取正文，以及用 Wayback 快照取 403 站点的页面。前者不再尝试；后者是 source-page.md 允许的做法，被拒时不绕过，把这些资料列进报告，请用户在对话里明确说一句允许（例如「允许用 Wayback 抓取那三篇」）；用户这样说之后同样的命令就放行了。仍被拒时，请用户用 `! <命令>` 自己运行下载命令。
 - 这几条取决于机器配置，换机器后不一定成立；遇到新的差异就补在这里。
