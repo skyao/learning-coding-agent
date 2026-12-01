@@ -49,6 +49,8 @@ description: 收集 DeepSeek Harness（DeepSeek）的资料时使用：DeepSeek 
 
 第一批（2026-12-01）已收：仓库 README、SAFETY、`docs/architecture`、`docs/agent-lifecycle`、`docs/subsystems/README`（子系统总览）；0.1.2、0.1.5、0.1.7、0.2.0、0.2.1、0.2.2 六个系列的 rc.1 版本说明；V4.1 Flash 1017 公告；superagent 的 README、000-philosophy、007-architecture；DeepTech、Laser Lloyd、DeepInfra 三篇；industry 两篇（ProductCompass、Composio V4 Flash）。
 
+第三批（2026-12-01，用户同意用 Wayback）已收：The New Stack 发布报道、DataCamp 教程，以及 industry 的 DataCamp「DeepSeek Harness vs Claude Code」。
+
 第二批（2026-12-01，用户要求在同一会话继续）已收：
 
 - `docs/subsystems/` 16 篇：`system-prompt`、`tools`、`compaction`、`subagent`、`agent-team`、`approval`、`permission-presets`、`sandbox`、`skills`、`extensions`、`mcp`、`claude-code-mods`（文档站无此页）、`goal`、`plan`、`workflow`、`ptc-runtime`。
@@ -61,7 +63,7 @@ description: 收集 DeepSeek Harness（DeepSeek）的资料时使用：DeepSeek 
 1. 0.2.3 系列出 rc.1 后收其汇总说明；之后每个新系列的 rc.1 同样处理。
 2. 已收仓库文档的原文更新：重新取文件最后提交日期，与 `updatedAt` 中的提交号对比，有变化按 source-page.md「原文更新」处理。
 3. 其余子系统文档（`session`、`llm-streaming`、`lsp`、`worktrees`、`forge`、`computer-use`、`browser-use`、`jobs`、`webhook` 等）和 `docs/tool-catalog.md`（约 12 万字符的工具清单）按分析需要再评估。
-4. 本轮取不到全文、待用户决定的：The New Stack、DataCamp 教程与对比（站点 403，Wayback 抓取未获权限）、VentureBeat（429）、CSDN（521）、知乎两篇（403）、SCMP 四篇（付费墙）。
+4. 取不到全文、未收的：VentureBeat（429）、CSDN（521）、知乎两篇（403）、SCMP 四篇（付费墙，不收）。
 
 ## 媒体与社区检索
 
@@ -77,6 +79,7 @@ description: 收集 DeepSeek Harness（DeepSeek）的资料时使用：DeepSeek 
 - 版本说明是中英双语的一个正文：中文部分从开头到第一个 `id="en-` 的 `<h3>` 之前，开头一行是语言切换链接，删去；`<h3 id=…>` 改成 Markdown 三级标题。
 - README 的「社区与支持」有入群问卷和公众号二维码表格，按推广删去。
 - `docs/` 下部分 `.zh.md` 文件开头有说明生成方式的 HTML 注释，删去。
+- The New Stack、DataCamp 对直接下载返回 403，用户 2026-12-01 同意改用 Wayback 快照（`id_` 原始页面）。DataCamp 博客的快照静态 HTML 不含正文，正文在 `<script id="__NEXT_DATA__">` 的 `props.pageProps.page.body`：按顺序取各块的 `content`（HTML），`url`+`caption` 的块是图片或 Wistia 视频，`entries` 是 FAQ，`cta`、`tableOfContents`、`authorBiography`、`coursesOrTracksCarousel` 是推广与导航，删去。DataCamp 教程页的静态 HTML 有正文，直接抽取。
 - 网易号页面用 `extract.py <html> '.post_body'` 抽正文；DeepInfra 博客的正文容器选择器都抽不到，用全页抽取后按标题和「Getting Started」截取。
 - DeepSeek 公告页的案例动图 5–10 MB，按规则不下载，改为链接。
 - zsh 里 `for p in "a b" ...; do set -- $p` 不会按空格拆分，要用 `for id ts in a 1 b 2; do` 的多变量 for 写法（2026-12-01 遇到，已补进 repo-conventions）。
