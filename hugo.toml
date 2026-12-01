@@ -17,6 +17,10 @@ enableGitInfo = false
 # disableKinds = ["taxonomy", "taxonomyTerm"]
 
 # You can add your own taxonomies
+
+# 资料目录中的 original.md 是原文存档，只供收集与翻译 agent 读写，不生成页面
+ignoreFiles = ['original\.md$']
+
 [taxonomies]
 tag = "tags"
 category = "categories"
