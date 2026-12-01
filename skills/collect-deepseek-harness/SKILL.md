@@ -29,7 +29,7 @@ description: 收集 DeepSeek Harness（DeepSeek）的资料时使用：DeepSeek 
 ## 收录范围
 
 - 收：官方仓库 README 与文档、发布说明、DeepSeek 官方公告中讲 dsh 的部分、dsh-superagent 的仓库与设计文档、专门写 dsh 的报道与实测。
-- DeepSeek 模型发布：只收明确讲 dsh 或在 dsh 中使用方式的部分。V4.1 Flash 1017 公告（写明针对 Harness 优化、要求 0.2.1-rc.1 以上）已收；V4-Pro 正式版（news260813）、V4-Flash-Vision-Exp（news260821）只在基准脚注里写「使用 DeepSeek Harness 极简模式作为框架测试」，按「顺带一句」处理，未收，已报告用户。
+- DeepSeek 模型发布：只收明确讲 dsh 或在 dsh 中使用方式的部分。V4.1 Flash 1017 公告（写明针对 Harness 优化、要求 0.2.1-rc.1 以上）已收；V4-Pro 正式版（news260813）、V4-Flash-Vision-Exp（news260821）只在基准脚注里写「使用 DeepSeek Harness 极简模式作为框架测试」，按「顺带一句」处理，不收（用户 2026-12-01 确认）。以后的模型公告同样处理：只在基准脚注或示例里提到 Harness 的不收，正文写明针对 Harness 优化或在 Harness 中的用法变化的才收。
 - 源代码不存档，见 tracking.md 的「开源产品」。仓库内面向贡献者的 `AGENTS.md`、`CLAUDE.md`、`.agents/notes/`（500 多篇内部笔记）、`docs/upgrade-guide/`、`docs/persistence-changes/`、`snapshots/` 不收。
 - 法律文档按 tracking.md 不收。
 
