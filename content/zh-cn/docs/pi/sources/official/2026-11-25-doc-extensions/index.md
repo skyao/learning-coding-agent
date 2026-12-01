@@ -1,0 +1,26 @@
+---
+title: "Pi 文档：扩展"
+linkTitle: "扩展"
+date: 2026-11-25
+originalTitle: "Extensions"
+sourceUrl: "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/extensions.md"
+altUrls: ["https://docs.pi.dev/latest/extensions"]
+author: "Pi 团队"
+publisher: "Earendil"
+language: en
+fidelity: 全文
+translation: 待翻译
+collectedAt: 2026-12-01
+tags: [扩展机制]
+products: [pi]
+updatedAt: "提交 6906528da0（2026-11-25）"
+dateNote: "仓库文档不标发布日期，date 取该文件最后一次提交的日期。"
+---
+
+{{< source-info >}}
+
+**收录说明**：经 GitHub API 下载仓库 packages/coding-agent/docs/extensions.md；文档站 docs.pi.dev/latest/extensions 由此生成。相对链接改为 GitHub 绝对地址；多个一级标题降为二级，其余标题相应降级。原文存为 original.md。待翻译。
+
+**内容摘要**：扩展（Extensions）是 TypeScript 模块，可订阅生命周期事件、注册 LLM 可调用的自定义工具、添加命令、快捷键和 flag、通过 `ctx.ui` 与用户交互，并注册模型提供商、虚拟模型和 MCP 服务器。扩展运行在 Pi 进程内、拥有相同的操作系统权限，可读取提示、工具调用、文件、凭据和会话历史，因此只应加载可信来源；放在 `~/.pi/agent/extensions/` 或 `.pi/extensions/` 可自动发现并用 `/reload` 热重载，项目级扩展需项目被信任后才加载。文档按顺序给出：导入包（`@earendil-works/pi-coding-agent`、`pi-ai`、`pi-tui`、`typebox` 等）、写法（默认导出接收 `ExtensionAPI` 的工厂函数，经 jiti 加载故无需编译）、事件（输入、会话、agent、turn、tool_call/tool_result、provider 请求等）、`ExtensionContext` 和 `ExtensionAPI` 方法、自定义工具与渲染、工具暴露方式（`direct`、`model-only`、`codemode`、`deferred`、`hidden`）、嵌套工具调用、MCP 服务器、自定义 UI。另列出各模式下的行为（`tui`、`rpc`、`json`、`print`）、错误处理规则（如 `tool_call` 出错会阻止该工具）以及 `examples/extensions/` 下的示例索引。
+
+**保留理由**：已收资料中最全的 Pi 扩展 API 参考，是「Pi 靠扩展而非内置功能实现权限闸门、计划模式、自定义压缩等」这一设计取向的具体技术依据。

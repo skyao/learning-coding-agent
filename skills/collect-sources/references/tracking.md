@@ -69,7 +69,7 @@ OpenCode、DeepSeek Harness、Pi 是开源项目，官方资料多在代码仓�
 | P0 | cursor | Cursor | Anysphere（据报道 2026 年被 SpaceX 收购） | `skills/collect-cursor/SKILL.md` |
 | P0 | opencode | OpenCode | 开源项目（据报道由 Anomaly 维护） | `skills/collect-opencode/SKILL.md` |
 | P0 | deepseek-harness | DeepSeek Harness（dsh，含 dsh-superagent） | DeepSeek | `skills/collect-deepseek-harness/SKILL.md` |
-| P0 | pi | Pi | 开源项目（Mario Zechner，2026-04 起随作者加入 Earendil） | `skills/collect-pi/SKILL.md` |
+| P0 | pi | Pi | Earendil（2026-04-08 收购，作者 Mario Zechner 加入；MIT 开源） | `skills/collect-pi/SKILL.md` |
 | P1 | antigravity | Google Antigravity（含已并入的 Gemini CLI 与 Jules） | Google | `skills/collect-antigravity/SKILL.md` |
 
 厂商一栏的归属信息来自 2026-12-01 的检索摘要，首轮收集时按官方资料核实后更新。

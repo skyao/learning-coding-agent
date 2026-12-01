@@ -1,6 +1,6 @@
 ---
 name: collect-pi
-description: 收集 Pi（开源项目（Mario Zechner，2026-04 起随作者加入 Earendil））的资料时使用：Pi 的官方渠道、抓取方法、收录范围与已知问题。与 collect-sources 配合使用，通用流程与页面规则见 collect-sources。
+description: 收集 Pi（开源编程智能体，作者 Mario Zechner，2026-04 起由 Earendil 维护）的资料时使用：Pi 的官方渠道、抓取方法、收录范围、收集进度与已知问题。与 collect-sources 配合使用，通用流程与页面规则见 collect-sources。
 ---
 
 # 收集 Pi 资料
@@ -13,46 +13,89 @@ description: 收集 Pi（开源项目（Mario Zechner，2026-04 起随作者加�
 | --- | --- |
 | 优先级 | P0（见 `skills/collect-sources/references/tracking.md`） |
 | 产品目录 | `content/zh-cn/docs/pi/`（2026-12-01 建立） |
-| 最后收集日期 | —（尚未收集） |
+| 最后收集日期 | 2026-12-01（第一批，见下面「收集进度」） |
 
 ## 背景
 
-以下内容来自 2026-12-01 选品时的检索摘要，多为二手资料，首轮收集时按官方资料核实并改写。
+2026-12-01 首轮收集时按官方资料核实：
 
-- 极简的终端编程智能体，只内置 read、write、edit、bash 四个工具，系统提示词与上下文尽量精简，功能靠扩展添加。
-- monorepo pi-mono 中还有统一 LLM API（pi-ai）、agent 运行时、终端 UI 库和 Slack 桥接 pi-mom。OpenClaw 基于 Pi 的组件构建（OpenClaw 在 learning-personal-agent 中判定不收）。
-- 据 2026-12-01 的检索摘要：2026-04 作者加入 Earendil（Armin Ronacher 联合创办），代码迁到 `github.com/earendil-works/pi`，npm 包从 `@mariozechner/pi-coding-agent` 改为 `@earendil-works/pi-coding-agent`；0.99 加入 MCP，2026-10-01 发布 1.0。这些日期与版本待官方核实。
+- 仓库 `github.com/earendil-works/pi`（MIT），2025-08-09 创建，描述「AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI」；旧地址 `github.com/badlogic/pi-mono` 重定向到这里。默认分支 `main`。
+- 2026-04-08 Earendil（Armin Ronacher 与 Colin Daymond Hanna 2025 年创办的公益公司）宣布收购 Pi，Mario Zechner 加入 Earendil；同日发布 Lefos。2026-05-07 pi.dev 博客宣布迁到 `earendil-works` 组织，npm 包改为 `@earendil-works/*`，0.74.0 是新包名下的第一个版本（旧包最后一版 0.73.1）。
+- 0.99.0（2026-09-29）加入 Codemode 与 MCP；1.0.0 于 2026-10-01 发布，同日发布实验性框架 Pi Durable。收集时最新版本 1.7.0（2026-11-27）。
+- monorepo 的 `packages/` 有 agent、ai、chord、codemode、coding-agent、durable、env、evals、mcp、schema、telemetry、tui；`apps/` 下是 p2、p3 等新产品的开发文档。
+- OpenClaw 的 agent 运行时用的是 Pi（Armin 2026-01-31 博客、Syntax #976 都讲到）；OpenClaw 本身在 learning-personal-agent 中判定不收。
 - 用户之后会安装试用，届时有实测记录。
 
 ## 收录范围
 
-- 收：仓库 README 与文档、按大版本的发布说明、作者博客中讲 Pi 设计的文章（作者是厂商一方，归 official）、Earendil 的相关公告、专门写 Pi 的报道与实测。
+- 收：仓库 README、`packages/coding-agent/docs/` 中讲设计与机制的文档、大版本的发布说明、作者博客中讲 Pi 的文章、Earendil 博客中讲 Pi 的文章与 RFC、pi.dev 的博客文章与首页、专门写 Pi 的报道与实测、有官方文字稿的播客与演讲。
+- 作者与维护方的归类：Mario Zechner 的博客一律归 official（作者即维护者）；Armin Ronacher 的博客，2026-04-08 收购之后的归 official，之前（如 2026-01-31「Pi: The Minimal Agent Within OpenClaw」）作者还是用户，归 community。维护者上别人的播客、会议演讲，按发布方归 community。
 - 讲 OpenClaw 的资料：只收讲 OpenClaw 如何基于 Pi 构建的部分；只讲 OpenClaw 产品本身的不收。
-- 「Pi」是常见词（Inflection 的 Pi 聊天机器人、树莓派等），检索时要带 coding agent、Mario Zechner、Earendil 或 pi-mono。
-- 源代码不存档，见 tracking.md 的「开源产品」。
-- 法律文档按 tracking.md 不收。
+- Earendil 博客中与 Pi 无关的不收：`invitation`、`the-high-ground`、`measuring-code-sloppiness`。`system-theme`（Pi 终端配色的实现）与 agent 无关，`there-are-many-agent-harnesses-but-this-one-is-mine`（非工程师用 Pi 处理邮件等日常事务）不涉及编程，第一批未收。
+- 「Pi」是常见词（Inflection 的 Pi 聊天机器人、树莓派、Pi Network 等），检索时要带 coding agent、Mario Zechner、Earendil 或 pi-mono。
+- 源代码不存档，见 tracking.md 的「开源产品」。仓库内面向贡献者的 `AGENTS.md`、`.pi/prompts`、`.pi/skills`，`apps/p2`、`apps/p3`、`packages/chord` 下的开发笔记、评审记录、切片设计（几百篇，多是内部过程文档）不收。
+- 法律文档（pi.dev/privacy、pi.dev/terms）按 tracking.md 不收。
 
 ## 官方渠道
 
-首轮收集时逐个确认地址与抓取方法，把「首轮确认」换成实际做法。
-
 | 渠道 | 地址 | 内容 | 抓取方法 |
 | --- | --- | --- | --- |
-| 代码仓库 | `github.com/earendil-works/pi`（旧仓库 `github.com/badlogic/pi-mono`） | README、文档、Releases | 首轮确认 |
-| 作者博客 | `mariozechner.at` | 设计说明 | 首轮确认 |
-| Earendil | `earendil.com`（首轮核实） | 公司公告 | 首轮确认 |
+| 代码仓库 | `github.com/earendil-works/pi` | 根目录 README、`packages/coding-agent/docs/`（约 40 篇） | `gh api repos/earendil-works/pi/contents/<path> --jq .content \| base64 -d`；最后提交用 `gh api "repos/earendil-works/pi/commits?path=<path>&per_page=1"` |
+| 文档站 | `docs.pi.dev/latest/<名称>` | 由仓库 `packages/coding-agent/docs/<名称>.md` 生成 | 直接取仓库文件，文档站地址填 `altUrls` |
+| GitHub Releases | `github.com/earendil-works/pi/releases` | 每个版本一条，正式版，无预发布 | `gh api repos/earendil-works/pi/releases/tags/<tag> --jq .body`；`pi.dev/changelog/releases/<版本>` 内容相同，填 `altUrls` |
+| 更新日志 | `packages/coding-agent/CHANGELOG.md`（约 75 万字符，近 300 个版本） | 与 Releases 相同 | 只作核对，不整篇收 |
+| pi.dev | `pi.dev`、`pi.dev/news/YYYY/M/D/<slug>` | 首页、博客 | 首页用 `extract.py <html> 'div.page-shell--home'`；`pi.dev/news` 列表由脚本渲染，静态 HTML 和 `news.xml` 都只有版本说明，博客文章靠 Wayback CDX（`/cdx/search/cdx?url=pi.dev/news/*`）查到，2026-12-01 只有一篇 |
+| Earendil 博客 | `earendil.com/posts/<slug>/` | 信件体文章 | 列表在 `earendil.com/posts/`，RSS `posts/feed.rss` 只含最近 10 篇；直接下载后 `extract.py` |
+| Earendil RFC | `rfc.earendil.com/<编号>/` | 公开设计提案，`/keyword/pi` 列出 Pi 相关的 | 直接下载后 `extract.py` |
+| 作者博客 | `mariozechner.at/posts/<日期-slug>/` | 设计说明 | 直接下载后 `extract.py`；列表在首页 |
+| Armin 博客 | `lucumr.pocoo.org/YYYY/M/D/<slug>/` | 地址后加 `.md` 可取 Markdown 原文 | 直接下载 `.md` |
+
+## 收集进度
+
+第一批（2026-12-01）已收 43 篇，全部待翻译：
+
+- 仓库：根目录 README；`docs/` 14 篇：`how-pi-works`、`compaction`、`extensions`（约 2 万词）、`mcp`、`codemode`、`skills`、`security`、`sessions`、`packages`、`sdk`、`rpc`、`containerization`、`prompt-templates`、`virtual-models`。
+- 发布说明：v0.99.0（MCP 与 Codemode）、v1.0.0。
+- Earendil 博客 10 篇：收购公告、公告回顾、Prompt Caching In Agents、Pi Minimal and Performant、How Compaction Works in Pi、What is a Harness、You Said No MCP、Pi 1.0、Pi Durable、Pi Durable on Cloudflare；`session-portability`（主要以 Codex 为例讨论推理 API 的会话可迁移性）放在 industry/official。
+- RFC 0015（许可策略）、RFC 0038（数据统计，取代 RFC 0019）。
+- pi.dev：首页、「Pi Has a New Home at Earendil」。
+- 作者博客：2025-11-30「What I learned building an opinionated and minimal coding agent」、2026-04-08「I've sold out」；Armin 2026-04-08「Mario and Earendil」。
+- community：Armin「Pi: The Minimal Agent Within OpenClaw」、Glukhov 评测、Syntax #976 文字稿、AI Engineer Europe 2026 演讲文字稿、The Weekly Dev's Brew 第 19 期文字稿。
+- industry/community：Databricks 内部编码基准（Claude Code、Codex、Pi）、heyuan110 的 pi 对 Claude Code 实测、Composio 的 Pi 对 OpenCode。
+
+以后待收：
+
+1. 1.x 各小版本（1.1.0–1.7.0，部分说明很长，1.5.1 约 3 万字符）：按「一段时间的更新日志作为一篇」处理，或只收有大功能的版本，下一批决定；以后每个大版本（2.0 等）收其发布说明。
+2. 0.99 以前的里程碑版本（如 0.74.0 改包名、0.50.0 等说明较长的版本）按分析需要再评估。
+3. `docs/` 其余文档：`usage`、`quickstart`、`models`、`providers`、`subscriptions`、`settings`、`tui`、`json`、`session-format`、`cli`、`keybindings`、`themes`、`custom-provider`、`message-types`、`rpc-commands`、`rpc-extension-ui`、`cli-integration`、`llama-cpp`、`windows`、`termux`、`tmux` 等，属操作细节或参考清单，按分析需要再评估。`packages/durable`、`packages/env` 的 spec 与 `packages/codemode/README` 与 Pi Durable 相关，分析时如需要再收。
+4. RFC 其余 6 篇（0019 已被 0038 取代、0031 终端复用、0039 动态模型配置、0043 实验特性开关、0044 首次设置、0047 锁定安装、0054 Responses Lite），按分析需要再评估。
+5. 两张 Earendil 图片下载失败，保留原地址（见「已知问题」），以后可补下载。
+6. 已收仓库文档的原文更新：重新取文件最后提交日期，与 `updatedAt` 中的提交号对比，有变化按 source-page.md「原文更新」处理。
 
 ## 媒体与社区检索
 
-- 英文检索词：`pi coding agent Mario Zechner`、`pi-mono`、`earendil pi coding agent`
-- 中文检索词：`Pi 编程智能体`
-- 重点媒体与作者：首轮收集后补充。
-- 检索结果中的 SEO 横评站、AI 生成的「Best AI coding agents 2026」类榜单不收（2026-12-01 选品时见到大量此类页面，排名和模型版本互相矛盾）。
+- 英文检索词：`pi coding agent Mario Zechner`、`Earendil Pi 1.0 coding agent harness review`、`Armin Ronacher Pi minimal agent`、`Databricks pi harness benchmark`
+- 中文检索词：`Pi 编程智能体`、`Pi Agent 深度解析`（2026-12-01 检索到 CSDN 一篇，未查看）
+- 主流科技媒体（The New Stack、The Register、heise、InfoQ）2026-12-01 没有检索到专门报道；eWeek 2026-05-01 一篇是对 Armin 博客的转述，不收。
+- 有实测或一手内容的来源：heyuan110.com（Bruce）、glukhov.org、Composio 博客、Databricks 博客；播客 Syntax #976、The Weekly Dev's Brew #19 有文字稿，AI Engineer 演讲页有文字稿下载。
+- 未收、可再评估：redreamality.com 的 Pi 1.0 Codemode 分析（无实测）、agenticcontrolplane.com 的 pi-acp 文章（厂商推广）、Towards AI 两篇（会员墙）、oh-my-pi 社区分支。
+- 检索结果中的 SEO 横评站、AI 生成的榜单与「解读」不收：eesel.ai、standardcompute.com、explainx.ai、vibecodinghub.org、9to6ai.com、tokenstead.ai、dynamicbusiness.com、ailinklab.com、vdf.ai、aibacon.net、aicoder.com、ai-tldr.dev、agent-wars.com、agmazon.com、implicator.ai、alphasignal.ai、rywalker.com、zenml.io（LLMOps 数据库的二手摘要）等；它们给出的 star 数、HN 分数互相矛盾。
 
 ## 已知问题
 
-（首轮收集后补充：页面结构、抓取限制、日期取法、同一篇文章的多个地址等。）
+- Earendil 博客是信件体，抽取结果开头有标题与 Date、From、To、Subject 四行信头，删去；署名在 From 行（Earendil、Earendil Engineering、Earendil Product 等），写进 `author`。
+- Earendil 文章里的终端回放（`figure.asciicast` 的 `data-asciicast`、`figure.pi-replay` 的 `data-pi-replay`）是脚本渲染的，抽取前用 BeautifulSoup 在其前面插入指向回放 JSON 的占位行；视频（`.mp4`）改为 `[视频：…](地址)`。
+- 2026-12-01 第一批收集后段，`earendil.com` 对 curl 与 Python 都返回 TLS 握手中断（`unexpected eof while reading`），页面此前已下载完；`/static/` 下两张图片（pi-autoresearch-and-databricks 的 shopify-autoresearch.png、what-is-a-harness 的 royal-robbins…png）没下载到，保留原地址。疑为短时间请求过多，下次抓取时控制频率。
+- Earendil RFC 页面抽取后，开头有状态与标签导航、Authors/Created/Updated 元信息，标题后有 `[#](#…)` 锚点符号，页尾有重复目录，都删去。
+- Mario Zechner 博客文章开头有「Table of contents」目录（锚点 `#toc_N`），删去；图片相对 `media/`，基准地址是文章地址。
+- Syntax 文字稿页：取 `/show/976/<slug>/transcript`，删去主持人与嘉宾头像、Show Notes/Transcript 切换和页尾分享按钮。
+- AI Engineer 演讲页的文字稿在 `ai.engineer/api/data/transcript?slug=<slug>&format=json`（`startMs` + `text` 的数组）；页面上站方生成的要点摘要不收。
+- pi.dev 首页的演示视频由脚本加载，静态 HTML 只有「Pi - …」标题和页首一组视频说明，标题改为占位行。
+- `/usr/bin/grep -r` 跨 `industry/` 批量改 `original.md` 时只针对本轮新建的目录，2026-12-01 一个清理脚本的通配误改了 DeepSeek 批次的两篇，已用 `git checkout` 恢复。
 
 ## 命名约定
 
-（首轮收集后补充本产品特有的 slug 约定。）
+- 仓库文档：`YYYY-MM-DD-doc-<文件名>`，日期取该文件最后一次提交；README 用 `repo-readme`。
+- 版本说明：`YYYY-MM-DD-release-v1-0-0`，日期取 Release 发布时间（UTC）。
+- Earendil 博客：沿用文章地址的 slug（`pi-1-0` 用 `pi-1-0-announcement`，`pi-autoresearch-and-databricks` 按标题用 `pi-minimal-performant`）；RFC 用 `rfc-pi-<主题>`。
+- 作者博客加 `mz-` 前缀，Armin 博客加 `armin-` 前缀；播客与演讲用节目名开头（`syntax-976-…`、`wordman-…`、`aie-…`）。
