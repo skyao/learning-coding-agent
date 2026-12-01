@@ -13,46 +13,70 @@ description: 收集 DeepSeek Harness（DeepSeek）的资料时使用：DeepSeek 
 | --- | --- |
 | 优先级 | P0（见 `skills/collect-sources/references/tracking.md`） |
 | 产品目录 | `content/zh-cn/docs/deepseek-harness/`（2026-12-01 建立） |
-| 最后收集日期 | —（尚未收集） |
+| 最后收集日期 | 2026-12-01（第一批，见下面「收集进度」） |
 
 ## 背景
 
-以下内容来自 2026-12-01 选品时的检索摘要，多为二手资料，首轮收集时按官方资料核实并改写。
+2026-12-01 首轮收集时按官方仓库核实：
 
-- 开源编程智能体框架 dsh（据检索结果为 MIT 许可），核心是插件系统：模型、工具、UI、agent 循环都可以替换。用 `npx @deepseek-ai/dsh web` 启动浏览器界面，另有 headless 模式与 Python SDK。
-- dsh-superagent：基于 dsh 的研究原型，据报道 2026-11 开源，是围绕单个 GitHub 仓库工作的主动式编程智能体，router-worker 架构。
+- 官方仓库 `github.com/deepseek-ai/deepseek-harness`（MIT），2026-08-13 创建，描述「DeepSeek Harness: Everything is a Plugin.」，主页 `deepseek.com/harness`。npm 包 `@deepseek-ai/dsh`。截至 2026-11-28 所有 GitHub Release 都标为预发布，版本号形如 `dsh-v0.2.2-rc.1`。
+- 是 DeepSeek 官方项目（deepseek-ai 组织、DeepSeek 官网与 API 文档站都提到），不是社区项目。
+- dsh-superagent：仓库 `github.com/deepseek-ai/dsh-superagent-prototype`（MIT），2026-10-31 创建，作为 DeepSeek Harness 的插件运行；README 自述「仅供参考的研究原型，不是 DeepSeek 官方产品」，发布方仍是 DeepSeek 团队，归 `official/`。
+- `deepseekdocs.com` 自称「DeepSeek Harness 社区」，不是官方站点，内容是教程整理，不收。
 - learning-personal-agent 2026-11-06 评估过 Super-agent，以「面向代码仓库与团队」为由未纳入；在本笔记中正属于范围之内。
-- 二手资料对它的来历说法不一（DeepSeek 官方项目还是社区维护），发布日期也不一致；以官方仓库为准。`deepseekdocs.com` 是否官方站点待核实，核实前不当作官方资料。
 - 用户之后会安装试用，届时有实测记录。
 
 ## 收录范围
 
-- 收：官方仓库 README 与文档、发布说明、DeepSeek 官方公告中讲 dsh 的部分、dsh-superagent 的仓库与技术报告、专门写 dsh 的报道与实测。
-- DeepSeek 模型发布：只收明确讲 dsh 或在 dsh 中使用方式的部分。
-- 源代码不存档，见 tracking.md 的「开源产品」。
+- 收：官方仓库 README 与文档、发布说明、DeepSeek 官方公告中讲 dsh 的部分、dsh-superagent 的仓库与设计文档、专门写 dsh 的报道与实测。
+- DeepSeek 模型发布：只收明确讲 dsh 或在 dsh 中使用方式的部分。V4.1 Flash 1017 公告（写明针对 Harness 优化、要求 0.2.1-rc.1 以上）已收；V4-Pro 正式版（news260813）、V4-Flash-Vision-Exp（news260821）只在基准脚注里写「使用 DeepSeek Harness 极简模式作为框架测试」，按「顺带一句」处理，未收，已报告用户。
+- 源代码不存档，见 tracking.md 的「开源产品」。仓库内面向贡献者的 `AGENTS.md`、`CLAUDE.md`、`.agents/notes/`（500 多篇内部笔记）、`docs/upgrade-guide/`、`docs/persistence-changes/`、`snapshots/` 不收。
 - 法律文档按 tracking.md 不收。
 
 ## 官方渠道
 
-首轮收集时逐个确认地址与抓取方法，把「首轮确认」换成实际做法。
-
 | 渠道 | 地址 | 内容 | 抓取方法 |
 | --- | --- | --- | --- |
-| 代码仓库 | `github.com/deepseek-ai/deepseek-harness`（据检索结果，首轮核实） | README、文档、Releases | 首轮确认 |
+| 代码仓库 | `github.com/deepseek-ai/deepseek-harness`，默认分支 `master` | README、SAFETY、`docs/` 设计文档 | `gh api repos/<repo>/contents/<path> --jq .content \| base64 -d`；文件最后提交日期用 `gh api "repos/<repo>/commits?path=<path>&per_page=1"` |
+| 文档站 | `deepseek-harness.github.io/deepseek-harness/`（默认中文，英文在 `/en/`） | 由仓库 `docs/user/`（指南）和 `docs/subsystems/` 等（参考）生成 | 直接从仓库取对应的 `.zh.md` 文件，文档站地址填 `altUrls` |
+| GitHub Releases | `github.com/deepseek-ai/deepseek-harness/releases` | 中英双语版本说明 | `gh api --paginate repos/<repo>/releases`；只收每个系列首个 rc（rc.1）的汇总说明 |
+| 产品主页 | `deepseek.com/harness`（英文 `/en/harness/`） | 营销页，静态 HTML 只抽到一段运行轨迹演示 | 内容少，未收 |
+| DeepSeek API 文档站新闻 | `api-docs.deepseek.com/zh-cn/news/newsYYMMDD` | 模型发布公告 | 地址列表在 `api-docs.deepseek.com/sitemap.xml`；没有专门的 Harness 发布公告 |
+| dsh-superagent | `github.com/deepseek-ai/dsh-superagent-prototype`，默认分支 `main` | README、SETUP、`docs/000–008` 设计文档、`prompts/` | 同代码仓库；只有英文 |
 | npm 包 | `@deepseek-ai/dsh` | 版本记录 | 只用于核对版本与日期，不单独成篇 |
-| dsh-superagent | 仓库地址首轮核实 | README、技术报告 | 首轮确认 |
+
+## 收集进度
+
+第一批（2026-12-01）已收：仓库 README、SAFETY、`docs/architecture`、`docs/agent-lifecycle`、`docs/subsystems/README`（子系统总览）；0.1.2、0.1.5、0.1.7、0.2.0、0.2.1、0.2.2 六个系列的 rc.1 版本说明；V4.1 Flash 1017 公告；superagent 的 README、000-philosophy、007-architecture；DeepTech、Laser Lloyd、DeepInfra 三篇；industry 两篇（ProductCompass、Composio V4 Flash）。
+
+下一批待收（按优先级，新会话接着做）：
+
+1. `docs/subsystems/` 下与 harness 设计直接相关的子系统文档（都有 `.zh.md` 中文版）：`system-prompt`、`tools`、`compaction`、`subagent`、`agent-team`、`approval`、`permission-presets`、`sandbox`、`skills`、`extensions`、`mcp`、`claude-code-mods`、`goal`、`plan`、`workflow`、`ptc-runtime`。另有 `docs/tool-catalog.md`、`docs/tool-execution-pipeline.md`、`docs/capability-seams.md` 可评估。
+2. 用户指南 `docs/user/guide/` 中讲功能而非操作细节的：`plugin-market`、`python-sdk`、`schedule`、`github-review`、`mcp-memory`、`public-deployments`；`providers`、`network-proxy`、`desktop-uninstall-cleanup` 属操作细节，默认不收。
+3. superagent 其余设计文档 `docs/001-domain` 到 `006-deployment`、`008-cookbook`，以及 `SETUP.md`。
+4. 0.2.3 系列出 rc.1 后收其汇总说明。
+5. 本轮取不到全文、待用户决定的：The New Stack、DataCamp 教程与对比（站点 403，Wayback 抓取未获权限）、VentureBeat（429）、CSDN（521）、知乎两篇（403）、SCMP 四篇（付费墙）。
 
 ## 媒体与社区检索
 
-- 英文检索词：`DeepSeek Harness dsh`、`dsh-superagent`、`deepseek-harness plugin`
+- 英文检索词：`DeepSeek Harness dsh`、`dsh-superagent`、`deepseek-harness plugin`、`"DeepSeek Harness" review hands-on benchmark`
 - 中文检索词：`DeepSeek Harness`、`dsh 智能体`、`DeepSeek 编程智能体 框架`
-- 重点媒体与作者：首轮收集后补充。
-- 检索结果中的 SEO 横评站、AI 生成的「Best AI coding agents 2026」类榜单不收（2026-12-01 选品时见到大量此类页面，排名和模型版本互相矛盾）。
+- 一手报道：中文首发当日有网易科技、DeepTech深科技（网易号）；英文有 SCMP（付费墙）、VentureBeat、The New Stack、HPCwire、GIGAZINE。只转述发布说明的不收（网易科技、GIGAZINE、Dataconomy 已判断为复述）。
+- 有实测的社区来源：Laser Lloyd（个人站）、DeepInfra 博客、The Product Compass（Paweł Huryn 的 Bug Hunt Bench）、Composio 博客、DataCamp。
+- 检索结果中的 SEO 横评站、AI 生成的「Best AI coding agents 2026」类榜单不收（mindstudio、verdent、smartscope、tech-insider、buildmvpfast、deepseekv4pro.com、cometapi、apidog 等）。
 
 ## 已知问题
 
-（首轮收集后补充：页面结构、抓取限制、日期取法、同一篇文章的多个地址等。）
+- 仓库文档中英双语成对维护（`xxx.md` 与 `xxx.zh.md`），收中文版，`translation: 不需要`，英文版地址填 `altUrls`。仓库文件不标发布日期，`date` 取文件最后一次提交的日期，`updatedAt` 写提交号。
+- 版本说明是中英双语的一个正文：中文部分从开头到第一个 `id="en-` 的 `<h3>` 之前，开头一行是语言切换链接，删去；`<h3 id=…>` 改成 Markdown 三级标题。
+- README 的「社区与支持」有入群问卷和公众号二维码表格，按推广删去。
+- `docs/` 下部分 `.zh.md` 文件开头有说明生成方式的 HTML 注释，删去。
+- 网易号页面用 `extract.py <html> '.post_body'` 抽正文；DeepInfra 博客的正文容器选择器都抽不到，用全页抽取后按标题和「Getting Started」截取。
+- DeepSeek 公告页的案例动图 5–10 MB，按规则不下载，改为链接。
+- zsh 里 `for p in "a b" ...; do set -- $p` 不会按空格拆分，要用 `for id ts in a 1 b 2; do` 的多变量 for 写法（2026-12-01 遇到，已补进 repo-conventions）。
 
 ## 命名约定
 
-（首轮收集后补充本产品特有的 slug 约定。）
+- 仓库文档：`YYYY-MM-DD-<文件名>`，如 `2026-11-26-architecture`；README 用 `repo-readme`，子系统总览用 `subsystems-index`，子系统单篇用 `subsystem-<名称>`。
+- 版本说明：`YYYY-MM-DD-release-v0-2-1-rc1`，日期取 Release 的发布时间（UTC）。
+- superagent：`YYYY-MM-DD-superagent-<文件名去掉序号>`，如 `superagent-architecture`。
