@@ -11,7 +11,7 @@
 
 When I think of a harness, I think first of the set of straps and belts that I put on in middle school before scrambling up the walls of my school. I was a mediocre climber at best.
 
-![Royal Robbins on El Capitan, his harness racked with the tools of the ascent.](https://earendil.com/static/posts/what-is-a-harness/royal-robbins-el-capitan-climbing-05.png)
+![Royal Robbins on El Capitan, his harness racked with the tools of the ascent.](images/img-01-39c619.png)
 
 Royal Robbins on El Capitan, his harness racked with the tools of the ascent. Photo by [Tom Frost](https://www.frostworksclimbing.com/cool_aid.htm).
 

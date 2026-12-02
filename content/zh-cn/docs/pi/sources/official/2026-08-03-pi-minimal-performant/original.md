@@ -39,7 +39,7 @@ Autoresearch is an autonomous loop for optimization with coding agents. When you
 
 For Shopify [and others](https://x.com/pidotdev/status/2080616483072225778?s=20), the Autoresearch extension quickly became a serious internal productivity tool. Shopify reported cases including unit tests running “300 times faster,” React component mounting “20% faster,” reduced build times across multiple projects, and even improvements to pnpm performance.
 
-![Screenshot from Shopify’s pi-autoresearch GitHub repository.](https://earendil.com/static/posts/pi-autoresearch-and-databricks/shopify-autoresearch.png)
+![Screenshot from Shopify’s pi-autoresearch GitHub repository.](images/img-02-shopify-autoresearch.png)
 
 Image from Shopify’s [pi-autoresearch GitHub repository](https://github.com/davebcn87/pi-autoresearch).
 
