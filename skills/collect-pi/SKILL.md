@@ -63,9 +63,11 @@ description: 收集 Pi（开源编程智能体，作者 Mario Zechner，2026-04 
 - community：Armin「Pi: The Minimal Agent Within OpenClaw」、Glukhov 评测、Syntax #976 文字稿、AI Engineer Europe 2026 演讲文字稿、The Weekly Dev's Brew 第 19 期文字稿。
 - industry/community：Databricks 内部编码基准（Claude Code、Codex、Pi）、heyuan110 的 pi 对 Claude Code 实测、Composio 的 Pi 对 OpenCode。
 
+第二批（2026-12-02）收 1.x 版本说明 8 篇，全部待翻译：1.0.1–1.0.4、1.1.0、1.2.0、1.3.0、1.4.0、1.5.0–1.5.2、1.6.0–1.6.1、1.7.0。
+
 以后待收：
 
-1. 1.x 各小版本（1.1.0–1.7.0，部分说明很长，1.5.1 约 3 万字符）：按「一段时间的更新日志作为一篇」处理，或只收有大功能的版本，下一批决定；以后每个大版本（2.0 等）收其发布说明。
+1. 1.x 以后的版本说明：按小版本系列收，见「命名约定」；下一批从 1.7.x 补丁和 1.8.0 起。以后每个大版本（2.0 等）同样处理。
 2. 0.99 以前的里程碑版本（如 0.74.0 改包名、0.50.0 等说明较长的版本）按分析需要再评估。
 3. `docs/` 其余文档：`usage`、`quickstart`、`models`、`providers`、`subscriptions`、`settings`、`tui`、`json`、`session-format`、`cli`、`keybindings`、`themes`、`custom-provider`、`message-types`、`rpc-commands`、`rpc-extension-ui`、`cli-integration`、`llama-cpp`、`windows`、`termux`、`tmux` 等，属操作细节或参考清单，按分析需要再评估。`packages/durable`、`packages/env` 的 spec 与 `packages/codemode/README` 与 Pi Durable 相关，分析时如需要再收。
 4. RFC 其余 6 篇（0019 已被 0038 取代、0031 终端复用、0039 动态模型配置、0043 实验特性开关、0044 首次设置、0047 锁定安装、0054 Responses Lite），按分析需要再评估。
@@ -97,5 +99,6 @@ description: 收集 Pi（开源编程智能体，作者 Mario Zechner，2026-04 
 
 - 仓库文档：`YYYY-MM-DD-doc-<文件名>`，日期取该文件最后一次提交；README 用 `repo-readme`。
 - 版本说明：`YYYY-MM-DD-release-v1-0-0`，日期取 Release 发布时间（UTC）。
+- 版本说明按小版本系列一篇（用户 2026-12-02 要求收 1.x 版本说明，按此处理）：x.y.0 与其补丁版合为一篇，slug 写成 `release-v1-5-0-to-v1-5-2`；补丁版说明也常有 New Features 和 Breaking Changes（1.5.1 约 3 万字符），不能当纯修复略过。`original.md` 里每个版本一节 `### v1.5.1（2026-11-09）`，节内原有的 `###` 降为 `####`，节首注明该版本的 Release 地址；`date` 取第一个版本，`updatedAt` 写「v1.5.2（2026-11-10）」，其余版本的 Release 地址与 pi.dev/changelog 地址都放 `altUrls`。已单独成篇的 x.y.0（如 1.0.0）不再并入，其补丁版另成一篇。
 - Earendil 博客：沿用文章地址的 slug（`pi-1-0` 用 `pi-1-0-announcement`，`pi-autoresearch-and-databricks` 按标题用 `pi-minimal-performant`）；RFC 用 `rfc-pi-<主题>`。
 - 作者博客加 `mz-` 前缀，Armin 博客加 `armin-` 前缀；播客与演讲用节目名开头（`syntax-976-…`、`wordman-…`、`aie-…`）。
