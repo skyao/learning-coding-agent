@@ -13,7 +13,7 @@ description: 收集 Pi（开源编程智能体，作者 Mario Zechner，2026-04 
 | --- | --- |
 | 优先级 | P0（见 `skills/collect-sources/references/tracking.md`） |
 | 产品目录 | `content/zh-cn/docs/pi/`（2026-12-01 建立） |
-| 最后收集日期 | 2026-12-01（第一批，见下面「收集进度」） |
+| 最后收集日期 | 2026-12-02（第三批，见下面「收集进度」） |
 
 ## 背景
 
@@ -65,21 +65,25 @@ description: 收集 Pi（开源编程智能体，作者 Mario Zechner，2026-04 
 
 第二批（2026-12-02）收 1.x 版本说明 8 篇，全部待翻译：1.0.1–1.0.4、1.1.0、1.2.0、1.3.0、1.4.0、1.5.0–1.5.2、1.6.0–1.6.1、1.7.0。
 
+第三批（2026-12-02，用户逐篇确认）收 3 篇，全部待翻译：作者博客「What if you don't need MCP at all?」（2025-11-02）、「Armin is wrong and here's why」（2025-11-22）；community 的 Flavio Copes「A deep dive into Pi」（2026-09-23）。同时更新 `docs/mcp.md`（提交 9171697c0d，新增 JSON schema 与 `auth` 字段），补下两张 Earendil 图片（Shopify 截图走 Wayback）。核对时官方渠道没有新内容：最新版本仍是 1.7.0，Earendil 博客 16 篇、RFC 9 篇都已收或已判定不收。
+
 以后待收：
 
 1. 1.x 以后的版本说明：按小版本系列收，见「命名约定」；下一批从 1.7.x 补丁和 1.8.0 起。以后每个大版本（2.0 等）同样处理。
 2. 0.99 以前的里程碑版本（如 0.74.0 改包名、0.50.0 等说明较长的版本）按分析需要再评估。
 3. `docs/` 其余文档：`usage`、`quickstart`、`models`、`providers`、`subscriptions`、`settings`、`tui`、`json`、`session-format`、`cli`、`keybindings`、`themes`、`custom-provider`、`message-types`、`rpc-commands`、`rpc-extension-ui`、`cli-integration`、`llama-cpp`、`windows`、`termux`、`tmux` 等，属操作细节或参考清单，按分析需要再评估。`packages/durable`、`packages/env` 的 spec 与 `packages/codemode/README` 与 Pi Durable 相关，分析时如需要再收。
 4. RFC 其余 6 篇（0019 已被 0038 取代、0031 终端复用、0039 动态模型配置、0043 实验特性开关、0044 首次设置、0047 锁定安装、0054 Responses Lite），按分析需要再评估。
-5. 两张 Earendil 图片下载失败，保留原地址（见「已知问题」），以后可补下载。
+5. ~~两张 Earendil 图片~~：2026-12-02 已补。
 6. 已收仓库文档的原文更新：重新取文件最后提交日期，与 `updatedAt` 中的提交号对比，有变化按 source-page.md「原文更新」处理。
 
 ## 媒体与社区检索
 
 - 英文检索词：`pi coding agent Mario Zechner`、`Earendil Pi 1.0 coding agent harness review`、`Armin Ronacher Pi minimal agent`、`Databricks pi harness benchmark`
 - 中文检索词：`Pi 编程智能体`、`Pi Agent 深度解析`（2026-12-01 检索到 CSDN 一篇，未查看）
+- 作者博客其余文章（2026-12-02 评估）：「Year in Review 2025」只有部分章节讲 Pi，「Thoughts on slowing the fuck down」谈 agent 编程节奏、不涉及 Pi，「How to build a shitty robot」与 Pi 无关，都不收。
+- 2026-12-02 评估后不收：CSDN「Pi 深度解析」（aicoding.csdn.net，README 转述，无实测）、agentic-ai.readthedocs.io 的 Pi 词条（二手整理）、Real Python 的 Pi 词条（Cloudflare 拦截，参考词条）、dev.to andrew-ooo 评测（404）、gradually.ai（SEO 站）。arXiv 2604.25850、2605.13357 是通用 harness engineering 论文，正文不提 Pi，留给 industry 评估。
 - 主流科技媒体（The New Stack、The Register、heise、InfoQ）2026-12-01 没有检索到专门报道；eWeek 2026-05-01 一篇是对 Armin 博客的转述，不收。
-- 有实测或一手内容的来源：heyuan110.com（Bruce）、glukhov.org、Composio 博客、Databricks 博客；播客 Syntax #976、The Weekly Dev's Brew #19 有文字稿，AI Engineer 演讲页有文字稿下载。
+- 有实测或一手内容的来源：heyuan110.com（Bruce）、glukhov.org、flaviocopes.com（站点给每篇文章提供 `.md` 版，地址把末尾的 `/` 换成 `.md`，可直接存档）、Composio 博客、Databricks 博客；播客 Syntax #976、The Weekly Dev's Brew #19 有文字稿，AI Engineer 演讲页有文字稿下载。
 - 未收、可再评估：redreamality.com 的 Pi 1.0 Codemode 分析（无实测）、agenticcontrolplane.com 的 pi-acp 文章（厂商推广）、Towards AI 两篇（会员墙）、oh-my-pi 社区分支。
 - 检索结果中的 SEO 横评站、AI 生成的榜单与「解读」不收：eesel.ai、standardcompute.com、explainx.ai、vibecodinghub.org、9to6ai.com、tokenstead.ai、dynamicbusiness.com、ailinklab.com、vdf.ai、aibacon.net、aicoder.com、ai-tldr.dev、agent-wars.com、agmazon.com、implicator.ai、alphasignal.ai、rywalker.com、zenml.io（LLMOps 数据库的二手摘要）等；它们给出的 star 数、HN 分数互相矛盾。
 
@@ -87,7 +91,8 @@ description: 收集 Pi（开源编程智能体，作者 Mario Zechner，2026-04 
 
 - Earendil 博客是信件体，抽取结果开头有标题与 Date、From、To、Subject 四行信头，删去；署名在 From 行（Earendil、Earendil Engineering、Earendil Product 等），写进 `author`。
 - Earendil 文章里的终端回放（`figure.asciicast` 的 `data-asciicast`、`figure.pi-replay` 的 `data-pi-replay`）是脚本渲染的，抽取前用 BeautifulSoup 在其前面插入指向回放 JSON 的占位行；视频（`.mp4`）改为 `[视频：…](地址)`。
-- 2026-12-01 第一批收集后段，`earendil.com` 对 curl 与 Python 都返回 TLS 握手中断（`unexpected eof while reading`），页面此前已下载完；`/static/` 下两张图片（pi-autoresearch-and-databricks 的 shopify-autoresearch.png、what-is-a-harness 的 royal-robbins…png）没下载到，保留原地址。疑为短时间请求过多，下次抓取时控制频率。
+- 2026-12-01 第一批收集后段，`earendil.com` 对 curl 与 Python 都返回 TLS 握手中断（`unexpected eof while reading`），页面此前已下载完；`/static/` 下两张图片（pi-autoresearch-and-databricks 的 shopify-autoresearch.png、what-is-a-harness 的 royal-robbins…png）没下载到，保留原地址。疑为短时间请求过多，下次抓取时控制频率。2026-12-02 再试仍然握手中断（列表页 `earendil.com/posts/` 偶尔能取到），`/static/` 下的文件改从 Wayback 取（`/web/<时间戳>im_/<地址>`）。
+- `localize_images.py` 对已有本地图片（`images/…`）的 `original.md` 重跑会报 `unknown url type`：补单张图片时直接下载，确认文件有效后再改链接，两步用 `&&` 串起来，避免下载失败时链接已被改掉。
 - Earendil RFC 页面抽取后，开头有状态与标签导航、Authors/Created/Updated 元信息，标题后有 `[#](#…)` 锚点符号，页尾有重复目录，都删去。
 - Mario Zechner 博客文章开头有「Table of contents」目录（锚点 `#toc_N`），删去；图片相对 `media/`，基准地址是文章地址。
 - Syntax 文字稿页：取 `/show/976/<slug>/transcript`，删去主持人与嘉宾头像、Show Notes/Transcript 切换和页尾分享按钮。
