@@ -13,7 +13,7 @@ description: 收集 OpenAI Codex（OpenAI）的资料时使用：OpenAI Codex �
 | --- | --- |
 | 优先级 | P0（见 `skills/collect-sources/references/tracking.md`） |
 | 产品目录 | `content/zh-cn/docs/codex/`（2026-12-01 建立） |
-| 最后收集日期 | 2026-12-04（第一批，见下面「收集进度」） |
+| 最后收集日期 | 2026-12-04（第一批、第二批，见下面「收集进度」） |
 
 ## 背景
 
@@ -59,13 +59,22 @@ description: 收集 OpenAI Codex（OpenAI）的资料时使用：OpenAI Codex �
 2. openai.com 第一批没收的：`why-codex-security-doesnt-include-sast`、`introducing-aardvark`（Codex Security 的前身）、`learn-teach-chatgpt-work-codex`；OpenAI 内部用 Codex 的工程文章 `how-openai-performance-factory-keeps-chatgpt-fast`、`shipping-sora-for-android-with-codex`、`building-self-improving-tax-agents-with-codex`、`scaling-git-at-openai`；讲 Codex 背后 API 的 `equip-responses-api-computer-environment`。
 3. 模型的系统卡与附录：GPT-5.2-Codex 系统卡（`cdn.openai.com/pdf/...oai_5_2_Codex.pdf`、`deploymentsafety.openai.com/gpt-5-2-codex`，旧笔记引用过）等，按模型原则评估。
 4. 发布 Codex CLI 的 2025-04 o3/o4-mini 公告：只顺带提到 CLI，按模型原则不收；需要 CLI 最初发布的时间线证据时再找一手材料。
-5. 第二批：媒体、社区与 industry 横评。
+5. 第二批没取到的（见下一节）。
+
+第二批（2026-12-04，媒体、社区与 industry）收 16 篇，全部待翻译：
+
+- 媒体 2 篇：Unite.AI 评测（2026-11-13，GPT-6 时期、ChatGPT 桌面应用里的三项实测）、BleepingComputer 沙箱逃逸报道（2026-09-20，含 OpenAI 回应）。
+- 社区 13 篇：Accomplish AI 的 Heapjack/Overpatch 一手披露；Simon Willison 4 篇（逆向 Codex CLI 请求、skills 进入 Codex CLI、用 Codex 移植 JustHTML、Codex app）；Philipp Schmid 与 Zenn takiko 的 TypeScript 版 CLI 源码走读；Zachary Proser 2025 评测与 2026 回访；The Pragmatic Engineer「How Codex is built」（付费文章，节选）；Latent Space 两期（发布当天的 Codex 团队、Ryan Lopopolo 谈 harness engineering）；红杉 Training Data 一期（Hanson Wang、Alexander Embiricos）。
+- industry 1 篇：Composio「Claude Code vs Codex: 100+ Hours」（2026-08-18）。
 
 ## 媒体与社区检索
 
 - 英文检索词：`OpenAI Codex agent`、`Codex CLI`、`Codex app`、`Codex cloud`
 - 中文检索词：`OpenAI Codex 编程`、`Codex CLI 实测`
-- 重点媒体与作者：第二批收集后补充。
+- 重点媒体与作者（2026-12-04 第二批）：Simon Willison 的 `simonwillison.net/tags/codex/`（63 篇，多为短链接评论，只收有一手实测或逆向的长文）；Latent Space、红杉 Training Data 的节目页带完整文字稿；The Pragmatic Engineer（付费，只能取公开部分）；安全研究看 Accomplish AI、Pillar Security。
+- **待用户授权后补收（2026-12-04 Wayback 被自动模式拦下）**：原站拒绝或 TLS 中断、需要 Wayback 快照的 6 篇——Pillar Security「The Week of Sandbox Escapes」（`pillar.security/blog/the-week-of-sandbox-escapes`，快照 20261129144548，industry）、同站「One Docker socket to rule them all」（20261129171033，industry）与「…OpenAI just added the eighth」（20261029073308）；The New Stack「OpenAI's Codex desktop app is all about managing agents」（20260428041718）及同站 computer use 实测（`thenewstack.io/?p=22822363`，未查到快照地址）；Fast Company「openai-codex-growing-fast-agentic-engineering」（20260302140114）；DataCamp「codex-vs-claude-code」（20261019160431，industry）。
+- 2026-12-04 评估后不收：Every 的两篇 Vibe Check（会员墙，只有开头）；yage.ai 的 Codex CLI 内部实现解析（页面自注「100% AI generated」，依据是官方文章与 Pragmatic Engineer）；CSA 研究笔记（对 Accomplish 披露的二次整理）；ByteByteGo「How OpenAI Codex Works」（官方工程文章的转述）；TechCrunch 2025-05-20 综述；gihyo.jp Codex app 报道（公告转述）；InfoQ「codex agent loop」（官方文章转述）；Pragmatic Engineer 播客页（无文字稿）；SE Daily 播客页（无文字稿）；Latent Space GPT5-Codex-Max 一期（页面无文字稿）；codex.danielvaughan.com（书籍作者站，转述 Pillar 研究）；dev.to 上的各种 Codex 对比与源码导读（SEO 式，无实测）；Simon Willison 的短链接评论（/goal、subagents、Codex web 改名、Tibo 谈误删 $HOME 的 bug 等，可在分析时直接引用原帖）；Simon 的 `codex-sandbox-investigation` 研究报告（由 agent 生成）；John D. Cook 的短文。
+- 可再评估：Accomplish、Pillar 之外的 Codex 安全研究（Cymulate 的配置型沙箱逃逸、CVE-2025-59532 官方公告 `openai.com/security/advisories/cve-2025-59532/`）；ftnext 的 Codex Meetup Tokyo 源码阅读幻灯片；Givery AI Lab 的 Zenn 源码文章；Simon Willison 2025-11-11「Six coding agents at once」（`codex exec` 批量升级插件的做法，较短）。
 - 检索结果中的 SEO 横评站、AI 生成的「Best AI coding agents 2026」类榜单不收（2026-12-01 选品时见到大量此类页面，排名和模型版本互相矛盾）。
 
 ## 已知问题
@@ -78,8 +87,16 @@ description: 收集 OpenAI Codex（OpenAI）的资料时使用：OpenAI Codex �
 - Introducing Codex（2025-05-16）页首和正文开头各有一份「This launch post is outdated」提示，只保留一处。
 - 文档站更新日志抽取后每个条目是列表项，条目内的 `## New Features` 等标题会和月份标题同级；重建时先去掉列表缩进再判断代码块，条目内标题降到四级以下（第一行是 ```` - ``` ```` 时不去缩进会让代码块判断错位）。
 
+- Simon Willison 的文章页抽取后，开头是站点标题、赞助行、文章标题和日期行，页尾从「Posted …」起是侧栏，按这两个标记截取；站内相对链接补 `https://simonwillison.net`。
+- Latent Space（beehiiv）节目页：正文中间插有「Sponsored Your sponsor ad here」赞助位（到 `business@latent.space →]` 一行结束），删去；YouTube 嵌入抽取后是「Play video」缩略图链接，改成 `[视频](https://www.youtube.com/watch?v=<ID>)`；图片是 `.avif`。
+- zackproser.com 的图片包在 `/_next/image?url=…` 里，取 `url` 参数的真实地址；页面不显示日期，日期在内嵌数据的 `"date"` 字段。
+- BleepingComputer 正文中间插有第三方广告图（链接到广告主落地页），删去；页尾网络研讨会广告和 Related Articles 删去。
+- Substack 付费文章（Pragmatic Engineer）用 `/api/v1/posts/<slug>` 看 `audience`：`only_paid` 时 `body_html` 只有公开部分，按节选收，截断处写「（以下内容无法获取）」。
+- 红杉 Training Data 节目页不显示日期，用同名 Substack（`inferencebysequoia.substack.com`）的 `post_date`。
+
 ## 命名约定
 
 - 文档页：`YYYY-MM-DD-doc-<页面路径>`，子目录用连字符连接（`doc-agent-configuration-subagents`、`doc-codex-cli`）；`learn.chatgpt.com/guides/` 下的页面加 `guides-`（`doc-guides-best-practices`）。
 - 更新日志：`YYYY-MM-DD-changelog`，日期取最新条目；README：`YYYY-MM-DD-repo-readme`，日期取最后一次提交。
 - 公告与文章：取标题关键词，不加前缀；工程文章与同主题的文档页区分时加 `-engineering`（`windows-sandbox-engineering`）。
+- 媒体与社区：发布方或作者名加标题关键词（`willison-codex-app`、`latent-space-harness-engineering`、`accomplish-codex-sandbox-escapes`）。
