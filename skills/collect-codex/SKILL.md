@@ -49,7 +49,7 @@ description: 收集 OpenAI Codex（OpenAI）的资料时使用：OpenAI Codex �
 
 - openai.com 23 篇：Introducing Codex、upgrades（GPT-5-Codex）、GA、GPT-5.1-Codex-Max、GPT-5.2-Codex、Unrolling the Codex agent loop、Codex app、App Server（Unlocking the Codex harness）、GPT-5.3-Codex、Harness engineering、GPT-5.3-Codex-Spark、Beyond rate limits、Codex Security 研究预览、团队按量计费、Codex for (almost) everything、Responses API WebSockets、Symphony、Windows 沙箱、Work with Codex from anywhere、AWS 上架、Codex for every role、ChatGPT Work 发布（Codex app 合并）、Inside the Codex sandbox。
 - 文档 26 页：codex/cli、codex/ide、cloud、features、agent-approvals-security、sandboxing、sandboxing/auto-review、permissions、agent-configuration 下的 agents-md、subagents、rules，hooks、extend/mcp、build-skills、plugins、environments 下的 cloud-environments、git-worktrees，app-server、codex-sdk、non-interactive-mode、long-running-work、models、code-review、customization/memories、pricing、guides/best-practices。
-- 仓库 README 1 篇；更新日志整篇一页（`2026-12-04-changelog`），参照 Claude Code 的做法不逐版本收、不全文翻译（`translation: 不需要`），以后更新时覆盖 `original.md`，更新 `updatedAt`。
+- 仓库 README 1 篇；更新日志整篇一页（`2026-12-04-changelog`），按用户 2026-12-04 的决定（与 Claude Code 相同）不逐版本收、不全文翻译（`translation: 不需要`），以后更新时覆盖 `original.md`，更新 `updatedAt`。
 
 没收的：DevDay 2026 Recap（`devday-2026-recap`，正文只抽出约 220 词，各节标题下没有内容，像是由脚本渲染）；`devday-2026`（报名页）。
 
