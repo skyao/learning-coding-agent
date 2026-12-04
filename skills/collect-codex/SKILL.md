@@ -61,7 +61,7 @@ description: 收集 OpenAI Codex（OpenAI）的资料时使用：OpenAI Codex �
 4. 发布 Codex CLI 的 2025-04 o3/o4-mini 公告：只顺带提到 CLI，按模型原则不收；需要 CLI 最初发布的时间线证据时再找一手材料。
 5. 第二批没取到的（见下一节）。
 
-第二批（2026-12-04，媒体、社区与 industry）收 16 篇，全部待翻译：
+第二批（2026-12-04，媒体、社区与 industry）收 20 篇（含 Wayback 补收 4 篇），全部待翻译：
 
 - 媒体 2 篇：Unite.AI 评测（2026-11-13，GPT-6 时期、ChatGPT 桌面应用里的三项实测）、BleepingComputer 沙箱逃逸报道（2026-09-20，含 OpenAI 回应）。
 - 社区 13 篇：Accomplish AI 的 Heapjack/Overpatch 一手披露；Simon Willison 4 篇（逆向 Codex CLI 请求、skills 进入 Codex CLI、用 Codex 移植 JustHTML、Codex app）；Philipp Schmid 与 Zenn takiko 的 TypeScript 版 CLI 源码走读；Zachary Proser 2025 评测与 2026 回访；The Pragmatic Engineer「How Codex is built」（付费文章，节选）；Latent Space 两期（发布当天的 Codex 团队、Ryan Lopopolo 谈 harness engineering）；红杉 Training Data 一期（Hanson Wang、Alexander Embiricos）。
@@ -72,7 +72,8 @@ description: 收集 OpenAI Codex（OpenAI）的资料时使用：OpenAI Codex �
 - 英文检索词：`OpenAI Codex agent`、`Codex CLI`、`Codex app`、`Codex cloud`
 - 中文检索词：`OpenAI Codex 编程`、`Codex CLI 实测`
 - 重点媒体与作者（2026-12-04 第二批）：Simon Willison 的 `simonwillison.net/tags/codex/`（63 篇，多为短链接评论，只收有一手实测或逆向的长文）；Latent Space、红杉 Training Data 的节目页带完整文字稿；The Pragmatic Engineer（付费，只能取公开部分）；安全研究看 Accomplish AI、Pillar Security。
-- **待用户授权后补收（2026-12-04 Wayback 被自动模式拦下）**：原站拒绝或 TLS 中断、需要 Wayback 快照的 6 篇——Pillar Security「The Week of Sandbox Escapes」（`pillar.security/blog/the-week-of-sandbox-escapes`，快照 20261129144548，industry）、同站「One Docker socket to rule them all」（20261129171033，industry）与「…OpenAI just added the eighth」（20261029073308）；The New Stack「OpenAI's Codex desktop app is all about managing agents」（20260428041718）及同站 computer use 实测（`thenewstack.io/?p=22822363`，未查到快照地址）；Fast Company「openai-codex-growing-fast-agentic-engineering」（20260302140114）；DataCamp「codex-vs-claude-code」（20261019160431，industry）。
+- Wayback 补收（2026-12-04 用户授权后）：收 Pillar Security「The Week of Sandbox Escapes」总览与第 2 篇 Docker socket（industry）、第 5 篇 GitPwned（codex，Codex CLI 安全命令白名单），The New Stack 2025-06-28「Testing OpenAI Codex and Comparing It to Claude Code」（industry/media）。不收：Pillar「…OpenAI just added the eighth」（讲 OpenAI 与 Hugging Face 的事件，不涉及 Codex）；The New Stack 2026-02-02 Codex app 报道（复述公告，只多几句发布会引语）；Fast Company 2026-02-27（付费文章，`isAccessibleForFree: false`，只看到开头）；DataCamp「Codex vs Claude Code」（无实测的综述；正文要用 `extract.py <html> '#main-container'` 才抽得出）。The New Stack 的 computer use 实测（`thenewstack.io/?p=22822363`）没有快照，未找到。
+- pillar.security 对 curl 返回 TLS 握手中断（`unexpected eof while reading`），用 Wayback；文章页抽取后从一级标题起，删去作者头像、By/and/作者名、日期、「min read」行和系列头图，到文末空的 `####` 行为止（之后是推荐文章）。页面导航里也有「min read」，不能拿它当起点。
 - 2026-12-04 评估后不收：Every 的两篇 Vibe Check（会员墙，只有开头）；yage.ai 的 Codex CLI 内部实现解析（页面自注「100% AI generated」，依据是官方文章与 Pragmatic Engineer）；CSA 研究笔记（对 Accomplish 披露的二次整理）；ByteByteGo「How OpenAI Codex Works」（官方工程文章的转述）；TechCrunch 2025-05-20 综述；gihyo.jp Codex app 报道（公告转述）；InfoQ「codex agent loop」（官方文章转述）；Pragmatic Engineer 播客页（无文字稿）；SE Daily 播客页（无文字稿）；Latent Space GPT5-Codex-Max 一期（页面无文字稿）；codex.danielvaughan.com（书籍作者站，转述 Pillar 研究）；dev.to 上的各种 Codex 对比与源码导读（SEO 式，无实测）；Simon Willison 的短链接评论（/goal、subagents、Codex web 改名、Tibo 谈误删 $HOME 的 bug 等，可在分析时直接引用原帖）；Simon 的 `codex-sandbox-investigation` 研究报告（由 agent 生成）；John D. Cook 的短文。
 - 可再评估：Accomplish、Pillar 之外的 Codex 安全研究（Cymulate 的配置型沙箱逃逸、CVE-2025-59532 官方公告 `openai.com/security/advisories/cve-2025-59532/`）；ftnext 的 Codex Meetup Tokyo 源码阅读幻灯片；Givery AI Lab 的 Zenn 源码文章；Simon Willison 2025-11-11「Six coding agents at once」（`codex exec` 批量升级插件的做法，较短）。
 - 检索结果中的 SEO 横评站、AI 生成的「Best AI coding agents 2026」类榜单不收（2026-12-01 选品时见到大量此类页面，排名和模型版本互相矛盾）。
