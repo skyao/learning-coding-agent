@@ -1,6 +1,6 @@
 ---
 name: collect-opencode
-description: 收集 OpenCode（开源项目（据报道由 Anomaly 维护））的资料时使用：OpenCode 的官方渠道、抓取方法、收录范围与已知问题。与 collect-sources 配合使用，通用流程与页面规则见 collect-sources。
+description: 收集 OpenCode（开源项目，由 Anomaly 维护）的资料时使用：OpenCode 的官方渠道、抓取方法、收录范围与已知问题。与 collect-sources 配合使用，通用流程与页面规则见 collect-sources。
 ---
 
 # 收集 OpenCode 资料
@@ -13,43 +13,83 @@ description: 收集 OpenCode（开源项目（据报道由 Anomaly 维护））�
 | --- | --- |
 | 优先级 | P0（见 `skills/collect-sources/references/tracking.md`） |
 | 产品目录 | `content/zh-cn/docs/opencode/`（2026-12-01 建立） |
-| 最后收集日期 | —（尚未收集） |
+| 最后收集日期 | 2026-12-14（第一批） |
 
 ## 背景
 
-以下内容来自 2026-12-01 选品时的检索摘要，多为二手资料，首轮收集时按官方资料核实并改写。
+2026-12-14 首轮收集时按官方仓库与文档核实：
 
-- 开源终端编程智能体（据检索结果为 MIT 许可），可接入多家模型，也有桌面与 IDE 形态。
-- 据 2026-12-01 的检索摘要，是 GitHub 上 star 增长最快的编程智能体之一；维护方此前为 SST 团队，据报道现在由 Anomaly 维护。首轮收集核实仓库地址与维护方。
-- 用户日常使用，可以有实测记录。
+- 仓库 `github.com/anomalyco/opencode`（MIT，默认分支 `dev`），2026-12-14 约 23.3 万 star；`sst/opencode` 会跳转到它。维护方为 Anomaly（SST 团队，创始人 Jay V、Frank Wang、Dax Raad）。描述「The open source coding agent.」
+- 产品形态：终端 TUI（`opencode`）、桌面应用（BETA，`opencode-desktop` / Homebrew cask）、Web 界面（`opencode pair` 一次性链接）、IDE 集成（ACP 协议，`opencode acp`）、SDK 与客户端包。当前主线是 **V2**（`v2.x`，2026-09 起），另有 V1（`v1.19.x`）维护分支。
+- 版本线：v1.0.0（2025-10-31，TUI 换成自研 OpenTUI）；v2.0.0 的 tag 出现在 2026-09-11 前后，但 GitHub 上没有对应 Release，V2 的发布说明在 Anomaly 的博客 `anoma.ly/notes/opencode-2-0`（2026-10-12）；站点 `opencode.ai/changelog` 从 v2.2.0 起逐版有页，仓库 `CHANGELOG.md` 只含 v2.0.26–v2.5.1（约 28 万字符，不作为一篇收）。
+- 另有 Rust 写的终端客户端 `opencode-native`（Release 标签 `cli-rs-v*`，2026-12-08 起 preview）与内部组件 `process-daemon`。
+- 商业化：`opencode.ai/console`（OpenCode Console）提供工作区、推理、预算策略与「其他 harness 接入」；订阅 OpenCode Go（$10/月）、Go Plus（$40/月）、Go Teams（$20/人/月）。`OpenCode Zen` 是早期的托管模型服务名，2026-01 的报道里仍使用。
+- 用户日常使用，可以有实测记录（首批未提供，`exploration/` 为空）。
+- `github.com/opencode-ai/opencode`（已归档，约 1.4 万 star）是另一个同名终端 agent 项目，收资料时不要混淆；生态侧常见第三方项目 `awesome-opencode/awesome-opencode`、`NoeFabris/opencode-antigravity-auth` 等，只在与跟踪产品直接相关时收。
 
 ## 收录范围
 
-- 收：官网与文档、仓库 README 与设计文档、按大版本的发布说明、维护者的博客与访谈、专门写 OpenCode 的报道与实测。
-- 同名项目要区分：曾有另一个同名的终端 agent 项目（后改名），首轮收集时确认边界，写进「已知问题」。
-- 源代码不存档，见 tracking.md 的「开源产品」。
+- 收：官网与文档（中文版优先）、仓库 README、按大版本的发布说明、Anomaly 官方博客、维护者访谈、专门写 OpenCode 的报道与实测、大规模使用 OpenCode 的企业工程博客（如 Cloudflare）。
+- 文档只收核心机制类页面：agent、工具、压缩、权限、策略、技能、插件、MCP、指令、引用、快照、预热、模型、提供商、配置、CLI、ACP、控制台、企业版、V1 迁移、简介。安装细节、主题、键位、格式化、网络、故障排除、Console 的计费/成员/SSO/SCIM/API 参考、`build/` 下的 SDK 与插件开发文档（面向二次开发者的 API 手册）首批未收。
+- 模型资料按 tracking.md 的「模型资料的收录原则」判断；OpenCode 的模型目录、变体、上下文上限写在 `docs/models` 与 `docs/providers` 里，属于产品行为，收。
+- 源代码不存档，见 tracking.md 的「开源产品」；仓库里的 `AGENTS.md`、`CONTRIBUTING.md`、`packages/` 子目录 README 不收。
 - 法律文档按 tracking.md 不收。
 
 ## 官方渠道
 
-首轮收集时逐个确认地址与抓取方法，把「首轮确认」换成实际做法。
-
 | 渠道 | 地址 | 内容 | 抓取方法 |
 | --- | --- | --- | --- |
-| 官网与文档 | `opencode.ai`、`opencode.ai/docs` | 功能、配置、模型接入 | 首轮确认 |
-| 代码仓库 | `github.com/sst/opencode`（首轮核实是否已迁移） | README、Releases | 首轮确认 |
+| 官网 | `opencode.ai`（多语言，`/zh` 为简体） | 产品页、下载、changelog | 直接 curl；营销页内容少，一般只用于核对 |
+| 文档 | `opencode.ai/docs`，简体在 `/zh/docs` | 功能与配置说明 | **`https://opencode.ai/zh/docs/<path>.md` 直接返回该页的 Markdown 正文**（标题、代码块、`{title=}` 路径标签都在，链接为站内相对路径）；英文版把 `/zh` 去掉。正文也可从仓库 `services/site/src/docs/content/zh/*.mdx` 取，两边同源 |
+| 文档的更新时间 | 仓库 `services/site/src/docs/content/zh/` | 文件最后提交日期与提交号 | `gh api "repos/anomalyco/opencode/commits?path=<path>&per_page=1"` |
+| 代码仓库 | `github.com/anomalyco/opencode`，默认分支 `dev` | README（含 20 多种语言的 `README.<lang>.md`）、`CHANGELOG.md` | `raw.githubusercontent.com/anomalyco/opencode/dev/<path>`；README 收 `README.zh.md`（官方简体中文），英文版填 `altUrls` |
+| GitHub Releases | `github.com/anomalyco/opencode/releases` | `v2.x`、`v1.19.x`、`cli-rs-v*`（opencode-native）、`process-daemon-v*`、`vscode-v*` 等标签 | `gh api repos/anomalyco/opencode/releases/tags/<tag> --jq .body`；收大版本节点与形态变化（v1.0.0、Rust 客户端 preview.1） |
+| 官方笔记 | `anoma.ly/notes/` | Anomaly 团队的架构文章，现有 `opencode-2-0`（2026-10-12）与 `opencode-reloaded`（2026-09-21） | 正文是逐词 span 的动效排版，需按词还原（见「已知问题」） |
+| Changelog 站 | `opencode.ai/changelog`、`/changelog/<version>` | 逐版发布说明，最早的页面是 v2.2.0 | 版本页有 JSON-LD 日期；只用于核对版本节点 |
+| Console | `opencode.ai/console`、`docs/console/*` | 工作区、推理网关、策略、预算、harness 接入 | 同文档；计费与成员管理等操作页不收 |
+| 社区 | Discord、X（`@opencode`） | 公告与讨论 | 不作为资料；公司在 X 上的声明可写进媒体报道的收录说明 |
+
+## 收集进度
+
+第一批（2026-12-14）已收 34 篇：
+
+- 官方文档 22 篇（中文版）：简介、Agents、工具、上下文压缩、权限、Policies、Skills、插件、MCP 服务器、指令、引用、快照、预热、模型、提供商、配置、CLI 简介、ACP、控制台简介、Harnesses、企业版、从 V1 迁移。
+- 官方其他 5 篇：`README.zh.md`（2026-11-23 提交）、`anoma.ly` 的 OpenCode 2.0 与 OpenCode Reloaded、GitHub Release v1.0.0、`cli-rs-v0.1.0-preview.1`。
+- 媒体 2 篇：TechCrunch 的 Console 泄露报道（2026-10-19）、Tech Funding News 的公司背景（2026-01-13，Wayback 快照）。
+- 社区 5 篇：heyuan110 两周实测（2026-03-13）、zengineer 源码级架构分析（2026-04-09）、Cloudflare 的 AI 代码评审实践（2026-04-20）、Flavio Copes 的 Code Mode 解析（2026-10-17）、StepSecurity 的泄露事件分析（2026-10-18）。
+
+以后待收：
+
+1. 文档原文更新：按「原文更新」流程比对 `updatedAt` 中的提交号；`docs/config`、`docs/providers`、`docs/enterprise` 变动最频繁。
+2. 新的版本节点：v2 系列的后续大版本、`cli-rs` 转正式版、`process-daemon` 首次进入文档时再看。
+3. 未收的文档页：`attachments`、`themes`、`network`、`formatters`、`websearch`、`troubleshooting`、`cli/{config,tui,web,commands,providers,plugins,keybinds,theme}`、`build/*`、`console/{billing,members,models,providers,go,api/*,scim,sso,workspaces,websearch,harnesses/*}`，按分析需要再评估。
+4. 取不到全文的：TowardsAI 的《OpenCode 2.0 Turned Your Coding Agent Into a Daemon》（403，无快照）、Medium（ai.sulat.com）的《How OpenCode went from zero to titan in eight months》（403，CDX 只有 307）、Medium 上的 `codexpedite` 评测（未尝试，疑为 AI 生成）。
+5. 判断后不收的评测站：deska.dev、swanbase.co、promptquorum、GILD、vdf.ai 的「OpenCode Review」类页面，内容为 SEO 横评或推广，且数字互相矛盾。
+6. 行业综合候选（本会话按「一个产品一个会话」未收）：JetBrains 的《AI Coding Agents: Adoption Trends》（2026-08，含 OpenCode 7% 采用率）；知乎《「从夯到拉」2026 年 AI 编程工具全景测评》（数字停留在 2025 年，需核实是否值得）。
 
 ## 媒体与社区检索
 
-- 英文检索词：`opencode terminal coding agent`、`opencode.ai`、`OpenCode vs Claude Code`
-- 中文检索词：`OpenCode 编程 智能体`
-- 重点媒体与作者：首轮收集后补充。
-- 检索结果中的 SEO 横评站、AI 生成的「Best AI coding agents 2026」类榜单不收（2026-12-01 选品时见到大量此类页面，排名和模型版本互相矛盾）。
+- 英文检索词：`opencode terminal coding agent`、`opencode.ai`、`OpenCode 2.0`、`OpenCode vs Claude Code`、`opencode code mode`、`opencode security breach`、`opencode architecture`
+- 中文检索词：`OpenCode 编程 智能体`、`OpenCode 评测`、`OpenCode 2.0`
+- 有实测或独立分析的作者：Bruce（heyuan110.com，两周实测）、LJ（zengineer.blog，源码分析）、Flavio Copes（Code Mode）、Ashish Kurmi（StepSecurity）、Cloudflare 工程博客。
+- 一手报道：TechCrunch（Console 泄露，引公司声明与用户损失）、Tech Funding News（公司背景，2026-01）。
+- 检索结果中的 SEO 横评站、AI 生成的「Best AI coding agents 2026」类榜单不收；`OpenCode Review` 同题页面很多，先看有没有实测过程或原始数据。
 
 ## 已知问题
 
-（首轮收集后补充：页面结构、抓取限制、日期取法、同一篇文章的多个地址等。）
+- **文档收中文版。** `https://opencode.ai/zh/docs/<path>.md` 返回官方中文 Markdown，`translation: 不需要`，英文页与 `.md` 地址填 `altUrls`。部分页面标题仍是英文（Agents、Skills、Policies、Harnesses、ACP、Intro），frontmatter 的 `title` 加了中文括注，正文不动。
+- **文档日期取提交。** 文档页不标发布日期，`date` 取仓库 `services/site/src/docs/content/zh/` 下对应文件的最后提交日期（UTC），`updatedAt` 记提交号（如 `67cef7e6af`）。
+- **代码块标题要改写。** 文档 Markdown 里代码块写作 ` ```jsonc title="opencode.jsonc" `；本站 Hugo 只认 `{title="…"}` 写法，且没有 `jsonc` 词法分析器（`jsonc + {title=}` 时标题会被静默丢掉），所以收集时统一改写为 ` ```json {title="…"} `。这一步只影响高亮与标题显示，代码内容不变。
+- **组件渲染。** 文档源里的 `<Callout type="warning">`、`<Card>` 在 `.md` 接口里仍是原样，收成资料时转成带「**警告**：」「**提示**：」的引用块与链接行。
+- **站内锚点。** 中文页的标题锚点与英文原页不同，页内 `](#anchor)` 链接会在对应标题后加 `{#anchor}` 显式固定；标题按中英文件逐一对齐后写入。
+- **anoma.ly 的正文要按词还原。** 页面把每个词拆进 `span.j-word > span.j-piece`，行内还叠了 `aria-hidden` 的动效副本（不去掉会得到「hot hot hot reloading」）。做法：删掉 `aria-hidden`、`canvas`、`svg`，逐词拼接 `.j-piece`，保留其中的 `<a>`，再用 markdownify 转。脚本是临时的，用完不留在仓库。
+- **文档站有 `.md` 接口。** 除文档外，`opencode.ai/changelog/<v>` 与 `/zh/docs/<path>` 都有对应的 `.md`（changelog 页的 `.md` 未必有），抓取前先试 `.md`，比 HTML 抽取干净。
+- **版本号分布。** GitHub Releases 里有 `v2.x` 与 `v1.19.x` 并存；`v2.0.0` 只有 tag 没有 Release；`CHANGELOG.md` 只覆盖 v2.0.26 之后。收版本节点时以 `v1.0.0`、`anoma.ly` 的 2.0 文章、`cli-rs` preview 为准，不要按 `v2.0.0` 找不到 Release 认为资料缺失。
+- **抓取限制。** Tech Funding News 直接下载 403，用 Wayback 快照（`id_`）取 `.entry-content`；Medium（towardsai、ai.sulat.com）对 curl 与 Wayback 都拿不到正文，不收。Cloudflare 博客的图片是懒加载占位，`src` 是 `data:image/...`，要换回 `data-lightbox-src` 或 `_image?href=` 的原始地址再下载。
 
 ## 命名约定
 
-（首轮收集后补充本产品特有的 slug 约定。）
+- 官方文档：`YYYY-MM-DD-docs-<名称>`，日期取文件最后提交日期，如 `2026-11-28-docs-agents`、`2026-12-05-docs-migrate-v1`；ACP 用 `docs-cli-acp`，Harnesses 用 `docs-console-harnesses`。
+- 官方文章与版本：`YYYY-MM-DD-opencode-2-0`、`YYYY-MM-DD-opencode-reloaded`、`YYYY-MM-DD-release-v1-0-0`、`YYYY-MM-DD-release-cli-rs-preview-1`、`YYYY-MM-DD-repo-readme`。
+- 媒体：`YYYY-MM-DD-<媒体>-<主题>`，如 `2026-10-19-techcrunch-console-breach`。
+- 社区：`YYYY-MM-DD-<作者或站点>-<主题>`，如 `2026-04-09-zengineer-architecture`。
