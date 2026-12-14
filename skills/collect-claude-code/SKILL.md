@@ -13,7 +13,7 @@ description: 收集 Claude Code（Anthropic）的资料时使用：Claude Code �
 | --- | --- |
 | 优先级 | P0（见 `skills/collect-sources/references/tracking.md`） |
 | 产品目录 | `content/zh-cn/docs/claude-code/`（2026-12-01 建立） |
-| 最后收集日期 | 2026-12-02（第一批，见下面「收集进度」） |
+| 最后收集日期 | 2026-12-14（第一批 2026-12-02、增量第二批 2026-12-14，见下面「收集进度」） |
 
 ## 背景
 
@@ -36,8 +36,10 @@ description: 收集 Claude Code（Anthropic）的资料时使用：Claude Code �
 
 | 渠道 | 地址 | 内容 | 抓取方法 |
 | --- | --- | --- | --- |
-| 官方文档 | `code.claude.com/docs/en/<页面>`（旧地址 `docs.anthropic.com/en/docs/claude-code` 重定向到这里） | 231 页（2026-12-02），索引在 `code.claude.com/docs/llms.txt` | 页面地址加 `.md` 直接取 Markdown；开头三行「Documentation Index」引用块删去，唯一的一级标题降为普通文本；图片链接里的 `\&` 先换成 `&` 再下载 |
-| 更新日志 | `github.com/anthropics/claude-code` 的 `CHANGELOG.md`；文档站 `/docs/en/changelog` 由它生成 | 451 个版本（0.2.21–2.1.335），约 150 万字符 | `raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md`；版本标题不带日期，日期从 `registry.npmjs.org/@anthropic-ai/claude-code` 的 `time` 字段取（8 个早期版本查不到） |
+| 官方文档 | `code.claude.com/docs/en/<页面>`（旧地址 `docs.anthropic.com/en/docs/claude-code` 重定向到这里） | 228 页（2026-12-14），索引在 `code.claude.com/docs/llms.txt` | 页面地址加 `.md` 直接取 Markdown；2026-12-14 取到的 `.md` 开头多了一段给 agent 的 YAML frontmatter（search API 说明），连同「Documentation Index」引用块一起删去，唯一的一级标题降为普通文本；图片链接里的 `\&` 先换成 `&` 再下载 |
+| 更新日志 | `github.com/anthropics/claude-code` 的 `CHANGELOG.md`；文档站 `/docs/en/changelog` 由它生成 | 458 个版本（0.2.21–2.1.346），约 162 万字符 | `raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md`；版本标题不带日期，日期从 `registry.npmjs.org/@anthropic-ai/claude-code` 的 `time` 字段取（8 个早期版本查不到） |
+| 开发者博客 | `claude.dev/blog/<slug>` | 工程实践：代码评审与审批、harness 设计、验证、云会话、多智能体 | 页面提供同名的 `<slug>.md`（页内「Copy markdown」），直接下载；`.md` 开头是 `Author/Published/URL` 列表和一条 `---`，删去；一级标题降为普通文本；部分文章的图表在 `.md` 里以斜体「*Figure: …*」文字说明代替图片，照录，不收图 |
+| 产品更新 | `claude.com/changelog/<slug>`；按产品筛选 `?product=claude-code` | 功能发布、管理控制、版本与计划要求 | 直接下载网页后 `extract.py`；正文很短，删去页首的 Product/Feature/Surface/Department/Account type 标签、Related links/Share 和页尾「Earlier updates」列表。页面不署名，`author` 写「未署名」。列表首屏 20 条，没有可用的分页参数，更早的条目只能从 `claude.com/sitemap.xml` 或站内链接找 |
 | 工程博客 | `anthropic.com/engineering/<slug>`；部分文章移到 `/research/` | harness、上下文工程、权限与沙箱 | 列表页的 slug 在 Next.js 内嵌数据里（`slug…current`），`anthropic.com/sitemap.xml` 不含 engineering；直接下载后 `extract.py` |
 | 新闻 | `anthropic.com/news/<slug>` | 发布公告 | sitemap 可列出；直接下载后 `extract.py` |
 | 产品文章 | `claude.com/resources/articles/<slug>`（旧的 `claude.com/blog/<slug>` 并入这里） | 功能发布、用法指南、客户案例 | `claude.com/sitemap.xml` 中英文文章约 300 篇，2026-12-02 与 Claude Code 相关的 65 篇；直接下载后 `extract.py` |
@@ -55,19 +57,36 @@ description: 收集 Claude Code（Anthropic）的资料时使用：Claude Code �
 
 判定为重复：`anthropic.com/engineering/claude-code-best-practices` 重定向到文档 best-practices；`anthropic.com/engineering/building-agents-with-the-claude-agent-sdk` 重定向到 claude.com 同名文章；claude.com 的「Beyond permission prompts」（标 2025-10-08）与工程博客 sandboxing 是同一篇的两个版本，只收工程博客版。地址都记在对应页面的 `altUrls`。
 
+第二批（2026-12-14，增量）新收 11 篇、更新 1 篇，除更新日志外全部待翻译：
+
+- claude.dev 开发者博客 2 篇（2026-12-14 新发现的渠道）：Our PRs doubled every 45 days（12-08，Mohamed Hegazy，代码评审与 Claude Approvals）、Unhobbling agent harnesses（12-08，Lance Martin，harness 反模式与 harness-audit/prompt-audit）。
+- claude.com 文章 1 篇：Understanding the business value of Claude Code（12-03，IDC 委托的研究，四家企业的 SDLC 数据）。
+- claude.com changelog 4 篇：从终端添加 connector（12-03）、VS Code 的 New Look（12-07）、管理员锁定 effort 级别（12-08）、VS Code 读取终端与打开标签页（12-13）。
+- 文档 1 页：eval-builder（12-14 收，12-02 的索引里还没有这一页；用历史 PR 回放测试 `/code-review`，公开 beta，要求 2.1.346）。
+- 研究 1 篇：Can coding agents accelerate social science?（12-07，给 400 名社会科学研究者随机提供 Claude Code 的对照试验）。
+- 社区 2 篇：DevelopersIO 对 2.1.340 的实测（12-09，accept edits 模式 `mv` 的确认与 `lockedEffortLevel`）、Erik van de Blaak 的每周 Claude Code 汇总（12-11，2.1.339–2.1.345 的变化、文档与 changelog 不一致之处、Windows 行为）。
+- 更新日志：覆盖 `original.md` 到 2.1.346（12-11），`date`、`updatedAt`、`collectedAt` 一并更新；目录名仍是 `2026-12-02-changelog`，不随日期改名。
+
+第二批没收的：claude.com/changelog 的 status page uptime 条目（运维计量方式，不是产品功能）；「Also shipped this week: December 7–11」（多产品周报，Claude Code 部分与 changelog 重复）；AI Tracker、sysnote、darkfactory、AI Gazette、claude-news.today、aftergradient、aiparabellum 等聚合站或疑似 AI 生成的内容；Sulat 对 harness 指南的七模型复现（有实验数据，但页面不署名作者，无法确认来源）；The New Stack 的 harness 报道（正文被站点拒绝直接下载，且主要是官方文章的转述）。
+
 以后待收：
 
-1. 文档其余页：hooks 参考页（约 30 万字符，第一批只收 hooks-guide）、agent-sdk 其余约 33 页、plugins 与 mods 约 30 页、code-review、pr-steward、approvals、routines、workflows、worktrees、agent-view、goal、code-mode、advisor、model-config、settings、cloud-environments、self-hosted-environments、costs、data-usage 等，按分析需要再评估。安装、IDE 配置、企业网关、计费等操作页默认不收。
-2. 工程博客第一批没收的：advanced-tool-use、code-execution-with-mcp（正文不提 Claude Code）、infrastructure-noise（agent 编码评测的基础设施噪声，可考虑放 industry）、components-of-agent-memory、redesigning-source-control（只顺带提到 Claude Code），按分析需要再评估。
-3. claude.com 其余约 50 篇相关文章（用法指南、客户案例、黑客松）：客户案例与获奖名单默认不收；`steering-claude-code-skills-hooks-rules-subagents-and-more`、`how-claude-code-works-in-large-codebases`、`enterprise-guide-to-securing-coding-agents`、`claude-opus-5-5-built-for-coding-sessions-that-use-more-context` 等讲机制的再评估。
-4. Code with Claude 演讲：查文字稿，有文字稿才收。
-5. 第三批：媒体、社区与 industry 横评。
+1. claude.dev 在 2026-12-08 之前的 8 篇（第一批不知道这个渠道，漏收）：A practical guide to shipping with Claude Code（2026-11-24）、Using a “chaos loop” to harden the Claude Docs launch（11-17）、How the Claude Code team thinks about verification（11-16）、Safely scaling multi-agent teams with Claude Fable 5.2（11-09）、Which Claude model should you build with（11-09）、How the Claude Code team does code review（10-15）、Building effective agent automations（10-08）、Claude Code in the cloud（10-06），按分析需要评估。
+2. claude.com/changelog 在 2026-11-13 及更早的 Claude Code 条目（sitemap 中 `/changelog/claude-code-*` 约 30 条），与 GitHub 版本更新日志重复度较高，按分析需要再评估。
+3. 第一批漏掉的官方资料：`anthropic.com/features/making-of-claude-code`（2026-10-10 更新）、`anthropic.com/news/apple-xcode-claude-agent-sdk`（2026-02-03，Xcode 26.3 集成 Claude Agent SDK）、`claude.com/resources/articles/introducing-claude-ship`（2026-11-23）、`anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation`（2026-10-22）。
+4. 文档新增的 `sandbox-admin-config`、`sandbox-reference`、`sandbox-setup`、`sandbox-troubleshooting` 是从 sandboxing 页拆出的，内容重复；`vs-code-guide`、`vs-code-settings`、`vs-code-troubleshooting` 属 IDE 配置与排错页，默认不收。
+5. 文档其余页按第一批的清单继续评估：hooks 参考页、agent-sdk 其余约 33 页、plugins 与 mods 约 30 页、code-review、pr-steward、approvals、routines、workflows、worktrees、agent-view、goal、code-mode、advisor、model-config、settings、cloud-environments、self-hosted-environments、costs、data-usage 等。
+6. 工程博客第一批没收的：advanced-tool-use、code-execution-with-mcp（正文不提 Claude Code）、infrastructure-noise（agent 编码评测的基础设施噪声，可考虑放 industry）、components-of-agent-memory、redesigning-source-control（只顺带提到 Claude Code），按分析需要再评估。
+7. claude.com 其余约 50 篇相关文章（用法指南、客户案例、黑客松）：客户案例与获奖名单默认不收；`steering-claude-code-skills-hooks-rules-subagents-and-more`、`how-claude-code-works-in-large-codebases`、`enterprise-guide-to-securing-coding-agents`、`claude-opus-5-5-built-for-coding-sessions-that-use-more-context` 等讲机制的再评估。
+8. Code with Claude 演讲：查文字稿，有文字稿才收。
+9. 第三批：媒体、社区与 industry 横评。
 
 ## 媒体与社区检索
 
 - 英文检索词：`Claude Code`、`Claude Code review`、`Claude Code hooks`、`Claude Agent SDK`
 - 中文检索词：`Claude Code 实测`、`Claude Code 使用`
-- 重点媒体与作者：第三批收集后补充。
+- 2026-12-14 检索评估（第二批）：收 DevelopersIO（`dev.classmethod.jp`，Claude Code 版本更新与实机验证）和 Erik van de Blaak 的每周 Claude Code 汇总（`vandeblaak.com/blog/`，英文版加 `?lang=en`，作者在 Windows 上自用 2.1.341，会核对文档与 changelog 的不一致）。他的前一版英文周报有 `?lang=en` 时正文完整。
+- 2026-12-14 评估后不收：AI Tracker（`ai-tracker.rootstudio.io`）、sysnote.net、darkfactory.dev、AI Gazette（`ravilution.ai`）、claude-news.today、aftergradient.com、aiparabellum.com、claude-media.com、claudenews.com.br 等版本更新汇总，多为模板化或疑似 AI 生成，且与 GitHub 更新日志重复；Sulat 的七模型复现（`news.sulat.com`，有实验数据，但页面无作者署名）；52nlp 对 claude.dev 文章的全文翻译（与原文重复）。
 - 检索结果中的 SEO 横评站、AI 生成的「Best AI coding agents 2026」类榜单不收（2026-12-01 选品时见到大量此类页面，排名和模型版本互相矛盾）。
 
 ## 已知问题
@@ -76,7 +95,10 @@ description: 收集 Claude Code（Anthropic）的资料时使用：Claude Code �
 - 文档 `.md` 中的站内链接指向 `.md` 地址，照原样保留。
 - anthropic.com 页面抽取后，开头有「### 01…」目录行、头图、Published/Team/Category/Topics 定义列表和「Related articles … [View more]」，删到 `[View more]` 为止（没有时删到 Topics 列表末尾）；标题里粗体拆开的地方会丢空格（`auto mode:a`），要补上。作者在文末 Acknowledgments 的「Written by」。
 - anthropic.com 的 YouTube 视频抽取后是「Video thumbnail」图片，缩略图 URL 里有视频 ID（`vi%2F<ID>`），改为 `[视频：…](https://www.youtube.com/watch?v=<ID>)`；`<video>` 的 mp4 在 `assets.claude.com`。
-- claude.com 文章抽取后，开头有 Category、Product、Date、Reading time、Share 列表，删到 `- Share`；页尾从 `## Related articles` 起删去。YouTube 嵌入是 iframe，抽取结果里没有，要用脚本从 HTML 找出后补占位行。文章不署名。
+- claude.com 文章抽取后，开头有 Category、Product、Date、Reading time、Share 列表，删到 `- Share`；页尾从 `## Related articles` 起删去。YouTube 嵌入是 iframe，抽取结果里没有，要用脚本从 HTML 找出后补占位行。文章不署名。链接文字里常带「(opens in new tab)」，去掉。
+- claude.com/changelog 页面正文很短，没有一级标题；日期只在页面顶部和列表里（`Dec 13, 2026`），`extract.py` 不抽日期，`date` 从页面读。页尾的「Earlier updates」是其他条目，删掉。
+- claude.dev 的 `.md` 版把图表换成斜体「*Figure: …*」文字说明，没有图片；需要图时只能从网页版取。博客没有 RSS（`/blog/rss.xml` 返回 404），列表页只显示最近的若干篇。
+- anthropic.com 研究页的 Acknowledgments 里，作者名是从 `/search?author=…` 链接来的，抽取后带 `\*→`；作者已写在 frontmatter，这里改成纯文本姓名，去掉搜索链接。
 - Claude 4 公告里有一张约 10 MB 的 GIF，改为链接行。
 
 ## 命名约定
