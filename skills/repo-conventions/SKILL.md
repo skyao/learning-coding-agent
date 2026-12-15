@@ -12,6 +12,7 @@ description: 编程智能体学习笔记仓库的通用约定：git 提交与推
 ## 提交与推送
 
 - 直接在 `main` 上提交、推送（这个仓库的习惯）。提交信息用「阶段: 内容」格式，如 `collect: muse 5 篇`、`analysis: workbuddy 总览与 11 个主题`、`sources: …（某某分析中发现）`、`analyze: progress.md 记入…`。资料页的修改与分析页、进度文件分开提交。
+- 多个会话可能同时在同一工作区改文件（2026-12-15 收集 DeepSeek Harness 时，工作区里出现其他会话尚未提交的 pi、codex、industry 改动）。提交时只 `git add` 本次改动的具体路径，不要用 `git add -A` 或通配把别的会话的未提交文件带进来。
 - **推送被拒时先 fetch 再 rebase。** 常有多个会话同时往 `main` 推送（例如一个会话在分析，另一个在收集）。推送被拒（non-fast-forward）时：
   1. `git fetch`，用 `git log --oneline HEAD..@{u}` 和 `git diff --stat HEAD...@{u}` 看远端多了什么；
   2. 确认远端改动与本次改动的文件不重叠后，`git rebase @{u}` 再推送；不用 merge，不用 force；有重叠时停下来告诉用户；
