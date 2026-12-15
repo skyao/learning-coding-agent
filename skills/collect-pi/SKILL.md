@@ -13,7 +13,7 @@ description: 收集 Pi（开源编程智能体，作者 Mario Zechner，2026-04 
 | --- | --- |
 | 优先级 | P0（见 `skills/collect-sources/references/tracking.md`） |
 | 产品目录 | `content/zh-cn/docs/pi/`（2026-12-01 建立） |
-| 最后收集日期 | 2026-12-15（第四批，见下面「收集进度」） |
+| 最后收集日期 | 2026-12-15（第五批，见下面「收集进度」） |
 
 ## 背景
 
@@ -75,6 +75,17 @@ description: 收集 Pi（开源编程智能体，作者 Mario Zechner，2026-04 
 - community：Lizard 博客「Pi coding agent: setup, models and running it in a cloud sandbox」（12-10）：云沙箱厂商的 Pi 指南与在 cloud microVM 中的实测（发布方与产品关系在收录说明注明）。
 - 原文更新 7 篇：仓库文档 `skills`、`extensions`、`codemode`、`mcp`、`sdk` 和根目录 README（新增 forks 与 Google AI Ultra 登录说明）；Flavio Copes「A deep dive into Pi」更新到 1.9/1.10 内容（页面标注 Updated 2026-12-09）。按「原文更新」规则覆盖 original.md 并更新 updatedAt、collectedAt，删去旧译文，`translation` 改回「待翻译」（旧译文由 git 保留）；摘要按新版更新。
 
+第五批（2026-12-15 晚，补收此前漏收的社区资料）新增 6 篇，均在 community：
+
+- Kevin Cearns「A Coding Agent for a Third of a Dollar: Pi, DeepSeek and Qwen on OpenRouter」（2026-11-08）：用 Pi 经 OpenRouter 测五个 DeepSeek/Qwen 开放权重模型，两个任务共 18 次 session、合计 0.31 美元；发现成本与结果受上游服务商和精度影响，并记录一次 agent 在错误目录跑隐藏测试的事故。此前漏收。
+- Chen Glenn / CyberQ「pi 實測教學：極簡 coding agent，接上自架 LLM 並自己寫擴充」（2026-10-13，更新 10-15，繁体中文）：在 Linux ARM64 装 Pi 1.1.0，接自架 DeepSeek V4.1 Flash（经 LiteLLM），与 Claude Sonnet 5.5 对照修 bug，并演示 AGENTS.md、prompt template、skill、自写 extension、session 分支、脚本化与遥测开关。此前漏收。
+- Thomas Wiegold「Pi Coding Agent: The SDK Is the Real Reason to Care」（2026-08-08，更新 08-16）：一周使用记录、扩展清单、安全模型批评，以及用 SDK 构建文档处理 agent 的完整示例。此前漏收。
+- Bryan Low「Replacing Pi with Kopi」（2026-11-27）：作者为 Pi 写了约 9,000 行扩展与 17,700 行测试、依赖 14 处未文档化行为，最终改用基于 PiG 的 Go 实现 Kopi；文中记录了 Pi 扩展与 SDK 的边界及 18 次对比运行。此前漏收。
+- Jeremy Tuloup、Duc Trung Le / Notebook.link「Pi: A Coding Agent in the JupyterLite Terminal」（2026-12-03）：在浏览器 JupyterLite 终端通过 jupyter-ai-pi-lite 运行 Pi，介绍 JupyterLab 工具、权限询问、API key 隔离与浏览器内限制。厂商博客。
+- Soren Atelier / Kanaries「Pi Coding Agent 1.0 使用教程：安装、接入模型（含 Ollama 本地模型）并跑通第一个任务」（2026-10-04，简体中文）：macOS 上用 Pi 1.0.2 + Ollama `qwen3-vl:8b` 的实测范围与耗时、只读模式、AGENTS.md 加载、安全默认与排查表。厂商文档站，文末推荐 RunCell。此前漏收。
+
+本批核对官方渠道（2026-12-15 晚）：最新 Release 仍为 v1.10.0（12-11），Earendil feed 最新 Radius（12-10），RFC 无新增，Mario 与 Armin 博客无新增讲 Pi 的文章，已收仓库文档的最后提交号与 `updatedAt` 一致。Archived 页面未列入官方。
+
 以后待收：
 
 1. 1.x 以后的版本说明：按小版本系列收，见「命名约定」；下一批从 1.10.x 补丁和 1.11.0 起。以后每个大版本（2.0 等）同样处理。
@@ -92,7 +103,8 @@ description: 收集 Pi（开源编程智能体，作者 Mario Zechner，2026-04 
 - Armin 博客（2026-12-15 评估）：2026-10-06「What is Codemode」讲 Pi 1.0 的 Codemode 与 MCP，本轮补收；2026-09 至 2026-12 的其余新文（qwen3-custom-voices、deser、pdoom、interpreting-pangram、poisoning、irontown、bob、debugging-routers、a-language-for-nobody）正文不提 Pi，不收。
 - 2026-12-15 评估：收 Lizard 博客的 Pi 指南与云沙箱实测（社区，厂商博客，文中有实际命令与输出）；不收 dvnc.dev 的 Pi 评测（带联盟链接的多主题 SEO 站）、betterclaw.io 的安装指南（SEO 搭建指南）、developersdigest.tech 的 pi Deep Dive（2026-08-23，二手整理）。Reddit r/PiCodingAgent 与 Hacker News 上关于 Pi 1.9.1 启动时展示 Radius 全屏介绍页的讨论、GitHub issue #13002 是用户反应，不是独立资料；相关产品变化已记在版本说明。检索未发现 2026-12-02 之后专门报道 Pi 或 Radius 的科技媒体文章。
 - 2026-12-02 评估后不收：CSDN「Pi 深度解析」（aicoding.csdn.net，README 转述，无实测）、agentic-ai.readthedocs.io 的 Pi 词条（二手整理）、Real Python 的 Pi 词条（Cloudflare 拦截，参考词条）、dev.to andrew-ooo 评测（404）、gradually.ai（SEO 站）。arXiv 2604.25850、2605.13357 是通用 harness engineering 论文，正文不提 Pi，留给 industry 评估。
-- 主流科技媒体（The New Stack、The Register、heise、InfoQ）2026-12-01 没有检索到专门报道；eWeek 2026-05-01 一篇是对 Armin 博客的转述，不收。
+- 主流科技媒体（The New Stack、The Register、heise、InfoQ）2026-12-01 没有检索到专门报道；eWeek 2026-05-01 一篇是对 Armin 博客的转述，不收。2026-12-15 晚补查：The Register 2026-10-02「Pi coding agent pulls a 180 and adds MCP support」是专门报道，但内容为官方 1.0 公告与博客的复述，无采访或实测，不收；2026-12-07 的标准组织报道只顺带提到 Pi。CyberQ 2026-10-02 的 Pi 1.0 报道亦为公告介绍，未收。
+- 2026-12-15 晚评估不收：Sulat 2026-10-01 的 Pi 1.0 简讯（官方公告摘要）；Northlight 2026-12-11「Pi 1.9.1 opens with a full-screen ad for its paid tier」（AI agent 与人工 curator 整理的 feed，内容是 1.9.1 版本说明、Reddit/HN/GitHub issue 反应的综合，用户反应此前已判定不作独立资料）；developersdigest.tech 的 Hands-On With Pi（2026-08-23，此前已按二手整理拒收）；dev.to Theoklitos Bampouris 的自我扩展会话记录（2026-04，Pi 0.x 时期，偏感想）；VerveCode 的扩展与 X Premium 设置指南（2026-11-07，偏操作步骤，部分转述其他文章）；腾讯云开发者社区「到底什么样的人，值得花时间学 Pi」（职业建议式列文）；Vancine 的 8 个中国模型基准页（SPA 无正文、无作者与日期，厂商推广）；Emergent.FM、bulletinofindia、toolsnetwork、guthlabs、piagent.fyi 等聚合/摘要站。Sulat 2026-12-11 的 psh 实测写的是 Earendil 另一项目 psh（只提到 Pi 的 bash 启动方式与未来 pi-env），主体不是 Pi，未收；如需归 industry 社区资料可再评估。
 - 有实测或一手内容的来源：heyuan110.com（Bruce）、glukhov.org、flaviocopes.com（站点给每篇文章提供 `.md` 版，地址把末尾的 `/` 换成 `.md`，可直接存档）、Composio 博客、Databricks 博客；播客 Syntax #976、The Weekly Dev's Brew #19 有文字稿，AI Engineer 演讲页有文字稿下载。
 - 未收、可再评估：redreamality.com 的 Pi 1.0 Codemode 分析（无实测）、agenticcontrolplane.com 的 pi-acp 文章（厂商推广）、Towards AI 两篇（会员墙）、oh-my-pi 社区分支。
 - 检索结果中的 SEO 横评站、AI 生成的榜单与「解读」不收：eesel.ai、standardcompute.com、explainx.ai、vibecodinghub.org、9to6ai.com、tokenstead.ai、dynamicbusiness.com、ailinklab.com、vdf.ai、aibacon.net、aicoder.com、ai-tldr.dev、agent-wars.com、agmazon.com、implicator.ai、alphasignal.ai、rywalker.com、zenml.io（LLMOps 数据库的二手摘要）等；它们给出的 star 数、HN 分数互相矛盾。
@@ -113,6 +125,8 @@ description: 收集 Pi（开源编程智能体，作者 Mario Zechner，2026-04 
 - 仓库文档的相对链接在 2026-12 后大量改回相对路径；更新 `original.md` 时按文件所在目录补成 GitHub 绝对地址（目录链接用 `tree/main/…`，文件用 `blob/main/…`），README 的链接以仓库根目录为基准。
 - Flavio Copes 的 `.md` 版（2026-12-15 取文时）开头新增了 `# 标题`、`Author: … | Published: … | Updated: …` 元信息行和 `<video>` HTML，取文时删去标题与元信息行、视频改为占位行；图片地址带 `?v=` 缓存参数，重新下载后用 `shrink_images.py` 压缩。
 - Lizard 博客页 `extract.py` 的 `auto` 选择会因找不到 `article` 报错，用 `main` 选择器抽取后截去页面首尾的导航、分享组件和页尾 CTA（FAQ 保留）。
+- 2026-12-15 第五批补查经验：只按英文词检索会漏掉发布已有一段时间的社区长文；本批通过多渠道补搜找回 2026-08 至 2026-11 的 5 篇个人博客/中文实测。以后补查时同时搜英文、繁体中文与站内个人博客；Notebook.link 一类厂商集成的细节在其官方博客，正文从博客获取、产品页本身不收。
+- 2026-12-15 第五批页面处理：CyberQ 文章页首尾各出现一次同一张作者头像，正文第一张配图在页首和正文各出现一次（页首为特色图），都只保留一份；Kanaries 文档页的 `extract.py` 输出夹带“热门文章”导航与页尾推荐列表，按标题位置截去；Notebook.link 的三段内嵌 `<video>` 在抽取结果里为空链接，需按原页面顺序改成 `[视频：…]` 占位行并补全绝对地址；kcearns.tech 页面提供 `.md` 版，收录 HTML 正文并把 `.md` 地址放进 `altUrls`。
 
 ## 命名约定
 
