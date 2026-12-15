@@ -13,7 +13,7 @@ description: 收集 OpenAI Codex（OpenAI）的资料时使用：OpenAI Codex �
 | --- | --- |
 | 优先级 | P0（见 `skills/collect-sources/references/tracking.md`） |
 | 产品目录 | `content/zh-cn/docs/codex/`（2026-12-01 建立） |
-| 最后收集日期 | 2026-12-04（第一批、第二批，见下面「收集进度」） |
+| 最后收集日期 | 2026-12-15（第一批至第三批，见下面「收集进度」） |
 
 ## 背景
 
@@ -38,8 +38,8 @@ description: 收集 OpenAI Codex（OpenAI）的资料时使用：OpenAI Codex �
 
 | 渠道 | 地址 | 内容 | 抓取方法 |
 | --- | --- | --- | --- |
-| 官方文档 | `learn.chatgpt.com/docs/<页面>`（旧地址 `developers.openai.com/codex/...` 重定向到这里，与 ChatGPT 文档合并） | 约 215 页（2026-12-04），索引在 `learn.chatgpt.com/docs/llms.txt` | 页面地址加 `.md` 直接取 Markdown；删去开头「For the complete documentation index」引用行，唯一的一级标题降为普通文本；MDX 组件（`<ContentModeSwitch>`、`<PricingCard>`、`<ModelDetails>` 等）照原样保留 |
-| 更新日志 | `learn.chatgpt.com/docs/changelog`（没有 `.md` 版本） | 201 个条目（2025-05-19–2026-12-04）：Codex CLI、Codex app、ChatGPT for iOS、模型公告 | 直接下载网页（约 4.3 MB），从 `#codex-changelog-content` 按 `section[id^=month-]` 与 `li.scroll-mt-28` 重建「月份 → 条目」，日期在 `<time>`，标题在 `<h3>`；脚本做法见下面「已知问题」 |
+| 官方文档 | `learn.chatgpt.com/docs/<页面>`（旧地址 `developers.openai.com/codex/...` 重定向到这里，与 ChatGPT 文档合并） | 页面与 ChatGPT 文档合并、数量持续增加（2026-12-15 查看），索引在 `learn.chatgpt.com/docs/llms.txt` | 页面地址加 `.md` 直接取 Markdown；删去开头「For the complete documentation index」引用行，唯一的一级标题降为普通文本；MDX 组件（`<ContentModeSwitch>`、`<PricingCard>`、`<ModelDetails>` 等）照原样保留 |
+| 更新日志 | `learn.chatgpt.com/docs/changelog`（没有 `.md` 版本） | 217 个条目（2025-05-19–2026-12-14）：Codex CLI、Codex app、ChatGPT for iOS、模型公告 | 直接下载网页（约 4.7 MB），从 `#codex-changelog-content` 按 `section[id^=month-]` 与 `li.scroll-mt-28` 重建「月份 → 条目」，日期在 `<time>`，标题在 `<h3>`；脚本做法见下面「已知问题」 |
 | 开源仓库 | `github.com/openai/codex` | README、CLI 发布说明（GitHub Releases，`rust-v0.x.y`） | README 用 raw 地址下载；`docs/` 目录下的文件只剩指向文档站的跳转，不收；Releases 与文档站更新日志的 CLI 条目相同，不另收。GitHub API 分页取全部 releases 时出现过 504 |
 | 新闻与工程博客 | `openai.com/index/<slug>/` | 发布公告、Codex 专用模型、harness 工程文章 | `openai.com/sitemap.xml` 是索引，Codex 相关文章在 `sitemap.xml/page/`、`/product/`、`/engineering/`、`/research/` 子地图里；直接下载（浏览器标识）后 `extract.py` |
 
@@ -67,12 +67,22 @@ description: 收集 OpenAI Codex（OpenAI）的资料时使用：OpenAI Codex �
 - 社区 13 篇：Accomplish AI 的 Heapjack/Overpatch 一手披露；Simon Willison 4 篇（逆向 Codex CLI 请求、skills 进入 Codex CLI、用 Codex 移植 JustHTML、Codex app）；Philipp Schmid 与 Zenn takiko 的 TypeScript 版 CLI 源码走读；Zachary Proser 2025 评测与 2026 回访；The Pragmatic Engineer「How Codex is built」（付费文章，节选）；Latent Space 两期（发布当天的 Codex 团队、Ryan Lopopolo 谈 harness engineering）；红杉 Training Data 一期（Hanson Wang、Alexander Embiricos）。
 - industry 1 篇：Composio「Claude Code vs Codex: 100+ Hours」（2026-08-18）。
 
+
+第三批（2026-12-15，增量）收新资料 11 篇、更新 8 篇：
+
+- 新增 Codex 文档 7 页：agent-configuration/speed（Fast 与 Ultrafast）、amazon-bedrock（用 Amazon Bedrock 运行 Codex）、customization/computer-history（Computer History）、environments/dev-box（SSH 远程 Linux dev box）、extend/record-and-replay（录制操作生成 skill）、mcp-server（移除 `codex mcp-server`，改用 app server）、whats-new/chat-and-work（12-14 Chat 与 Work 合并、ChatGPT 与 Codex 共用用量）。
+- 新增 openai.com 2 篇（2026-12-15 收集）：补录 `introducing-the-agents-api`（2026-09-10，用 Codex harness 构建云端 agent 的 Agents API）；`how-much-water-and-electricity-does-ai-use`（2026-12-09，OpenAI 对 ChatGPT 与 Codex 查询耗水耗电的测算）。
+- 新增 industry 2 篇：arXiv 论文 `verticalexploit-agents`（2026-12-04，VertEx 基准评测 Codex/Claude Code agent 为完成任务而利用漏洞，community）；The Hacker News `hackernews-vite-credential-stealer`（2026-12-14，Vite 漏洞植入后门窃取 Claude Code、Codex 等工具凭据，media，原站 Cloudflare 验证页，用 Wayback 快照）。
+- 更新 8 篇：更新日志整页覆盖（从 201 条到 217 条，最新 2026-12-14；顺带补入旧版漏收的 4 条：2026-12-01 Codex app 26.1123 与 iOS 1.2026.328、2026-11-25 iOS 1.2026.321、2026-08-27 CLI 0.150.1）；`chatgpt-work-launch` 页首新增 2026-12-14 update（旧译文保留，待只补译新增段）；文档 `pricing`、`long-running-work`、`build-skills`、`models`、`code-review`、`plugins` 有实质更新（共享用量、Persistent mode、skill description 默认省略、GPT-6.3 Astra、Capture 插件、Cloud 插件检查），覆盖原文后翻译状态改回待翻译。
+- 评估后未收：文档 `features/codex-micro`（限量硬件键盘，操作说明为主）、`environments/network-file-systems`（NFS 迁移运维细节）；openai.com 的 GPT-6.3 Astra / GPT-6 Cyber 等通用模型与安全模型文章（按模型原则不收）、客户案例（Codex 默认不收）、`devday-2026-recap` 仍抽不出正文、`separating-signal-from-noise-coding-evaluations`（SWE-Bench Pro 评测有效性，非 Codex 专项）；The Register 2026-12-11 对 VertEx 论文的报道（已收一手论文，不另收转述）。
+
 ## 媒体与社区检索
 
 - 英文检索词：`OpenAI Codex agent`、`Codex CLI`、`Codex app`、`Codex cloud`
 - 中文检索词：`OpenAI Codex 编程`、`Codex CLI 实测`
 - 重点媒体与作者（2026-12-04 第二批）：Simon Willison 的 `simonwillison.net/tags/codex/`（63 篇，多为短链接评论，只收有一手实测或逆向的长文）；Latent Space、红杉 Training Data 的节目页带完整文字稿；The Pragmatic Engineer（付费，只能取公开部分）；安全研究看 Accomplish AI、Pillar Security。
 - Wayback 补收（2026-12-04 用户授权后）：收 Pillar Security「The Week of Sandbox Escapes」总览与第 2 篇 Docker socket（industry）、第 5 篇 GitPwned（codex，Codex CLI 安全命令白名单），The New Stack 2025-06-28「Testing OpenAI Codex and Comparing It to Claude Code」（industry/media）。不收：Pillar「…OpenAI just added the eighth」（讲 OpenAI 与 Hugging Face 的事件，不涉及 Codex）；The New Stack 2026-02-02 Codex app 报道（复述公告，只多几句发布会引语）；Fast Company 2026-02-27（付费文章，`isAccessibleForFree: false`，只看到开头）；DataCamp「Codex vs Claude Code」（无实测的综述；正文要用 `extract.py <html> '#main-container'` 才抽得出）。The New Stack 的 computer use 实测（`thenewstack.io/?p=22822363`）没有快照，未找到。
+- 2026-12-15 第三批补充：Google News RSS 查询（`news.google.com/rss/search?q=...`）可一次看到近期新闻标题与日期，便于按时间窗筛选；The Hacker News 的页面返回 Cloudflare 验证页，用 Wayback 快照（`id_` 地址可能是 gzip，需先解压）后以 `div.articlebody` 抽取，删去 `div.dog_two` 广告与文末推广。arXiv 论文用 `arxiv.org/html/<id>` 抽取，图片相对路径为 `<id>v2/<file>`，`localize_images.py` 的基准 URL 用 `https://arxiv.org/html/<id>v2`（末尾不加斜杠）。
 - pillar.security 对 curl 返回 TLS 握手中断（`unexpected eof while reading`），用 Wayback；文章页抽取后从一级标题起，删去作者头像、By/and/作者名、日期、「min read」行和系列头图，到文末空的 `####` 行为止（之后是推荐文章）。页面导航里也有「min read」，不能拿它当起点。
 - 2026-12-04 评估后不收：Every 的两篇 Vibe Check（会员墙，只有开头）；yage.ai 的 Codex CLI 内部实现解析（页面自注「100% AI generated」，依据是官方文章与 Pragmatic Engineer）；CSA 研究笔记（对 Accomplish 披露的二次整理）；ByteByteGo「How OpenAI Codex Works」（官方工程文章的转述）；TechCrunch 2025-05-20 综述；gihyo.jp Codex app 报道（公告转述）；InfoQ「codex agent loop」（官方文章转述）；Pragmatic Engineer 播客页（无文字稿）；SE Daily 播客页（无文字稿）；Latent Space GPT5-Codex-Max 一期（页面无文字稿）；codex.danielvaughan.com（书籍作者站，转述 Pillar 研究）；dev.to 上的各种 Codex 对比与源码导读（SEO 式，无实测）；Simon Willison 的短链接评论（/goal、subagents、Codex web 改名、Tibo 谈误删 $HOME 的 bug 等，可在分析时直接引用原帖）；Simon 的 `codex-sandbox-investigation` 研究报告（由 agent 生成）；John D. Cook 的短文。
 - 可再评估：Accomplish、Pillar 之外的 Codex 安全研究（Cymulate 的配置型沙箱逃逸、CVE-2025-59532 官方公告 `openai.com/security/advisories/cve-2025-59532/`）；ftnext 的 Codex Meetup Tokyo 源码阅读幻灯片；Givery AI Lab 的 Zenn 源码文章；Simon Willison 2025-11-11「Six coding agents at once」（`codex exec` 批量升级插件的做法，较短）。
@@ -86,6 +96,7 @@ description: 收集 OpenAI Codex（OpenAI）的资料时使用：OpenAI Codex �
 - openai.com 的视频是 Vimeo，只在页面内嵌的 Next.js 数据里（`"videoEmbedUrl":"https://player.vimeo.com/video/<ID>..."`，`altText` 是说明），DOM 里没有。占位行写成 `[视频：<altText>](https://vimeo.com/<ID>)`，位置按数据里前一段文字推断；`altText` 为空时数据里是 `\\`，写成 `[视频]`。模型公告里的交互示例是 `cdn.openai.com/gpt-examples/...html` 的 iframe，写成 `[交互示例：<文件名>](<地址>)`。
 - 判断「一级标题只有一个」时要跳过代码块：系统提示词、shell 注释在代码块里常以 `# ` 开头。
 - Introducing Codex（2025-05-16）页首和正文开头各有一份「This launch post is outdated」提示，只保留一处。
+- 更新日志用 markdownify 重建时，HTML 里的站内相对链接与图片（如 `/images/codex/...`）会保留为相对地址，需统一补成 `https://learn.chatgpt.com`；月度和条目间必须保留空行。2026-12-15 重建发现旧版缺少 2026-12-01 的 Codex app 26.1123 与 iOS 1.2026.328、2026-11-25 的 iOS 1.2026.321、2026-08-27 的 CLI 0.150.1 共 4 条，已补入。
 - 文档站更新日志抽取后每个条目是列表项，条目内的 `## New Features` 等标题会和月份标题同级；重建时先去掉列表缩进再判断代码块，条目内标题降到四级以下（第一行是 ```` - ``` ```` 时不去缩进会让代码块判断错位）。
 
 - Simon Willison 的文章页抽取后，开头是站点标题、赞助行、文章标题和日期行，页尾从「Posted …」起是侧栏，按这两个标记截取；站内相对链接补 `https://simonwillison.net`。
