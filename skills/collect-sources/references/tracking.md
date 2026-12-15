@@ -93,4 +93,4 @@ OpenCode、DeepSeek Harness、Pi 是开源项目，官方资料多在代码仓�
 - 检索词：`AI coding agent comparison`、`coding agent benchmark harness`、`Claude Code vs Codex`、`terminal coding agent`、`编程智能体 对比`、`AI 编程 评测`
 - 收录条件：比较或评测两个及以上跟踪产品，或讨论编程智能体整体的形态、架构、harness 设计与安全。
 - 基准榜单（Terminal-Bench、SWE-bench 等）：收榜单方发布的方法说明与带 harness 信息的结果文章；榜单页本身会持续变化，只在有说明文字时收。
-- 最后收集日期：2026-12-04
+- 最后收集日期：2026-12-15
