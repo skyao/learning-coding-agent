@@ -13,7 +13,7 @@ description: 收集 DeepSeek Harness（DeepSeek）的资料时使用：DeepSeek 
 | --- | --- |
 | 优先级 | P0（见 `skills/collect-sources/references/tracking.md`） |
 | 产品目录 | `content/zh-cn/docs/deepseek-harness/`（2026-12-01 建立） |
-| 最后收集日期 | 2026-12-15（第四批，见下面「收集进度」） |
+| 最后收集日期 | 2026-12-15（第五批，见下面「收集进度」） |
 
 ## 背景
 
@@ -49,6 +49,13 @@ description: 收集 DeepSeek Harness（DeepSeek）的资料时使用：DeepSeek 
 
 第一批（2026-12-01）已收：仓库 README、SAFETY、`docs/architecture`、`docs/agent-lifecycle`、`docs/subsystems/README`（子系统总览）；0.1.2、0.1.5、0.1.7、0.2.0、0.2.1、0.2.2 六个系列的 rc.1 版本说明；V4.1 Flash 1017 公告；superagent 的 README、000-philosophy、007-architecture；DeepTech、Laser Lloyd、DeepInfra 三篇；industry 两篇（ProductCompass、Composio V4 Flash）。
 
+第五批（2026-12-15）已收：
+
+- 官方 16 篇：子系统文档 `session`、`llm-streaming`、`lsp`、`worktrees`、`forge`、`browser-use`、`jobs`、`webhook`、`core`、`filesystem`、`shell`、`persistence`、`conversation`、`exec-host`、`commands`，以及 `docs/tool-catalog.md`（工具 Schema 目录，39 个工具包、88 个工具）；均为中文版，不需要翻译。
+- 社区 4 篇：OX Security 对 CVE-2026-82533 的漏洞披露（英文）、GeekCoding101 的 dsh 0.2.2-rc.3 上手与请求抓包实测（英文）、阿里云开发者社区郑天的 SuperAgent 与实践（中文）、刘老板（@leo_xiaolei）基于 dsh 0.2.3-alpha.2 的深度定制长文（中文，取自觉醒AI知识库转载，原发 X 2026-11-27）。
+- industry 3 篇：ReproBoundary 论文（arXiv 2612.03381，含 DeepSeek V4 Pro 配 DSH 与 Claude Code 的对照结果，英文）、The New Stack 关于 Harness Leaderboard 上 DSH 清理后台进程失分的报道（Wayback 快照，英文）、VentureBeat 发布当日报道（Wayback 快照，英文）。
+- 以上外文 5 篇均待翻译；中文 2 篇不需要翻译。
+
 第四批（2026-12-15）已收：
 
 - 官方新增 6 篇：0.3.0 系列首个候选版本（dsh-v0.3.0-rc.1）的汇总说明、V4.1 Flash 1214 公告、用户指南 `computer-use`、`computer-use-mcp`、`deepseek-chat-import`、子系统文档 `computer-use`。0.2.3 系列的 alpha 版本没有发 rc.1，其变更由 0.3.0-rc.1 汇总覆盖；0.3.0-rc.2（2026-12-14，新增 Computer Use 内置开关与 cua-mcp profile 模板）只作增量修复，不单独建页，其内容见两篇 CUA 指南与 1214 公告。
@@ -70,9 +77,9 @@ description: 收集 DeepSeek Harness（DeepSeek）的资料时使用：DeepSeek 
 
 1. 0.3.0 系列已收 rc.1；后续新系列出 rc.1 后收其汇总说明（只收每个系列首个 rc.1，rc.2 及以后不收）。
 2. 已收仓库文档的原文更新：重新取文件最后提交日期，与 `updatedAt` 中的提交号对比，有变化按 source-page.md「原文更新」处理。
-3. 其余子系统文档（`session`、`llm-streaming`、`lsp`、`worktrees`、`forge`、`browser-use`、`jobs`、`webhook` 等）和 `docs/tool-catalog.md`（约 12 万字符的工具清单）按分析需要再评估。
-4. 取不到全文、未收的：VentureBeat（429）、CSDN（521）、知乎两篇（403）、SCMP 四篇（付费墙，不收）。
-5. 检索中发现但未收的：CVE-2026-150619（2026-12-13 公开，只有漏洞数据库条目、无原始研究或官方公告）；更早或有价值的待定资料：OX Security 的 CVE-2026-82533 分析（2026-09-08，首轮未收）、GeekCoding101 的 dsh 0.2.2 实测（2026-11-17，早于本轮时间范围）、觉醒AI知识库转载的 dsh 0.2.3-alpha.2 定制长文（原发 2026-11-27）。
+3. 其余子系统文档（`workspace`、`boot`、`web-server`、`typert`、`im`、`session-projection`、`slots`、`schedule`、`session-query`、`storage`、`feedback`、`liveshare`、`attachment`、`subprocess`、`user-questions`、`web`、`web-client`、`client-modules`、`account`、`credentials`、`office-kit`、`session-telemetry`、`session-reference`、`voice-input`、`read-aloud`、`deliverables`、`translation`、`session-title`、`settings` 等）按分析需要再评估。
+4. 取不到全文、未收的：CSDN（521）、知乎两篇（403）、SCMP 四篇（付费墙，不收）；VentureBeat（原 429）第五批已用 Wayback 收取。
+5. 检索中发现但未收的：CVE-2026-150619（2026-12-13 公开，只有漏洞数据库条目、无原始研究或官方公告）。
 
 ## 媒体与社区检索
 
@@ -96,6 +103,14 @@ description: 收集 DeepSeek Harness（DeepSeek）的资料时使用：DeepSeek 
 - Akash Tandon 的交互式长文的代码块是 `<code class="code-block">` 而非 `<pre>`，直接抽取会变成跨行反引号并把代码里的 `#` 当成标题；抽取前先把 `code.code-block` 换成 `<pre><code>`。页面 6 个交互图由脚本渲染，静态抽取只保留图题、说明与图注，收录说明已注明。
 - DeepSeek 公告页的案例动图数 MB 至近 10 MB（261214 公告 17 张，2.5–9.5 MB），按规则不下载，改为链接；三张基准图表 PNG 与页尾招聘图正常下载到 images/。
 - zsh 里 `for p in "a b" ...; do set -- $p` 不会按空格拆分，要用 `for id ts in a 1 b 2; do` 的多变量 for 写法（2026-12-01 遇到，已补进 repo-conventions）。
+
+- OX Security 博客正文图片为懒加载，`extract.py` 只抽到 `data:image/svg` 占位；抽取前把 `img[data-lazy-src]` 的 `data-lazy-src` 换回 `src` 并删去 `srcset`，删去作者头像、作者行与分享按钮；头图约 1 MB，用 `shrink_images.py` 压到 600 KB 以下（2026-12-15 第五批）。
+- Wayback 快照响应可能是 gzip 压缩（2026-12-15 取 The New Stack、VentureBeat 时遇到），`curl` 加 `--compressed` 或先 `gunzip -c` 再抽取；VentureBeat 的封面图是 `/_next/image?url=...`，取出 `url` 参数解码后下载；正文中的 `/author/...` 相对链接改为 `https://venturebeat.com/author/...`。
+- 阿里云开发者社区文章正文在页面脚本的 `GLOBAL_CONFIG.larkContent` 单引号字符串中（HTML 以 `\uXXXX` 转义），需解码（含 UTF-16 代理对）后再抽取；图片是自定义 `<card name="image" value="data:%7B...%7D">`，`urllib.parse.unquote` 后去掉 `data:` 再 `json.loads` 取 `src` 换成 `<img>`；`link.segmentfault.com` 跳转链接改为直接链接（2026-12-15 第五批）。
+- GeekCoding101 文章页面标题在抽取的 article 之外，需按 og:title 补在原文开头；小节标题是 `## [文字](#锚点)`，抽取后去掉链接标记；图片为 `/_astro/*.webp`，以 `https://geekcoding101.com` 为基准下载（2026-12-15 第五批）。
+- 觉醒AI知识库（jxxy.net）转载的 X 长文页面有重复的「原文信息」区、专题卡片和作者卡片，正文从标题取到第一个「原文信息」之前，删去更新时间、标签和「收藏本文」；原文首发在 X，`sourceUrl` 填 X 地址、`reprintUrl` 填转载页，`date` 用原文发布日期，`fidelity` 用「转载全文」（2026-12-15 第五批）。
+- arXiv HTML 版的图片路径写作 `2612.03381v1/figure1.png`，按正文基准 URL 拼接会重复一级路径；实际图片地址为 `https://arxiv.org/html/2612.03381v1/figure1.png`，手工下载后改引用（2026-12-15 第五批）。
+- The New Stack 清理后台进程报道（`deepseek-harness-cleanup-benchmark`）原站直接下载返回 403，Wayback 快照时间 20261129114109；归入 industry（2026-12-15 第五批）。
 
 ## 命名约定
 
