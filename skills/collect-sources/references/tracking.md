@@ -59,7 +59,7 @@ OpenCode、DeepSeek Harness、Pi 是开源项目，官方资料多在代码仓�
 
 优先级由用户 2026-12-01 决定：
 
-- **P0**：重点关注。用户日常使用 Claude Code、Codex、Cursor、OpenCode；DeepSeek Harness 和 Pi 用户之后会安装试用。这六个产品有实测记录（`exploration/`）。
+- **P0**：重点关注。用户日常使用 Claude Code、Codex、Cursor、OpenCode；DeepSeek Harness 和 Pi 用户之后会安装试用。这六个产品以后会有实测记录（`exploration/`），目前暂无实测记录（2026-12-15 用户确认）。
 - **P1**：只做观察。收官方与媒体、社区资料，用户暂不使用，没有实测。
 
 | 优先级 | 目录 | 产品 | 厂商 | 产品 skill |
@@ -93,4 +93,4 @@ OpenCode、DeepSeek Harness、Pi 是开源项目，官方资料多在代码仓�
 - 检索词：`AI coding agent comparison`、`coding agent benchmark harness`、`Claude Code vs Codex`、`terminal coding agent`、`编程智能体 对比`、`AI 编程 评测`
 - 收录条件：比较或评测两个及以上跟踪产品，或讨论编程智能体整体的形态、架构、harness 设计与安全。
 - 基准榜单（Terminal-Bench、SWE-bench 等）：收榜单方发布的方法说明与带 harness 信息的结果文章；榜单页本身会持续变化，只在有说明文字时收。
-- 最后收集日期：—
+- 最后收集日期：2026-12-04
