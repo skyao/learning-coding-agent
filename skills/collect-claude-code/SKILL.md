@@ -13,7 +13,7 @@ description: 收集 Claude Code（Anthropic）的资料时使用：Claude Code �
 | --- | --- |
 | 优先级 | P0（见 `skills/collect-sources/references/tracking.md`） |
 | 产品目录 | `content/zh-cn/docs/claude-code/`（2026-12-01 建立） |
-| 最后收集日期 | 2026-12-15（第一批 2026-12-02、增量第二批 2026-12-14、补充第三批 2026-12-15，见下面「收集进度」） |
+| 最后收集日期 | 2026-12-15（第一批 2026-12-02、增量第二批 2026-12-14、补充第三批 2026-12-15、补文档第四批 2026-12-15，见下面「收集进度」） |
 
 ## 背景
 
@@ -80,11 +80,23 @@ description: 收集 Claude Code（Anthropic）的资料时使用：Claude Code �
 
 第三批没收的：新检索到的 `plugins-api-is-generally-available`（Enterprise 插件管理 API，页面不提 Claude Code）、`auto-model-router-beta` 与 claude.com 文章 `auto-model-router`（Claude Enterprise 统一体验的模型路由，非 Claude Code）、`dont-let-infrastructure-slow-down-your-agent-build`（Claude Platform 的 agent 基础设施，非 Claude Code）；`tags-on-chats-and-sessions-beta`（跨 chat / Claude Code session / Cowork 的 Enterprise 费用标签）、`mcp-elicitation`、`background-mcp-tasks`、`charts-in-claude-code`（easel 内置 mod 画终端图表）、`enterprise-admin-console-adds-products`、`github-org-link-limits` 属小型或跨产品更新，本轮未收；`status-page-uptime-from-requests`（运维计量）与 `also-shipped-december-7-2026`（多产品周报）不收。claude.com 文章 `steering-claude-code-skills-hooks-rules-subagents-and-more` 与已收的 docs/features-overview、memory、skills 等页重复，不收。claude.dev 其余 4 篇未收：`chaos-loop-claude-docs-launch`（Claude Docs 服务可靠性，Claude Code 只是协调工具）、`safely-scaling-multi-agent-teams-with-fable-5-2`（1000 个 agent 证明费马大定理，正文不提 Claude Code）、`which-claude-model-should-you-build-with`（主要是模型选择与价格，按模型收录原则未收，留给用户判断）、`building-effective-agent-automations`（Claude Managed Agents 自动化，Claude Code 只是配置命令）。Anthropic Institute 的 `scaling-agents`（12-15，Anthropic 内部 agent 团队规模与 team scaling factor，正文不提 Claude Code，可考虑放 industry）与 `research/multi-agent-governance`（12-09）未收。
 
+第四批（2026-12-15，补官方文档与社区）先检查增量：GitHub 更新日志仍到 2.1.347，claude.dev 无新文章，claude.com/changelog 的 Claude Code 条目第三批已评估完；本轮补官方文档 backlog 与检索到的社区实测，新收 53 篇（官方文档 50、社区 3），官方文档全部待翻译，社区中文原文直接入页：
+
+- 官方文档 50 页，均为 `2026-12-15-doc-*`，`translation: 待翻译`：
+  - hooks 与扩展机制 2 页：hooks（参考页）、plugins/mods/overview。
+  - Agent SDK 21 页：claude-code-features、configuration、sessions、permissions、hooks、custom-tools、mcp、subagents、modifying-system-prompts、skills、plugins、tool-search、streaming-output、structured-outputs、user-input、file-checkpointing、cost-tracking、hosting、secure-deployment、observability、migration-guide。
+  - Code Review、Claude Ship 与 Approvals 9 页：code-review、code-review-customize、code-review-local、ultrareview、pr-steward、approvals、approvals-classifiers、claude-ship、ship-command。
+  - 并行、会话与定时任务 9 页：agents、cross-session-messaging、workflows、worktrees、routines、scheduled-tasks、goal、channels、agent-view。
+  - 功能、模型与配置 9 页：code-mode、advisor、model-config、settings、prompt-caching、costs、data-usage、cloud-environments、self-hosted-environments。
+- 社区 3 篇（中文，`translation: 不需要`）：JustMao 在 Hono 仓库上对 `/eval-builder` 的实测（12-15，约 70 条线索筛出 11 个 bug PR，66 次审查抓到 10 个，$25.45）、AgentsRoom 在 2.1.341 与 2.1.346 上对计划模式 Explore/Plan 代理的单次对照实测（12-14，两个版本都未启动代理）、AgentsRoom 对 Caveman 技能同一次代码审查的两次运行（12-12，回答短 39% 但会话贵 10%）。
+
+第四批没收的：`wokey.ai` 的 Claude Code 缓存命中率周报（网关厂商数据，页面不署名作者，数字随周更新）；`chunduai.com` 对 2.1.339–2.1.341 的三项实测（此前已判为版本汇总类站点，页面不署名作者）；`agentsroom.dev` 的 Code Mode 实测（11-24，第三批已收 Code Mode 文档与文章）；`agents-report.net` 的 MiniMax 多框架 Token 对比（跨产品，留待 industry）；`jxxy.net` 的 Code Mode 视频中译整理、`devs.you`/`suptoken.ai` 等模型或版本评论、`diffsnack.dev`/`havoptic.com`/`aftergradient.com`/`latest.md` 等版本更新聚合站。
+
 以后待收：
 
 1. claude.com/changelog 在 2026-11-13 及更早的 Claude Code 条目（sitemap 中 `/changelog/claude-code-*` 约 30 条），与 GitHub 版本更新日志重复度较高，按分析需要再评估；2026-11-14 至 12-04 的条目第三批已逐条评估（收 7 篇，其余见第三批）。
 2. 文档新增的 `sandbox-admin-config`、`sandbox-reference`、`sandbox-setup`、`sandbox-troubleshooting` 是从 sandboxing 页拆出的，内容重复；`vs-code-guide`、`vs-code-settings`、`vs-code-troubleshooting` 属 IDE 配置与排错页，默认不收。
-3. 文档其余页按第一批的清单继续评估：hooks 参考页、agent-sdk 其余约 33 页、plugins 与 mods 约 30 页、code-review、pr-steward、approvals、routines、workflows、worktrees、agent-view、goal、code-mode、advisor、model-config、settings、cloud-environments、self-hosted-environments、costs、data-usage 等。
+3. 文档剩余页按清单继续评估：plugins 其余约 24 页（create、components、dependencies、security、marketplaces、publish、org、mods 其余 8 页等）；agent-sdk 剩余约 12 页（quickstart、troubleshooting、examples、todo-tracking、session-storage、streaming-vs-single-mode、typescript/python 参考、typescript-v2-preview 等）；集成与形态页（headless、desktop、mobile、chrome、computer-use、remote-control、claude-projects、artifacts、github-actions、gitlab-ci-cd、claude-security、security-guidance）；配置与安全页（security、auto-mode-config、sandbox-environments、fast-mode、cloud-environments/self-hosted-environments 其余子页等）。
 4. 工程博客第一批没收的：advanced-tool-use、code-execution-with-mcp（正文不提 Claude Code）、infrastructure-noise（agent 编码评测的基础设施噪声，可考虑放 industry）、components-of-agent-memory、redesigning-source-control（只顺带提到 Claude Code），按分析需要再评估。
 5. claude.com 其余约 50 篇相关文章（用法指南、客户案例、黑客松）：客户案例与获奖名单默认不收；`steering-claude-code-skills-hooks-rules-subagents-and-more` 第三批判定为与文档重复、不收；`how-claude-code-works-in-large-codebases`、`enterprise-guide-to-securing-coding-agents`、`claude-opus-5-5-built-for-coding-sessions-that-use-more-context` 与 `artifacts-in-claude-code` 第三批已收，其余讲机制的再评估。
 6. Code with Claude 演讲：查文字稿，有文字稿才收。
@@ -97,13 +109,16 @@ description: 收集 Claude Code（Anthropic）的资料时使用：Claude Code �
 - 2026-12-14 检索评估（第二批）：收 DevelopersIO（`dev.classmethod.jp`，Claude Code 版本更新与实机验证）和 Erik van de Blaak 的每周 Claude Code 汇总（`vandeblaak.com/blog/`，英文版加 `?lang=en`，作者在 Windows 上自用 2.1.341，会核对文档与 changelog 的不一致）。他的前一版英文周报有 `?lang=en` 时正文完整。
 - 2026-12-14 评估后不收：AI Tracker（`ai-tracker.rootstudio.io`）、sysnote.net、darkfactory.dev、AI Gazette（`ravilution.ai`）、claude-news.today、aftergradient.com、aiparabellum.com、claude-media.com、claudenews.com.br 等版本更新汇总，多为模板化或疑似 AI 生成，且与 GitHub 更新日志重复；Sulat 的七模型复现（`news.sulat.com`，有实验数据，但页面无作者署名）；52nlp 对 claude.dev 文章的全文翻译（与原文重复）。
 - 2026-12-15 检索评估（第三批）：收 Max Nardit 对 REVIEW.md 读取规则的代码阅读与实测（`max.nardit.com`，12-01）、Upstash 对 Ponytail 技能的 480 次会话复现（`upstash.com/blog`，12-14，作者为 Upstash 工程师，测试独立于原技能作者）、Xinya Du 的 task framing 研究（`xinyadu.github.io`，2026-11，12-02 更新）、Jakob Christensen 的模型与 effort 实测（`jakobchristensen.com`，12-08，12-11 更新）、Kortress 对 Claude Ship 文档的分析（`kortress.com`，11-25，作者 Ko Jung-beom，声明未在真实仓库启用）。
+- 2026-12-15 检索评估（第四批）：收 JustMao 在 Hono 仓库对 `/eval-builder` 的实测（`justmao.com/posts/`，12-15，繁体中文，有作者页和 GitHub 账号）、AgentsRoom 对计划模式改动的对照实测（`agentsroom.dev/zh/blog/`，12-14）与 Caveman 技能测试（12-12）。AgentsRoom 是并行运行多个代理 CLI 的产品，文章是该团队自家博客的实测；收录说明已注明发布方与产品的关系，只收有对照数据的篇目，文中产品介绍与下载入口删去。
 - 2026-12-15 评估后不收：The Verge 的 Claude Ship 报道（11-23，主要复述官方公告）；InfoQ 的 Claude Ship 报道（11-28，站点返回人机验证页，未绕过）；dev.to 等平台的大量版本更新摘要、单次小样本评测和推广自家技能的文章（如 2.1.347 更新摘要、/code-review 层级小实验、审查技能自测）；Latest.md、Prompt Goblins、Releasebot、World Needs AI、AI Agent News、AlphaSignal 等聚合站或 AI 生成摘要；`news.promptgoblins.ai`、`latest.md`、`labmemo.com`、`jxxy.net`、`chunduai.com` 等版本汇总；`occocy.com`、`chasingnext.com`、`ai24updates.com`、`buttondown.com/jpazminob` 等低可信汇总页。跨产品评测（`agenticlab.sunilprakash.com`、`testmuai.com`、`paretocybernetics.com` 等）留待 industry。
+- 第四批补充：`wokey.ai/claude-code-cache`（网关厂商的缓存命中率周报，页面不署名作者、数字随周更新）不收；`agents-report.net` 的 MiniMax 八框架 Token 对比属跨产品，留待 industry；`jxxy.net` 是对 YouTube 视频的中译整理，不收。
 - 检索结果中的 SEO 横评站、AI 生成的「Best AI coding agents 2026」类榜单不收（2026-12-01 选品时见到大量此类页面，排名和模型版本互相矛盾）。
 
 ## 已知问题
 
 - 文档页不标发布日期，`date` 取收集日期；响应头的 `last-modified` 是站点部署时间，不能用。
 - 文档 `.md` 中的站内链接指向 `.md` 地址，照原样保留。
+- 文档 `.md` 里的图表是 `mintcdn.com` 的 SVG/PNG，图片地址带 `\&`，先换成 `&` 再用 `localize_images.py`；`<video …/>` 标签（2026-12-15 在 `plugins/mods/overview` 遇到）改为 `[视频：说明](地址)` 占位行。
 - anthropic.com 页面抽取后，开头有「### 01…」目录行、头图、Published/Team/Category/Topics 定义列表和「Related articles … [View more]」，删到 `[View more]` 为止（没有时删到 Topics 列表末尾）；标题里粗体拆开的地方会丢空格（`auto mode:a`），要补上。作者在文末 Acknowledgments 的「Written by」。
 - anthropic.com 的 YouTube 视频抽取后是「Video thumbnail」图片，缩略图 URL 里有视频 ID（`vi%2F<ID>`），改为 `[视频：…](https://www.youtube.com/watch?v=<ID>)`；`<video>` 的 mp4 在 `assets.claude.com`。
 - claude.com 文章抽取后，开头有 Category、Product、Date、Reading time、Share 列表，删到 `- Share`；页尾从 `## Related articles` 起删去。YouTube 嵌入是 iframe，抽取结果里没有，要用脚本从 HTML 找出后补占位行。文章不署名。链接文字里常带「(opens in new tab)」，去掉。
