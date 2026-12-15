@@ -8,7 +8,7 @@ author: "OpenAI"
 publisher: "OpenAI"
 language: en
 fidelity: 全文
-translation: 待翻译
+translation: 已翻译
 collectedAt: 2026-12-15
 tags: [发布, 产品形态, 扩展机制, 开放与价格]
 products: [codex]
@@ -18,7 +18,7 @@ dateNote: "2026-12-15 发现原文更新：页面开头加入 Dec 14, 2026 updat
 
 {{< source-info >}}
 
-**收录说明**：直接下载 openai.com 页面，用 extract.py 抽取正文，原文存为 original.md。删去页首的日期与栏目链接、页尾的标签列表和「Keep reading」推荐，唯一的一级标题降为普通文本。页面内嵌的 7 个 Vimeo 视频只在页面数据中，补为占位行，位置按页面数据中前一段文字推断。待翻译。**译文覆盖范围**：分隔线下的旧译文对应 2026-07-09 原文；2026-12-15 发现页首新增 Dec 14, 2026 update，译文需只补译原文开头 Contact sales 之后的新增段，旧译文保留在分隔线下。
+**收录说明**：直接下载 openai.com 页面，用 extract.py 抽取正文，原文存为 original.md。删去页首的日期与栏目链接、页尾的标签列表和「Keep reading」推荐，唯一的一级标题降为普通文本。页面内嵌的 7 个 Vimeo 视频只在页面数据中，补为占位行，位置按页面数据中前一段文字推断。已翻译。
 
 **内容摘要**：页面开头新增 **Dec 14, 2026 update**：把 Work 的 agentic 能力带入主 ChatGPT 体验，合并 Chat 与 Work 标签，用户无需切换标签即可在同一对话中从快速问题做到大型项目；默认的 Instant 在复杂任务时可自动切换到更高推理，同一对话中可要求 ChatGPT 制作幻灯片、建站、在云端创建或编辑文件，或用内置浏览器在网页上行动，也可随时切回 Instant。更新说明 ChatGPT 与 Codex 现在共享单一 usage allowance，Instant 文本聊天仍不限量且不计入额度，达到上限后仍可继续使用 Instant；统一体验向 ChatGPT Plus、Pro、Business 用户推出，Enterprise 将在未来几周推出，Codex 在 ChatGPT 桌面应用中仍保持独立。页面保留原发布内容：ChatGPT Work 内置 Codex 技术，由 GPT‑5.6 驱动，推出时每周超过 500 万人使用 Codex、超过 100 万人用于软件开发之外的工作；Codex 应用与新的 ChatGPT 桌面应用合并，Codex 新增 diff 内联编辑、侧边栏 PR 评审、更快的 computer use 和单项目多仓库支持。页面还列出 Scheduled Tasks、桌面内置浏览器与 Computer Use、Sites 公开测试、统一插件目录、Enterprise/Edu 治理与 auto-review、逐步停用独立 Atlas 浏览器，以及 ChatGPT Work 沿用与 Codex 相同的用量结构。
 
@@ -31,6 +31,16 @@ ChatGPT 现在是你最有野心的工作的伙伴
 ChatGPT Work 是一个智能体（agent），可以跨你的应用和文件采取行动，需要时能在一个项目上持续数小时，并把一个目标变成完成的工作。
 
 [下载 ChatGPT 桌面应用](https://chatgpt.com/download/)[联系销售](https://openai.com/contact-sales/)
+
+***2026 年 12 月 14 日更新：*** *我们把 Work 的智能体能力（agentic capabilities）带入主 ChatGPT 体验。从快速提问到你最有野心的项目，现在你都可以在一个对话中完成，无需切换标签。*
+
+*随着 ChatGPT 能力越来越强，我们也希望让它更简单、更直观。我们正在合并 Chat 和 Work 标签，这样你不再需要决定从哪里开始。如果你使用的是 Instant——我们为日常对话调优的默认模型——ChatGPT 可以在遇到更复杂的任务时自动切换到更高推理。在同一个对话中，你可以让 ChatGPT 制作幻灯片、搭建网站、在云端创建或编辑文件，或者使用其内置浏览器在网页上采取行动。*
+
+*我们在让 ChatGPT 更易用的同时，也让你保持控制。你仍然可以从套餐中的所有相同模型里选择，并决定何时使用更高推理。要立即使用智能体能力，请在滑块中选择中等（medium）或更高推理。在同一个对话中，你可以随时回到 Instant。*
+
+*作为这项变化的一部分，ChatGPT 和 Codex 现在共享[*单一的用量额度*](https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits)。Instant 上的文本聊天仍然不限量，也不计入你的额度，所以即使达到上限，你仍然可以继续使用 Instant。*
+
+*统一体验正在向 ChatGPT Plus、Pro 和 Business 用户推出。Enterprise 将在未来几周推出。Codex 在 ChatGPT 桌面应用中仍将保持为独立体验。*
 
 ## 探索更多协作方式
 
