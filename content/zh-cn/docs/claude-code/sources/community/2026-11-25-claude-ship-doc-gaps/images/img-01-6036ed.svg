@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 446" role="img" aria-label="Where each Claude Ship component works, by code host" style="width:100%;height:auto" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif">
+<text x="16" y="28" font-size="17" font-weight="600" fill="#7d8796">Where each Claude Ship component works, by code host</text>
+<text x="16" y="50" font-size="12.5" fill="#7d8796">Compiled by Kortress from Claude Code docs (checked 2026-11-25) · Team and Enterprise plans</text>
+<text x="261.5" y="92" font-size="13" font-weight="600" fill="#7d8796" text-anchor="middle">Code Review</text>
+<text x="392.5" y="92" font-size="13" font-weight="600" fill="#7d8796" text-anchor="middle">PR Steward</text>
+<text x="523.5" y="92" font-size="13" font-weight="600" fill="#7d8796" text-anchor="middle">Claude Approvals</text>
+<text x="654.5" y="92" font-size="13" font-weight="600" fill="#7d8796" text-anchor="middle">/ship command</text>
+<line x1="16" y1="104" x2="704" y2="104" stroke="#7d8796" stroke-opacity="0.5"/>
+<text x="16" y="134.0" font-size="13" font-weight="600" fill="#7d8796">github.com</text>
+<text x="16" y="151.0" font-size="11.5" fill="#7d8796">(incl. GHE Cloud)</text>
+<circle cx="261.5" cy="122" r="7" fill="#4f8fd6"/>
+<text x="261.5" y="146" font-size="12" fill="#7d8796" text-anchor="middle">Supported</text>
+<text x="261.5" y="161" font-size="11" fill="#7d8796" fill-opacity="0.85" text-anchor="middle">GA</text>
+<circle cx="392.5" cy="122" r="7" fill="#4f8fd6"/>
+<text x="392.5" y="146" font-size="12" fill="#7d8796" text-anchor="middle">Supported</text>
+<text x="392.5" y="161" font-size="11" fill="#7d8796" fill-opacity="0.85" text-anchor="middle">beta</text>
+<circle cx="523.5" cy="122" r="7" fill="#4f8fd6"/>
+<text x="523.5" y="146" font-size="12" fill="#7d8796" text-anchor="middle">Supported</text>
+<text x="523.5" y="161" font-size="11" fill="#7d8796" fill-opacity="0.85" text-anchor="middle">beta</text>
+<circle cx="654.5" cy="122" r="7" fill="#4f8fd6"/>
+<text x="654.5" y="146" font-size="12" fill="#7d8796" text-anchor="middle">Opens the PR</text>
+<text x="654.5" y="161" font-size="11" fill="#7d8796" fill-opacity="0.85" text-anchor="middle">not on forks</text>
+<line x1="16" y1="170" x2="704" y2="170" stroke="#7d8796" stroke-opacity="0.25"/>
+<text x="16" y="200.0" font-size="13" font-weight="600" fill="#7d8796">GitHub Enterprise</text>
+<text x="16" y="217.0" font-size="11.5" fill="#7d8796">Server</text>
+<circle cx="261.5" cy="188" r="7" fill="#4f8fd6"/>
+<text x="261.5" y="212" font-size="12" fill="#7d8796" text-anchor="middle">Supported</text>
+<circle cx="392.5" cy="188" r="7" fill="#4f8fd6"/>
+<text x="392.5" y="212" font-size="12" fill="#7d8796" text-anchor="middle">Supported</text>
+<text x="392.5" y="227" font-size="11" fill="#7d8796" fill-opacity="0.85" text-anchor="middle">port 443</text>
+<circle cx="523.5" cy="188" r="6.5" fill="none" stroke="#7d8796" stroke-width="1.6" stroke-dasharray="2.5 2"/>
+<text x="523.5" y="212" font-size="12" fill="#7d8796" text-anchor="middle">Not in docs</text>
+<circle cx="654.5" cy="188" r="7" fill="none" stroke="#d9925a" stroke-width="2"/><path d="M654.5 181 A7 7 0 0 1 654.5 195 Z" fill="#d9925a"/>
+<text x="654.5" y="212" font-size="12" fill="#7d8796" text-anchor="middle">Open PR yourself</text>
+<line x1="16" y1="236" x2="704" y2="236" stroke="#7d8796" stroke-opacity="0.25"/>
+<text x="16" y="266.0" font-size="13" font-weight="600" fill="#7d8796">GHE Cloud</text>
+<text x="16" y="283.0" font-size="11.5" fill="#7d8796">data residency (ghe.com)</text>
+<circle cx="261.5" cy="254" r="7" fill="#4f8fd6"/>
+<text x="261.5" y="278" font-size="12" fill="#7d8796" text-anchor="middle">Supported</text>
+<circle cx="392.5" cy="254" r="6.5" fill="none" stroke="#7d8796" stroke-width="1.6" stroke-dasharray="2.5 2"/>
+<text x="392.5" y="278" font-size="12" fill="#7d8796" text-anchor="middle">Not in docs</text>
+<circle cx="523.5" cy="254" r="6.5" fill="none" stroke="#7d8796" stroke-width="1.6" stroke-dasharray="2.5 2"/>
+<text x="523.5" y="278" font-size="12" fill="#7d8796" text-anchor="middle">Not in docs</text>
+<circle cx="654.5" cy="254" r="7" fill="none" stroke="#d9925a" stroke-width="2"/><path d="M654.5 247 A7 7 0 0 1 654.5 261 Z" fill="#d9925a"/>
+<text x="654.5" y="278" font-size="12" fill="#7d8796" text-anchor="middle">Open PR yourself</text>
+<line x1="16" y1="302" x2="704" y2="302" stroke="#7d8796" stroke-opacity="0.25"/>
+<text x="16" y="332.0" font-size="13" font-weight="600" fill="#7d8796">GitLab · Bitbucket</text>
+<text x="16" y="349.0" font-size="11.5" fill="#7d8796">· Azure DevOps</text>
+<path d="M256.0 314.5 L267.0 325.5 M267.0 314.5 L256.0 325.5" stroke="#7d8796" stroke-width="2.2" stroke-linecap="round"/>
+<text x="261.5" y="344" font-size="12" fill="#7d8796" text-anchor="middle">Not supported</text>
+<path d="M387.0 314.5 L398.0 325.5 M398.0 314.5 L387.0 325.5" stroke="#7d8796" stroke-width="2.2" stroke-linecap="round"/>
+<text x="392.5" y="344" font-size="12" fill="#7d8796" text-anchor="middle">Not supported</text>
+<path d="M518.0 314.5 L529.0 325.5 M529.0 314.5 L518.0 325.5" stroke="#7d8796" stroke-width="2.2" stroke-linecap="round"/>
+<text x="523.5" y="344" font-size="12" fill="#7d8796" text-anchor="middle">Not supported</text>
+<circle cx="654.5" cy="320" r="7" fill="none" stroke="#d9925a" stroke-width="2"/><path d="M654.5 313 A7 7 0 0 1 654.5 327 Z" fill="#d9925a"/>
+<text x="654.5" y="344" font-size="12" fill="#7d8796" text-anchor="middle">Review + watch</text>
+<text x="654.5" y="359" font-size="11" fill="#7d8796" fill-opacity="0.85" text-anchor="middle">up to 7 days</text>
+<line x1="16" y1="368" x2="704" y2="368" stroke="#7d8796" stroke-opacity="0.25"/>
+<circle cx="23" cy="394" r="7" fill="#4f8fd6"/>
+<text x="36" y="398" font-size="12" fill="#7d8796">Supported</text>
+<circle cx="134" cy="394" r="7" fill="none" stroke="#d9925a" stroke-width="2"/><path d="M134 387 A7 7 0 0 1 134 401 Z" fill="#d9925a"/>
+<text x="147" y="398" font-size="12" fill="#7d8796">With conditions</text>
+<circle cx="287" cy="394" r="6.5" fill="none" stroke="#7d8796" stroke-width="1.6" stroke-dasharray="2.5 2"/>
+<text x="300" y="398" font-size="12" fill="#7d8796">Not in docs</text>
+<path d="M406.5 388.5 L417.5 399.5 M417.5 388.5 L406.5 399.5" stroke="#7d8796" stroke-width="2.2" stroke-linecap="round"/>
+<text x="425" y="398" font-size="12" fill="#7d8796">Not supported</text>
+<text x="16" y="428" font-size="11.5" fill="#7d8796">None of the three agents is offered with Zero Data Retention, the HIPAA configuration, or CMEK.</text>
+</svg>
