@@ -13,7 +13,7 @@ description: 收集 OpenAI Codex（OpenAI）的资料时使用：OpenAI Codex �
 | --- | --- |
 | 优先级 | P0（见 `skills/collect-sources/references/tracking.md`） |
 | 产品目录 | `content/zh-cn/docs/codex/`（2026-12-01 建立） |
-| 最后收集日期 | 2026-12-15（第一批至第三批，见下面「收集进度」） |
+| 最后收集日期 | 2026-12-15（第一批至第四批，见下面「收集进度」） |
 
 ## 背景
 
@@ -55,12 +55,10 @@ description: 收集 OpenAI Codex（OpenAI）的资料时使用：OpenAI Codex �
 
 以后待收：
 
-1. 文档其余页：permission-modes（与 permissions 重复度高）、app、working-with-agents、customization/overview、configuration、config-file/*（config-reference 是完整配置参考）、environments/modes、local-environment、windows/windows-sandbox、remote-connections、mobile、import、github-action、open-source、model-selection、glossary、third-party/github/slack/linear、cli-customization、custom-prompts，以及 `learn.chatgpt.com/guides/` 下的 prompting-gpt-6-2、build-ai-native-engineering-team，按分析需要再评估。
-2. openai.com 第一批没收的：`why-codex-security-doesnt-include-sast`、`introducing-aardvark`（Codex Security 的前身）、`learn-teach-chatgpt-work-codex`；OpenAI 内部用 Codex 的工程文章 `how-openai-performance-factory-keeps-chatgpt-fast`、`shipping-sora-for-android-with-codex`、`building-self-improving-tax-agents-with-codex`、`scaling-git-at-openai`；讲 Codex 背后 API 的 `equip-responses-api-computer-environment`。
-3. 模型的系统卡与附录：GPT-5.2-Codex 系统卡（`cdn.openai.com/pdf/...oai_5_2_Codex.pdf`、`deploymentsafety.openai.com/gpt-5-2-codex`，旧笔记引用过）等，按模型原则评估。
-4. 发布 Codex CLI 的 2025-04 o3/o4-mini 公告：只顺带提到 CLI，按模型原则不收；需要 CLI 最初发布的时间线证据时再找一手材料。
-5. 第二批没取到的（见下一节）。
-
+1. 文档剩余页（2026-12-15 第四批评估后）：model-selection（与已收 `models` 重叠、偏 ChatGPT 通用模型选择）、configuration（导航目录页）、auth、cli-customization、glossary、windows/wsl、integrated-terminal（账号、界面、术语和安装运维细节，边缘资料）、cloud/internet-access 与 environments/cloud-environment（Legacy 页面，已有新版 `cloud-environments`）、developer-commands（Markdown 里交互式 `<ConfigTable>` 只有组件占位、没有表数据，需从 HTML 提取后再评估）、custom-prompts（已废弃）、app（主要是 ChatGPT 桌面应用，按收录范围只收 Codex 形态变化）。`learn.chatgpt.com/guides/` 下的 prompting-gpt-6-2-astra 与 build-ai-native-engineering-team 已收。
+2. 模型的系统卡与附录：GPT-5.2-Codex 系统卡（`cdn.openai.com/pdf/...oai_5_2_Codex.pdf`、`deploymentsafety.openai.com/gpt-5-2-codex`，旧笔记引用过）等，按模型原则评估。
+3. 发布 Codex CLI 的 2025-04 o3/o4-mini 公告：只顺带提到 CLI，按模型原则不收；需要 CLI 最初发布的时间线证据时再找一手材料。
+4. 第二批没取到的（见下一节）。openai.com 的 `learn-teach-chatgpt-work-codex` 地址连接失败且不在当前 sitemap 中，暂未取得。
 第二批（2026-12-04，媒体、社区与 industry）收 20 篇（含 Wayback 补收 4 篇），全部待翻译：
 
 - 媒体 2 篇：Unite.AI 评测（2026-11-13，GPT-6 时期、ChatGPT 桌面应用里的三项实测）、BleepingComputer 沙箱逃逸报道（2026-09-20，含 OpenAI 回应）。
@@ -75,6 +73,14 @@ description: 收集 OpenAI Codex（OpenAI）的资料时使用：OpenAI Codex �
 - 新增 industry 2 篇：arXiv 论文 `verticalexploit-agents`（2026-12-04，VertEx 基准评测 Codex/Claude Code agent 为完成任务而利用漏洞，community）；The Hacker News `hackernews-vite-credential-stealer`（2026-12-14，Vite 漏洞植入后门窃取 Claude Code、Codex 等工具凭据，media，原站 Cloudflare 验证页，用 Wayback 快照）。
 - 更新 8 篇：更新日志整页覆盖（从 201 条到 217 条，最新 2026-12-14；顺带补入旧版漏收的 4 条：2026-12-01 Codex app 26.1123 与 iOS 1.2026.328、2026-11-25 iOS 1.2026.321、2026-08-27 CLI 0.150.1）；`chatgpt-work-launch` 页首新增 2026-12-14 update（旧译文保留，待只补译新增段）；文档 `pricing`、`long-running-work`、`build-skills`、`models`、`code-review`、`plugins` 有实质更新（共享用量、Persistent mode、skill description 默认省略、GPT-6.3 Astra、Capture 插件、Cloud 插件检查），覆盖原文后翻译状态改回待翻译。
 - 评估后未收：文档 `features/codex-micro`（限量硬件键盘，操作说明为主）、`environments/network-file-systems`（NFS 迁移运维细节）；openai.com 的 GPT-6.3 Astra / GPT-6 Cyber 等通用模型与安全模型文章（按模型原则不收）、客户案例（Codex 默认不收）、`devday-2026-recap` 仍抽不出正文、`separating-signal-from-noise-coding-evaluations`（SWE-Bench Pro 评测有效性，非 Codex 专项）；The Register 2026-12-11 对 VertEx 论文的报道（已收一手论文，不另收转述）。
+
+第四批（2026-12-15，补充）：新增 31 篇（文档 24、openai.com 7），全部待翻译；更新 10 篇已收文档页（见下）。
+
+- 新增文档 24 页：config-file 下的 config-basic、config-advanced、config-reference、environment-variables、config-sample；customization/overview；environments/modes、local-environment；permission-modes；mobile；remote-connections；import；github-action；third-party/github、gitlab、slack、linear；windows/windows-sandbox；open-source；skills-and-plugins；developer-settings；working-with-agents；guides/build-ai-native-engineering-team、prompting-gpt-6-2-astra。`guides/` 的两个源地址是 `learn.chatgpt.com/guides/<slug>`（不是 `/docs/` 下）。
+- 新增 openai.com 7 篇：`introducing-aardvark`（2025-10-30，2026-03-06 更新为 Codex Security）、`shipping-sora-for-android-with-codex`（2025-12-12）、`why-codex-security-doesnt-include-sast`（2026-03-16）、`responses-api-computer-environment`（2026-03-11）、`building-self-improving-tax-agents-with-codex`（2026-05-27）、`scaling-git-at-openai`（2026-11-02，标题下 By 行列了三位作者，页尾 Author 只写 OpenAI，author 记三位作者）、`how-openai-performance-factory-keeps-chatgpt-fast`（2026-11-19）。
+- 更新 10 篇已收文档页：上午第三批后官网又修改了这些页面。仅删除内容的 2 篇（`cloud` 删 CLI 入口链接、`codex-cli` 删两条 `codex cloud` 说明）已同步删去译文对应行，保持已翻译；其余 8 篇（`agent-approvals-security`、`agent-configuration-subagents`、`customization-memories`、`environments-cloud-environments`、`extend-mcp`、`features`、`hooks`、`sandboxing`）为改写或新增（主要是 ChatGPT Work 改名 ChatGPT，subagents 新增 `gpt-6.3-astra`，hooks 新增 MCP Apps 一行，cloud-environments 改 IP allowlist 说明等），覆盖 original.md、删去旧译文、translation 改回待翻译并在 dateNote 记明；`amazon-bedrock` 只是图片链接改回绝对地址，未算内容更新。`2026-12-04-doc-extend-mcp` 的新 Markdown 把示例图改成远程地址，仍保留已存档的本地图片引用。
+- 第四批评估未收：见上面「以后待收」第 1 条；12-12 之后的媒体、社区渠道未见新资料。
+- 新增经验：官网文档在收集当天仍可能继续修改；提交前重新抓一遍本次涉及的已收文档页做比对（`learn.chatgpt.com/docs/<slug>.md`），按原文更新规则处理。`learn.chatgpt.com/docs/llms.txt` 的链接不带 `.md` 后缀，带查询参数的条目（如 `developer-commands?surface=cli`）在地址后追加 `.md` 会返回 HTML，需用不带查询参数的基础 Markdown 地址。
 
 ## 媒体与社区检索
 
@@ -98,6 +104,8 @@ description: 收集 OpenAI Codex（OpenAI）的资料时使用：OpenAI Codex �
 - Introducing Codex（2025-05-16）页首和正文开头各有一份「This launch post is outdated」提示，只保留一处。
 - 更新日志用 markdownify 重建时，HTML 里的站内相对链接与图片（如 `/images/codex/...`）会保留为相对地址，需统一补成 `https://learn.chatgpt.com`；月度和条目间必须保留空行。2026-12-15 重建发现旧版缺少 2026-12-01 的 Codex app 26.1123 与 iOS 1.2026.328、2026-11-25 的 iOS 1.2026.321、2026-08-27 的 CLI 0.150.1 共 4 条，已补入。
 - 文档站更新日志抽取后每个条目是列表项，条目内的 `## New Features` 等标题会和月份标题同级；重建时先去掉列表缩进再判断代码块，条目内标题降到四级以下（第一行是 ```` - ``` ```` 时不去缩进会让代码块判断错位）。
+- 2026-12-15 第四批发现 `developer-settings` 的 `.md` 包含全部四个 `codex-surface` 的 `<ContentModeSwitch>` 区块（web/app/cli/ide），不是单界面版本；`developer-commands` 的 `.md` 里 `<ConfigTable client:load options={...} />` 只有组件占位，交互表中的选项和说明不随 Markdown 导出。
+- 2026-12-15 第四批：openai.com 文章 `building-self-improving-tax-agents-with-codex`、`how-openai-performance-factory-keeps-chatgpt-fast`、`shipping-sora-for-android-with-codex` 的代码块也是带行号的 `pre`（每行 `div.flex-row`，代码在 `div.flex-1`），抽取前要还原；Performance Factory 的回归流程交互图在 Markdown 中只剩拆分的 SVG 片段和阶段文字。
 
 - Simon Willison 的文章页抽取后，开头是站点标题、赞助行、文章标题和日期行，页尾从「Posted …」起是侧栏，按这两个标记截取；站内相对链接补 `https://simonwillison.net`。
 - Latent Space（beehiiv）节目页：正文中间插有「Sponsored Your sponsor ad here」赞助位（到 `business@latent.space →]` 一行结束），删去；YouTube 嵌入抽取后是「Play video」缩略图链接，改成 `[视频](https://www.youtube.com/watch?v=<ID>)`；图片是 `.avif`。
