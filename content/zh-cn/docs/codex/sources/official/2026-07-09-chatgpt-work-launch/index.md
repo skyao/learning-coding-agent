@@ -8,19 +8,21 @@ author: "OpenAI"
 publisher: "OpenAI"
 language: en
 fidelity: 全文
-translation: 已翻译
-collectedAt: 2026-12-04
+translation: 待翻译
+collectedAt: 2026-12-15
 tags: [发布, 产品形态, 扩展机制, 开放与价格]
 products: [codex]
+updatedAt: "2026-12-14"
+dateNote: "2026-12-15 发现原文更新：页面开头加入 Dec 14, 2026 update（Chat 与 Work 标签合并、ChatGPT 与 Codex 共用 usage allowance、Codex 仍为桌面应用中的独立体验），并删去原「Explore more ways to work together」小节；旧译文由 git 保留。"
 ---
 
 {{< source-info >}}
 
-**收录说明**：直接下载 openai.com 页面，用 extract.py 抽取正文，原文存为 original.md。删去页首的日期与栏目链接、页尾的标签列表和「Keep reading」推荐，唯一的一级标题降为普通文本。页面内嵌的 7 个 Vimeo 视频只在页面数据中，补为占位行，位置按页面数据中前一段文字推断。已翻译。
+**收录说明**：直接下载 openai.com 页面，用 extract.py 抽取正文，原文存为 original.md。删去页首的日期与栏目链接、页尾的标签列表和「Keep reading」推荐，唯一的一级标题降为普通文本。页面内嵌的 7 个 Vimeo 视频只在页面数据中，补为占位行，位置按页面数据中前一段文字推断。待翻译。**译文覆盖范围**：分隔线下的旧译文对应 2026-07-09 原文；2026-12-15 发现页首新增 Dec 14, 2026 update，译文需只补译原文开头 Contact sales 之后的新增段，旧译文保留在分隔线下。
 
-**内容摘要**：OpenAI 推出 ChatGPT Work，一个内置 Codex 技术的 agent，可跨应用和文件行动、持续处理项目数小时，并产出表格、幻灯片、文档和网页应用，由同日推出的 GPT-5.6 驱动。文中称每周有超过 500 万人使用 Codex，其中超过 100 万人用于软件开发之外的工作。从当日起，Codex app 与新的 ChatGPT 桌面应用合并，Codex 新增 diff 内联编辑、侧边栏 PR 评审、更快的 computer use 和单项目多仓库支持；桌面 app 在所有套餐（含 Free）提供 Chat、Work 和 Codex，旧版桌面 app 更名为 ChatGPT Classic。此外介绍了 Scheduled Tasks、内置浏览器、Sites 公开测试、统一插件目录、auto-review 以及 Enterprise 和 Edu 的管理与支出控制，并称将逐步停用独立的 Atlas 浏览器。ChatGPT Work 的用量沿用与 Codex 相同的用量结构。
+**内容摘要**：页面开头新增 **Dec 14, 2026 update**：把 Work 的 agentic 能力带入主 ChatGPT 体验，合并 Chat 与 Work 标签，用户无需切换标签即可在同一对话中从快速问题做到大型项目；默认的 Instant 在复杂任务时可自动切换到更高推理，同一对话中可要求 ChatGPT 制作幻灯片、建站、在云端创建或编辑文件，或用内置浏览器在网页上行动，也可随时切回 Instant。更新说明 ChatGPT 与 Codex 现在共享单一 usage allowance，Instant 文本聊天仍不限量且不计入额度，达到上限后仍可继续使用 Instant；统一体验向 ChatGPT Plus、Pro、Business 用户推出，Enterprise 将在未来几周推出，Codex 在 ChatGPT 桌面应用中仍保持独立。页面保留原发布内容：ChatGPT Work 内置 Codex 技术，由 GPT‑5.6 驱动，推出时每周超过 500 万人使用 Codex、超过 100 万人用于软件开发之外的工作；Codex 应用与新的 ChatGPT 桌面应用合并，Codex 新增 diff 内联编辑、侧边栏 PR 评审、更快的 computer use 和单项目多仓库支持。页面还列出 Scheduled Tasks、桌面内置浏览器与 Computer Use、Sites 公开测试、统一插件目录、Enterprise/Edu 治理与 auto-review、逐步停用独立 Atlas 浏览器，以及 ChatGPT Work 沿用与 Codex 相同的用量结构。
 
-**保留理由**：记录 Codex app 并入 ChatGPT 桌面应用的官方时间点，说明产品形态的合并、治理继承和用量规则。
+**保留理由**：记录了 2026-12-14 Chat 与 Work 合并、两产品共享用量额度的更新，同时保留 2026-07-09 Codex 并入 ChatGPT 桌面应用的原始发布记录，形成产品形态与计费规则演变的时间线证据。
 
 ---
 

@@ -1,5 +1,5 @@
 来源：https://openai.com/index/chatgpt-for-your-most-ambitious-work/
-取文：2026-12-04，直接下载
+取文：2026-12-15，直接下载（页面含 Dec 14, 2026 update）
 
 ChatGPT is now a partner for your most ambitious work
 
@@ -7,11 +7,17 @@ ChatGPT Work is an agent that can take action across your apps and files, stay w
 
 [Download the ChatGPT desktop app](https://chatgpt.com/download/)[Contact sales](https://openai.com/contact-sales/)
 
-## Explore more ways to work together
+***Dec 14, 2026 update:*** *We’re bringing the agentic capabilities of Work into the main ChatGPT experience. From a quick question to your most ambitious project, you can now do it all in one conversation without switching tabs.*
 
-- Create and collaborate on pages with your team and ChatGPT in [ChatGPT Space](https://chatgpt.com/features/space/).
-- Build interactive tools with [Sites](https://chatgpt.com/features/sites).
-- Bring ChatGPT into team conversations with [ChatGPT in Slack and Microsoft Teams](https://chatgpt.com/features/chatgpt-in-slack-and-teams/).
+*As ChatGPT becomes more capable, we also want to make it simpler and more intuitive to use. We’re combining the Chat and Work tabs so you no longer have to decide where to start. If you’re using Instant, our default model tuned for everyday conversation, ChatGPT can automatically switch to higher reasoning for more complex tasks. In that same chat, you can ask ChatGPT to make slides, build a site, create or edit files in the cloud, or take action on the web using its built-in browser.*
+
+*We’re making ChatGPT simpler to use while keeping you in control. You can still choose from all the same models on your plan and decide when to use higher reasoning. To use the agentic capabilities right away, select medium reasoning or higher in the slider. You can return to Instant at any point in the same conversation.*
+
+*As part of this change, ChatGPT and Codex now share a* [*single usage allowance*](https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits)*. Text chats on Instant remain unlimited and don’t count toward your allowance, so you can keep using Instant even if you reach your limit.*
+
+*The unified experience is rolling out to ChatGPT Plus, Pro, and Business users. Enterprise will roll out in the coming weeks. Codex will remain a separate experience in the ChatGPT desktop app.*
+
+---
 
 [视频：ChatGPT Work on web and mobile, with Work selected and connected apps including Google Calendar, Slack, and Gmail.](https://vimeo.com/1208302106)
 

@@ -1,7 +1,460 @@
 来源：https://learn.chatgpt.com/docs/changelog
-取文：2026-12-04，直接下载网页后按月份与条目重建结构
+取文：2026-12-15，直接下载网页后按月份与条目重建结构
 
 ## December 2026
+
+### 2026-12-14 Chat and Work are now in one place
+
+You can now ask a question, create a file, and take action on the web in the same ChatGPT conversation. Start on **Instant** and let ChatGPT switch to higher reasoning for complex tasks, or select the model name in the message box to choose a level yourself.
+
+The update is rolling out on the web, desktop, and mobile for Plus, Pro, and Business users. On these plans, ChatGPT and Codex now share a usage allowance. Text replies on Instant don’t count toward it.
+
+[See what’s changing in ChatGPT](https://learn.chatgpt.com/codex/whats-new/chat-and-work).
+
+### 2026-12-14 Skydive in the ChatGPT desktop app for Mac
+
+Use [Skydive](https://learn.chatgpt.com/codex/features/skydive) to control your Mac by voice or text and steer ChatGPT as it works.
+
+### 2026-12-12 Codex CLI 0.177.4
+
+```
+$ npm install -g @openai/codex@0.177.4
+```
+
+#### Changelog
+
+Full Changelog: [rust-v0.177.3...rust-v0.177.4](https://github.com/openai/codex/compare/rust-v0.177.3...rust-v0.177.4)
+
+[Full release on Github](https://github.com/openai/codex/releases/tag/rust-v0.177.4)
+
+### 2026-12-11 Codex CLI 0.177.3
+
+```
+$ npm install -g @openai/codex@0.177.3
+```
+
+#### New Features
+
+- GPT-6.3 Astra is now the default model in the bundled catalog and is available on Amazon Bedrock and Google Vertex AI. ([#67276](https://github.com/openai/codex/pull/67276))
+
+#### Bug Fixes
+
+- Hide unsupported Persistent reasoning options on Bedrock and Vertex AI, and Fast mode on Vertex AI. ([#67276](https://github.com/openai/codex/pull/67276))
+
+#### Changelog
+
+Full Changelog: [rust-v0.177.1...rust-v0.177.3](https://github.com/openai/codex/compare/rust-v0.177.1...rust-v0.177.3)
+
+[Full release on Github](https://github.com/openai/codex/releases/tag/rust-v0.177.3)
+
+### 2026-12-11 Codex CLI 0.177.1
+
+```
+$ npm install -g @openai/codex@0.177.1
+```
+
+#### Changelog
+
+Full Changelog: [rust-v0.177.0...rust-v0.177.1](https://github.com/openai/codex/compare/rust-v0.177.0...rust-v0.177.1)
+
+[Full release on Github](https://github.com/openai/codex/releases/tag/rust-v0.177.1)
+
+### 2026-12-11 Codex CLI 0.176.1
+
+```
+$ npm install -g @openai/codex@0.176.1
+```
+
+#### Changelog
+
+Full Changelog: [rust-v0.176.0...rust-v0.176.1](https://github.com/openai/codex/compare/rust-v0.176.0...rust-v0.176.1)
+
+[Full release on Github](https://github.com/openai/codex/releases/tag/rust-v0.176.1)
+
+### 2026-12-11 Codex CLI 0.177.0
+
+```
+$ npm install -g @openai/codex@0.177.0
+```
+
+#### New Features
+
+- Search installed ChatGPT plugins with `/plugins` in Cloud and mention them using autocomplete. ([#66558](https://github.com/openai/codex/pull/66558), [#66567](https://github.com/openai/codex/pull/66567), [#66589](https://github.com/openai/codex/pull/66589))
+- Switch between conversations, side chats, and Command Center tasks while preserving live output and editor state. ([#66555](https://github.com/openai/codex/pull/66555), [#66565](https://github.com/openai/codex/pull/66565), [#66586](https://github.com/openai/codex/pull/66586), [#66599](https://github.com/openai/codex/pull/66599))
+- Use numeric counts such as `3w` and `2dd` in Vim mode, alongside new `P`, `X`, and `S` bindings. ([#66562](https://github.com/openai/codex/pull/66562), [#66588](https://github.com/openai/codex/pull/66588))
+- View automation review cards and task statuses in Dot conversations. ([#66536](https://github.com/openai/codex/pull/66536))
+- Export OpenTelemetry signals through your managed gateway using existing credentials. ([#66513](https://github.com/openai/codex/pull/66513))
+
+#### Bug Fixes
+
+- Ensure steering messages sent during automatic compaction reach the next model request. ([#66531](https://github.com/openai/codex/pull/66531))
+- Preserve plugin mentions when recalling, editing, and resubmitting prompts. ([#66559](https://github.com/openai/codex/pull/66559))
+- Allow five minutes for loading project instructions, preventing premature timeouts on slow environments. ([#66604](https://github.com/openai/codex/pull/66604))
+- Prevent hook-controlled shell and patch arguments from leaking into model metadata. ([#66517](https://github.com/openai/codex/pull/66517))
+- Preserve sandbox protections for workspace metadata when resuming workers. ([#66576](https://github.com/openai/codex/pull/66576))
+- Fix copied clipboard contents disappearing on OpenBSD. ([#66545](https://github.com/openai/codex/pull/66545))
+
+#### Changelog
+
+Full Changelog: [rust-v0.176.0...rust-v0.177.0](https://github.com/openai/codex/compare/rust-v0.176.0...rust-v0.177.0)
+
+- [#66513](https://github.com/openai/codex/pull/66513) Export OpenTelemetry signals through the managed gateway [@abhinav-oai](https://github.com/abhinav-oai)
+- [#66514](https://github.com/openai/codex/pull/66514) Keep the `never` approval warning when network access is restricted [@goodman-oai](https://github.com/goodman-oai)
+- [#66517](https://github.com/openai/codex/pull/66517) Omit hook-controlled shell and patch arguments from model metadata [@Aismit](https://github.com/Aismit)
+- [#66519](https://github.com/openai/codex/pull/66519) Bound MCP tool call arguments and errors in paginated history [@owenlin0](https://github.com/owenlin0)
+- [#66521](https://github.com/openai/codex/pull/66521) Test TUI status line reflow and rendering across resizes [@joesavona](https://github.com/joesavona)
+- [#66522](https://github.com/openai/codex/pull/66522) Add visual fixtures for the TUI's UI Tree renderer [@joesavona](https://github.com/joesavona)
+- [#66523](https://github.com/openai/codex/pull/66523) Add visual reviews and regeneration for UI Tree fixtures [@joesavona](https://github.com/joesavona)
+- [#66524](https://github.com/openai/codex/pull/66524) Compare UI Tree fixture captures against verified baselines [@joesavona](https://github.com/joesavona)
+- [#66527](https://github.com/openai/codex/pull/66527) Expand UI tree renderer test coverage [@joesavona](https://github.com/joesavona)
+- [#66528](https://github.com/openai/codex/pull/66528) Expand UI Tree visual regression coverage [@joesavona](https://github.com/joesavona)
+- [#66529](https://github.com/openai/codex/pull/66529) Check UI Tree fixtures against pinned React layouts [@joesavona](https://github.com/joesavona)
+- [#66530](https://github.com/openai/codex/pull/66530) Allow hosts to restrict tools per model step [@cazhang-oai](https://github.com/cazhang-oai)
+- [#66531](https://github.com/openai/codex/pull/66531) Send queued steers in the first request after auto-compaction [@dkovalenko-oai](https://github.com/dkovalenko-oai)
+- [#66532](https://github.com/openai/codex/pull/66532) Carry the source turn's cyber access program into composer predictions [@jamy-OAI](https://github.com/jamy-OAI)
+- [#66536](https://github.com/openai/codex/pull/66536) Show automation review cards in Dot conversations [@fcoury-oai](https://github.com/fcoury-oai)
+- [#66540](https://github.com/openai/codex/pull/66540) Verify the file path in the Kitty pet rendering test [@dylan-hurd-oai](https://github.com/dylan-hurd-oai)
+- [#66541](https://github.com/openai/codex/pull/66541) Wait for model startup in TUI session and steer tests [@dylan-hurd-oai](https://github.com/dylan-hurd-oai)
+- [#66542](https://github.com/openai/codex/pull/66542) Disable system proxy fallback in TUI analytics tests [@dylan-hurd-oai](https://github.com/dylan-hurd-oai)
+- [#66545](https://github.com/openai/codex/pull/66545) Keep native clipboard contents available on OpenBSD [@fcoury-oai](https://github.com/fcoury-oai)
+- [#66547](https://github.com/openai/codex/pull/66547) Include a local environment in MCP interaction tests [@dylan-hurd-oai](https://github.com/dylan-hurd-oai)
+- [#66548](https://github.com/openai/codex/pull/66548) Set the MCP server working directory in tool scenario tests [@dylan-hurd-oai](https://github.com/dylan-hurd-oai)
+- [#66550](https://github.com/openai/codex/pull/66550) Skip MCP server lookup for skills without MCP dependencies [@won-openai](https://github.com/won-openai)
+- [#66553](https://github.com/openai/codex/pull/66553) Stabilize CLI and TUI startup tests [@dylan-hurd-oai](https://github.com/dylan-hurd-oai)
+- [#66555](https://github.com/openai/codex/pull/66555) Keep live TUI thread views when switching conversations [@bc-openai](https://github.com/bc-openai)
+- [#66558](https://github.com/openai/codex/pull/66558) Add an account plugin catalog for the Cloud picker [@bc-openai](https://github.com/bc-openai)
+- [#66559](https://github.com/openai/codex/pull/66559) Preserve plugin mentions across Codex TUI submission and recall [@bc-openai](https://github.com/bc-openai)
+- [#66562](https://github.com/openai/codex/pull/66562) Support numeric counts in TUI Vim mode [@bc-openai](https://github.com/bc-openai)
+- [#66565](https://github.com/openai/codex/pull/66565) Keep live TUI thread views for side chats [@bc-openai](https://github.com/bc-openai)
+- [#66567](https://github.com/openai/codex/pull/66567) Enable mentions for installed plugins in Codex Cloud [@bc-openai](https://github.com/bc-openai)
+- [#66576](https://github.com/openai/codex/pull/66576) Preserve sandbox metadata protections when resuming workers [@viyatb-oai](https://github.com/viyatb-oai)
+- [#66580](https://github.com/openai/codex/pull/66580) Defer current-time tool discovery in Code Mode [@dylan-hurd-oai](https://github.com/dylan-hurd-oai)
+- [#66586](https://github.com/openai/codex/pull/66586) Keep live TUI task views across Command Center switches [@bc-openai](https://github.com/bc-openai)
+- [#66588](https://github.com/openai/codex/pull/66588) Add Vim normal-mode bindings for `P`, `X`, and `S` [@bc-openai](https://github.com/bc-openai)
+- [#66589](https://github.com/openai/codex/pull/66589) Show installed ChatGPT plugins in Cloud `/plugins` [@bc-openai](https://github.com/bc-openai)
+- [#66597](https://github.com/openai/codex/pull/66597) Include steering inputs and attachments in turn metadata [@btraut-openai](https://github.com/btraut-openai)
+- [#66599](https://github.com/openai/codex/pull/66599) Reuse live Cloud threads when switching views in the TUI [@bc-openai](https://github.com/bc-openai)
+- [#66604](https://github.com/openai/codex/pull/66604) Give project instruction loading five minutes before timing out [@jif-oai](https://github.com/jif-oai)
+
+[Full release on Github](https://github.com/openai/codex/releases/tag/rust-v0.177.0)
+
+### 2026-12-10 Codex app 26.1209
+
+##### New features
+
+- Choose **Collapse all projects** from the **Projects** menu in the sidebar
+  to hide the chats under each project and keep the project names visible.
+- In **Code Review**, open **Sidebar display options** and turn on
+  **Recents** to revisit pull requests you’ve opened.
+- To see test file changes without expanding each diff, turn off **Collapse
+  test files by default** in the pull request’s diff options or in
+  **Settings > Code Review**.
+- In a ChatGPT draft, select text and paste a URL to turn the selection into
+  a link.
+
+##### Performance improvements and bug fixes
+
+- If you leave a new comment unfinished under **Summary > Activity**, your
+  draft reappears when you return to that pull request with the same account.
+- When you browse a site in the app and the site reports unsaved changes,
+  the browser asks whether you want to leave the page.
+- Fixed copy and paste shortcuts in the integrated terminal on Windows
+  and Linux with Cyrillic keyboard layouts.
+- If a steering message fails to send or stalls, it reappears in the message
+  queue.
+- Codex warns you if a worktree checkout may be incomplete and keeps the
+  last good snapshot.
+- On Windows, the app waits for Codex to restart before reporting that
+  sandbox setup is complete.
+
+### 2026-12-10 ChatGPT for iOS 1.2026.336
+
+##### New features
+
+- Use **Read Aloud** on completed replies in Cloud tasks and on paired computers signed in with ChatGPT.
+- Share files directly from the file viewer.
+- Search for Cloud computers and saved environments in the environment picker.
+
+##### Improvements and bug fixes
+
+- Saved chats open sooner, and Cloud transcripts recover missing messages in order after reconnecting.
+- Remote chats stay visible while the app reconnects to your computer.
+- Retrying a prompt that didn’t send keeps your unsent draft.
+- Attach photos to Cloud tasks without a saved environment.
+- Change badges on paired hosts count staged, unstaged, and untracked changes in the selected worktree.
+
+### 2026-12-09 Codex CLI 0.175.0
+
+```
+$ npm install -g @openai/codex@0.175.0
+```
+
+#### New Features
+
+- Run Cloud tasks from scripts with `codex exec --cloud`, resume existing Cloud threads, and stream results as JSON. ([#65586](https://github.com/openai/codex/pull/65586))
+- `/diff` now shows staged, unstaged, and untracked changes across the entire worktree, even from a subdirectory. ([#65094](https://github.com/openai/codex/pull/65094), [#65211](https://github.com/openai/codex/pull/65211))
+- Set `tui.max_conversation_width` in `config.toml` to limit the width of conversations and the prompt box on wide terminals. ([#65216](https://github.com/openai/codex/pull/65216))
+- Configure Unicode keyboard shortcuts and explore modifier combinations and action labels in the shortcut guide. ([#65112](https://github.com/openai/codex/pull/65112), [#65176](https://github.com/openai/codex/pull/65176))
+- View rate limits reported by custom model providers in `/status`. ([#65091](https://github.com/openai/codex/pull/65091))
+- Agent Plugins can now declare hooks in `plugin.json` using the existing hook approval flow. ([#65316](https://github.com/openai/codex/pull/65316))
+
+#### Bug Fixes
+
+- Keep the TUI responsive while loading image previews or pasting images from the Windows clipboard in WSL. ([#65079](https://github.com/openai/codex/pull/65079), [#65083](https://github.com/openai/codex/pull/65083), [#65362](https://github.com/openai/codex/pull/65362))
+- Restore Ctrl+C and Ctrl+D on non-ASCII keyboard layouts in supported terminals. ([#65162](https://github.com/openai/codex/pull/65162))
+- Preserve directories supplied with `--add-dir` when starting local conversations and respect workspace changes made by other clients. ([#65084](https://github.com/openai/codex/pull/65084), [#65087](https://github.com/openai/codex/pull/65087))
+- Keep `--approve-for-me` from carrying over to later conversations opened with `/new` or `/resume`. ([#65563](https://github.com/openai/codex/pull/65563))
+- Allow local `codex exec` runs on Unix to be interrupted even when an output pipe is blocked. ([#65099](https://github.com/openai/codex/pull/65099))
+- Refresh terminal colors when switching themes, regaining focus, or returning from an external editor. ([#65221](https://github.com/openai/codex/pull/65221), [#65238](https://github.com/openai/codex/pull/65238))
+
+#### Documentation
+
+- Document streaming assistant text and reading provider-specific spending limits through the app-server API. ([#65167](https://github.com/openai/codex/pull/65167), [#65193](https://github.com/openai/codex/pull/65193))
+- Explain how to select WebSocket transport for SSH tunnels on networks that block HTTP `CONNECT`. ([#65212](https://github.com/openai/codex/pull/65212))
+
+#### Chores
+
+- Deprecated `-c` and `--config` and restricted them to legacy configuration keys. Use dedicated flags or `config.toml` for other settings. ([#65357](https://github.com/openai/codex/pull/65357))
+- Removed the legacy `codex cloud` and `codex apply` commands. Use `codex exec --cloud` for non-interactive Cloud runs. ([#65173](https://github.com/openai/codex/pull/65173), [#65586](https://github.com/openai/codex/pull/65586))
+
+#### Changelog
+
+Full Changelog: [rust-v0.174.0...rust-v0.175.0](https://github.com/openai/codex/compare/rust-v0.174.0...rust-v0.175.0)
+
+- [#65066](https://github.com/openai/codex/pull/65066) Validate config server policy before replacing login credentials [@vishnu-oai](https://github.com/vishnu-oai)
+- [#65067](https://github.com/openai/codex/pull/65067) Trace per-step preparation for each tool contributor [@wiltzius-openai](https://github.com/wiltzius-openai)
+- [#65069](https://github.com/openai/codex/pull/65069) Reduce repeated work in filesystem sandbox path checks [@dkovalenko-oai](https://github.com/dkovalenko-oai)
+- [#65070](https://github.com/openai/codex/pull/65070) Allow OTLP HTTP exports to approved destinations [@karlr-openai](https://github.com/karlr-openai)
+- [#65071](https://github.com/openai/codex/pull/65071) Allow larger text entries in Guardian context budgets [@felixxia-oai](https://github.com/felixxia-oai)
+- [#65076](https://github.com/openai/codex/pull/65076) Require V3 workers to report results with `send_message` [@jif-oai](https://github.com/jif-oai)
+- [#65077](https://github.com/openai/codex/pull/65077) Run patch hooks for intercepted `apply_patch` commands [@Aismit](https://github.com/Aismit)
+- [#65079](https://github.com/openai/codex/pull/65079) Load TUI image previews in the background and downscale large JPEGs [@fcoury-oai](https://github.com/fcoury-oai)
+- [#65083](https://github.com/openai/codex/pull/65083) Keep the TUI responsive during WSL image paste [@fcoury-oai](https://github.com/fcoury-oai)
+- [#65084](https://github.com/openai/codex/pull/65084) Preserve the thread's selected workspace when the TUI starts a turn [@etraut-openai](https://github.com/etraut-openai)
+- [#65086](https://github.com/openai/codex/pull/65086) Fix granular approval defaults at projectless TUI startup [@etraut-openai](https://github.com/etraut-openai)
+- [#65087](https://github.com/openai/codex/pull/65087) Preserve `--add-dir` when starting local TUI threads [@etraut-openai](https://github.com/etraut-openai)
+- [#65091](https://github.com/openai/codex/pull/65091) Show custom provider rate limits in `/status` [@etraut-openai](https://github.com/etraut-openai)
+- [#65092](https://github.com/openai/codex/pull/65092) Use model-specific speeds for `/model --speed` [@etraut-openai](https://github.com/etraut-openai)
+- [#65093](https://github.com/openai/codex/pull/65093) Fix Codex keyboard input when launching from a piped installer [@etraut-openai](https://github.com/etraut-openai)
+- [#65094](https://github.com/openai/codex/pull/65094) Make `/diff` worktree-wide from subdirectories [@etraut-openai](https://github.com/etraut-openai)
+- [#65099](https://github.com/openai/codex/pull/65099) Make local `codex exec` interruptible when output blocks [@etraut-openai](https://github.com/etraut-openai)
+- [#65101](https://github.com/openai/codex/pull/65101) Overlap remote MCP config reads with capability discovery [@bromano-oai](https://github.com/bromano-oai)
+- [#65103](https://github.com/openai/codex/pull/65103) Support `--search` with the shared background server [@etraut-openai](https://github.com/etraut-openai)
+- [#65105](https://github.com/openai/codex/pull/65105) Link startup prewarm to the first turn's OpenTelemetry trace [@wiltzius-openai](https://github.com/wiltzius-openai)
+- [#65106](https://github.com/openai/codex/pull/65106) Share runtime registration across app-server startup clients [@iceweasel-oai](https://github.com/iceweasel-oai)
+- [#65107](https://github.com/openai/codex/pull/65107) Share composer copy handling across keyboard and mouse input [@fcoury-oai](https://github.com/fcoury-oai)
+- [#65108](https://github.com/openai/codex/pull/65108) Keep TUI background work tied to its originating app server [@bc-openai](https://github.com/bc-openai)
+- [#65109](https://github.com/openai/codex/pull/65109) Stabilize the TUI worktree test during fork startup [@dylan-hurd-oai](https://github.com/dylan-hurd-oai)
+- [#65110](https://github.com/openai/codex/pull/65110) Count remote model catalog ETag hint outcomes [@aakash-oai](https://github.com/aakash-oai)
+- [#65111](https://github.com/openai/codex/pull/65111) Pass the last inherited turn ID when creating a fork [@owenlin0](https://github.com/owenlin0)
+- [#65112](https://github.com/openai/codex/pull/65112) Show modifier layers and action labels in the TUI shortcut guide [@bc-openai](https://github.com/bc-openai)
+- [#65113](https://github.com/openai/codex/pull/65113) Wait for reader cancellation in the RPC delay test [@owenlin0](https://github.com/owenlin0)
+- [#65114](https://github.com/openai/codex/pull/65114) Treat Noise relay handshake failures as retryable disconnects [@kchainani-oai](https://github.com/kchainani-oai)
+- [#65115](https://github.com/openai/codex/pull/65115) Add a multiplexed stdio transport to the exec server [@hesham-oai](https://github.com/hesham-oai)
+- [#65117](https://github.com/openai/codex/pull/65117) Preserve primary authentication for OAuth gateways [@shuo-openai](https://github.com/shuo-openai)
+- [#65118](https://github.com/openai/codex/pull/65118) Include the host subagent roster in initial environment context [@wemmanuel-oai](https://github.com/wemmanuel-oai)
+- [#65119](https://github.com/openai/codex/pull/65119) Require a local runtime for MCP HTTP headers helpers [@ostrowr](https://github.com/ostrowr)
+- [#65120](https://github.com/openai/codex/pull/65120) Record why MCP runtimes refresh [@won-openai](https://github.com/won-openai)
+- [#65123](https://github.com/openai/codex/pull/65123) Measure model catalog lookups and HTTP GET attempts [@aakash-oai](https://github.com/aakash-oai)
+- [#65126](https://github.com/openai/codex/pull/65126) Show task-opening progress inline in the Codex TUI [@imac-oai](https://github.com/imac-oai)
+- [#65127](https://github.com/openai/codex/pull/65127) Avoid stale GitHub release asset redirects [@imac-oai](https://github.com/imac-oai)
+- [#65128](https://github.com/openai/codex/pull/65128) Preserve active input context order during compaction [@dylan-hurd-oai](https://github.com/dylan-hurd-oai)
+- [#65130](https://github.com/openai/codex/pull/65130) List account skills and Cloud-compatible plugin installations [@bc-openai](https://github.com/bc-openai)
+- [#65134](https://github.com/openai/codex/pull/65134) Centralize CLI config flag expansion [@bc-openai](https://github.com/bc-openai)
+- [#65135](https://github.com/openai/codex/pull/65135) Standardize response request IDs across Codex clients [@anp-oai](https://github.com/anp-oai)
+- [#65140](https://github.com/openai/codex/pull/65140) Add session-scoped aliases for registered environment IDs [@anp-oai](https://github.com/anp-oai)
+- [#65142](https://github.com/openai/codex/pull/65142) Report workload identity authentication in `codex doctor` [@ALVINF-OAI](https://github.com/ALVINF-OAI)
+- [#65145](https://github.com/openai/codex/pull/65145) Surface TLS failures during workload identity sign-in [@ALVINF-OAI](https://github.com/ALVINF-OAI)
+- [#65146](https://github.com/openai/codex/pull/65146) Preserve deferred tool declarations in prediction forks [@charliemarsh-oai](https://github.com/charliemarsh-oai)
+- [#65154](https://github.com/openai/codex/pull/65154) Scope TUI reconnect recovery to the affected backend [@bc-openai](https://github.com/bc-openai)
+- [#65156](https://github.com/openai/codex/pull/65156) Reuse the transcript overlay's interaction check for its browsing footer [@fcoury-oai](https://github.com/fcoury-oai)
+- [#65157](https://github.com/openai/codex/pull/65157) Reuse discovered OAuth for managed gateway inference [@arnavpatidar-OAI](https://github.com/arnavpatidar-OAI)
+- [#65158](https://github.com/openai/codex/pull/65158) Refresh workspace Git status before sending WebSocket turn frames [@ningyi-oai](https://github.com/ningyi-oai)
+- [#65159](https://github.com/openai/codex/pull/65159) Handle delayed terminal color replies without swallowing TUI input [@fcoury-oai](https://github.com/fcoury-oai)
+- [#65162](https://github.com/openai/codex/pull/65162) Fix TUI Ctrl+C and Ctrl+D on non-ASCII keyboard layouts [@fcoury-oai](https://github.com/fcoury-oai)
+- [#65164](https://github.com/openai/codex/pull/65164) Filter hosted TUI thread discovery by originator [@bc-openai](https://github.com/bc-openai)
+- [#65167](https://github.com/openai/codex/pull/65167) Stream provisional text from `thread/sample` [@dylan-hurd-oai](https://github.com/dylan-hurd-oai)
+- [#65168](https://github.com/openai/codex/pull/65168) Add monthly spend reads for custom model providers [@alexsong-oai](https://github.com/alexsong-oai)
+- [#65173](https://github.com/openai/codex/pull/65173) Remove the `codex cloud` and `codex apply` commands [@yansenzhou-oai](https://github.com/yansenzhou-oai)
+- [#65176](https://github.com/openai/codex/pull/65176) Support Unicode characters in TUI keybindings [@fcoury-oai](https://github.com/fcoury-oai)
+- [#65183](https://github.com/openai/codex/pull/65183) Send the installation ID header on authenticated Responses requests [@tejsudha-openai](https://github.com/tejsudha-openai)
+- [#65184](https://github.com/openai/codex/pull/65184) Inherit bundled tool capabilities on Amazon Bedrock [@abhinav-oai](https://github.com/abhinav-oai)
+- [#65185](https://github.com/openai/codex/pull/65185) Enable Responses Lite for Amazon Bedrock Runtime profiles [@abhinav-oai](https://github.com/abhinav-oai)
+- [#65186](https://github.com/openai/codex/pull/65186) Add Cloud voice signaling and protect realtime diagnostics [@bc-openai](https://github.com/bc-openai)
+- [#65188](https://github.com/openai/codex/pull/65188) Extend OAuth configuration for managed gateways [@arnavpatidar-OAI](https://github.com/arnavpatidar-OAI)
+- [#65190](https://github.com/openai/codex/pull/65190) Validate thread identity across TUI backends [@bc-openai](https://github.com/bc-openai)
+- [#65193](https://github.com/openai/codex/pull/65193) Expose gateway spend in app-server account rate limits [@alexsong-oai](https://github.com/alexsong-oai)
+- [#65200](https://github.com/openai/codex/pull/65200) Require a client ID for config server OAuth discovery [@arnavpatidar-OAI](https://github.com/arnavpatidar-OAI)
+- [#65211](https://github.com/openai/codex/pull/65211) Show staged changes in `/diff` [@etraut-openai](https://github.com/etraut-openai)
+- [#65212](https://github.com/openai/codex/pull/65212) Add WebSocket fallback for OAuth SSH tunnels [@apanasenko-oai](https://github.com/apanasenko-oai)
+- [#65216](https://github.com/openai/codex/pull/65216) Add a configurable maximum width for TUI conversations [@charlie-openai](https://github.com/charlie-openai)
+- [#65218](https://github.com/openai/codex/pull/65218) Support model-facing IDs in environment context [@anp-oai](https://github.com/anp-oai)
+- [#65221](https://github.com/openai/codex/pull/65221) Refresh TUI terminal colors after returning from an external editor [@fcoury-oai](https://github.com/fcoury-oai)
+- [#65223](https://github.com/openai/codex/pull/65223) Describe exec-only tools in mixed Code Mode [@jif-oai](https://github.com/jif-oai)
+- [#65234](https://github.com/openai/codex/pull/65234) Decouple local provider setup from `codex-core` [@jif-oai](https://github.com/jif-oai)
+- [#65236](https://github.com/openai/codex/pull/65236) Default eligible OpenAI sessions to automatic approval review [@jif-oai](https://github.com/jif-oai)
+- [#65237](https://github.com/openai/codex/pull/65237) Resolve approval reviewers from destination thread settings [@jif-oai](https://github.com/jif-oai)
+- [#65238](https://github.com/openai/codex/pull/65238) Refresh TUI colors on terminal theme changes and focus regain [@fcoury-oai](https://github.com/fcoury-oai)
+- [#65241](https://github.com/openai/codex/pull/65241) Prefetch Git attribution policy when a thread starts [@dkovalenko-oai](https://github.com/dkovalenko-oai)
+- [#65244](https://github.com/openai/codex/pull/65244) Use reported token usage for Guardian v2 soft resets [@jif-oai](https://github.com/jif-oai)
+- [#65254](https://github.com/openai/codex/pull/65254) Continue MCP callback traces into Guardian reviews [@bromano-oai](https://github.com/bromano-oai)
+- [#65262](https://github.com/openai/codex/pull/65262) Freeze the clock in permission and skill history tests [@jif-oai](https://github.com/jif-oai)
+- [#65276](https://github.com/openai/codex/pull/65276) Correlate Guardian failure reports with review and response IDs [@jif-oai](https://github.com/jif-oai)
+- [#65287](https://github.com/openai/codex/pull/65287) Enforce session ownership in V1 multi-agent tools [@ioanbudea-OAI](https://github.com/ioanbudea-OAI)
+- [#65297](https://github.com/openai/codex/pull/65297) Introduce a request type for enqueueing thread messages [@toml-openai](https://github.com/toml-openai)
+- [#65299](https://github.com/openai/codex/pull/65299) Rebuild Guardian classifier history when the transcript profile changes [@jif-oai](https://github.com/jif-oai)
+- [#65311](https://github.com/openai/codex/pull/65311) Limit Computer Use cleanup notifications to turn metadata [@malsamiri-oai](https://github.com/malsamiri-oai)
+- [#65312](https://github.com/openai/codex/pull/65312) Record Guardian token usage on the requesting turn [@sdcoffey](https://github.com/sdcoffey)
+- [#65313](https://github.com/openai/codex/pull/65313) Record input truncation in Guardian review reports [@jif-oai](https://github.com/jif-oai)
+- [#65315](https://github.com/openai/codex/pull/65315) Link accepted steer requests to active turn spans [@bromano-oai](https://github.com/bromano-oai)
+- [#65316](https://github.com/openai/codex/pull/65316) Support explicitly declared hooks in Agent Plugins [@tsarlandie-oai](https://github.com/tsarlandie-oai)
+- [#65317](https://github.com/openai/codex/pull/65317) Show workload identity account details in login status [@ALVINF-OAI](https://github.com/ALVINF-OAI)
+- [#65318](https://github.com/openai/codex/pull/65318) Reuse Guardian v2 async history after large fresh reviews [@jif-oai](https://github.com/jif-oai)
+- [#65319](https://github.com/openai/codex/pull/65319) Expose pagination cursors in history and notes tool schemas [@euroelessar](https://github.com/euroelessar)
+- [#65323](https://github.com/openai/codex/pull/65323) Guide Guardian to reuse topic channel names [@felixxia-oai](https://github.com/felixxia-oai)
+- [#65324](https://github.com/openai/codex/pull/65324) Keep cumulative summaries in Guardian evidence channels [@felixxia-oai](https://github.com/felixxia-oai)
+- [#65325](https://github.com/openai/codex/pull/65325) Recognize host-selected MCP handoffs in Guardian context [@rhan-oai](https://github.com/rhan-oai)
+- [#65328](https://github.com/openai/codex/pull/65328) Preserve attached Guardian reviewer sessions across retries [@felixxia-oai](https://github.com/felixxia-oai)
+- [#65330](https://github.com/openai/codex/pull/65330) Report remote plugin archive verification in install telemetry [@aionescu-oai](https://github.com/aionescu-oai)
+- [#65332](https://github.com/openai/codex/pull/65332) Simplify local thread reads and rollout metadata resolution [@ioanbudea-OAI](https://github.com/ioanbudea-OAI)
+- [#65335](https://github.com/openai/codex/pull/65335) Return Guardian channel summaries on first subscription [@felixxia-oai](https://github.com/felixxia-oai)
+- [#65340](https://github.com/openai/codex/pull/65340) Consolidate retained TUI conversation state in `BackendThreads` [@bc-openai](https://github.com/bc-openai)
+- [#65341](https://github.com/openai/codex/pull/65341) Omit the turn-aborted marker when a turn goes to sleep [@owenlin0](https://github.com/owenlin0)
+- [#65343](https://github.com/openai/codex/pull/65343) Overlap MCP refresh with executor capability discovery [@dkovalenko-oai](https://github.com/dkovalenko-oai)
+- [#65348](https://github.com/openai/codex/pull/65348) Support conversation-scoped MCP tool approvals [@dermanyang-oai](https://github.com/dermanyang-oai)
+- [#65351](https://github.com/openai/codex/pull/65351) Deliver oversized Guardian inbox posts as truncated evidence [@felixxia-oai](https://github.com/felixxia-oai)
+- [#65352](https://github.com/openai/codex/pull/65352) Trim Guardian evidence by serialized JSON size [@felixxia-oai](https://github.com/felixxia-oai)
+- [#65353](https://github.com/openai/codex/pull/65353) Expose the managed local Codex policy to clients [@willwang-openai](https://github.com/willwang-openai)
+- [#65355](https://github.com/openai/codex/pull/65355) Use `mcp` as a `--strict-config` rejection example [@yansenzhou-oai](https://github.com/yansenzhou-oai)
+- [#65356](https://github.com/openai/codex/pull/65356) Record provider error subreasons in turn analytics [@yuhan-oai](https://github.com/yuhan-oai)
+- [#65357](https://github.com/openai/codex/pull/65357) Deprecate `--config` and limit it to legacy keys [@bc-openai](https://github.com/bc-openai)
+- [#65359](https://github.com/openai/codex/pull/65359) Allow parent-aware thread ID allocation for local child agents [@neerajrj-oai](https://github.com/neerajrj-oai)
+- [#65362](https://github.com/openai/codex/pull/65362) Fix clipboard image paste in WSL terminals [@fcoury-oai](https://github.com/fcoury-oai)
+- [#65364](https://github.com/openai/codex/pull/65364) Load initial Cloud history concurrently when switching threads [@bc-openai](https://github.com/bc-openai)
+- [#65367](https://github.com/openai/codex/pull/65367) Enable bracketed paste in the Windows TUI [@fcoury-oai](https://github.com/fcoury-oai)
+- [#65368](https://github.com/openai/codex/pull/65368) Support Vim editing in opt-in TUI list filters [@fcoury-oai](https://github.com/fcoury-oai)
+- [#65369](https://github.com/openai/codex/pull/65369) Preserve client turn IDs across queueing and recovery [@toml-openai](https://github.com/toml-openai)
+- [#65370](https://github.com/openai/codex/pull/65370) Expose realtime input origin to MCP tool lifecycle hooks [@dominicklim](https://github.com/dominicklim)
+- [#65371](https://github.com/openai/codex/pull/65371) Add feature flags for pets and custom pet creation [@willwang-openai](https://github.com/willwang-openai)
+- [#65374](https://github.com/openai/codex/pull/65374) Use `x-request-id` in the route rate limit test [@felixxia-oai](https://github.com/felixxia-oai)
+- [#65376](https://github.com/openai/codex/pull/65376) Report the first matching assistant text milestone at publication [@akak-oai](https://github.com/akak-oai)
+- [#65401](https://github.com/openai/codex/pull/65401) Allow model catalog overrides for async user messages [@rhan-oai](https://github.com/rhan-oai)
+- [#65403](https://github.com/openai/codex/pull/65403) Track world-state contributor latency before first sampling [@wiltzius-openai](https://github.com/wiltzius-openai)
+- [#65406](https://github.com/openai/codex/pull/65406) Support `--oss` with the shared background server [@etraut-openai](https://github.com/etraut-openai)
+- [#65410](https://github.com/openai/codex/pull/65410) Keep TUI runtime overrides scoped to each backend [@bc-openai](https://github.com/bc-openai)
+- [#65420](https://github.com/openai/codex/pull/65420) Preserve accepted assistant output metadata in rollout traces [@maxj-oai](https://github.com/maxj-oai)
+- [#65434](https://github.com/openai/codex/pull/65434) Require explicit tool targets in multi-environment turns [@anp-oai](https://github.com/anp-oai)
+- [#65438](https://github.com/openai/codex/pull/65438) Preserve model-facing ID aliases across workers and forks [@anp-oai](https://github.com/anp-oai)
+- [#65463](https://github.com/openai/codex/pull/65463) Share setup for managed permission profile tests [@jif-oai](https://github.com/jif-oai)
+- [#65469](https://github.com/openai/codex/pull/65469) Reuse ConfigFixture in permission profile loader tests [@jif-oai](https://github.com/jif-oai)
+- [#65472](https://github.com/openai/codex/pull/65472) Exclude the config fixture from Bazel core library sources [@jif-oai](https://github.com/jif-oai)
+- [#65473](https://github.com/openai/codex/pull/65473) Respect thread auto-compaction settings in background compaction [@jif-oai](https://github.com/jif-oai)
+- [#65479](https://github.com/openai/codex/pull/65479) Ground Guardian v3 authorization in original instructions [@felixxia-oai](https://github.com/felixxia-oai)
+- [#65483](https://github.com/openai/codex/pull/65483) Move TUI config parsing tests to `codex-config` [@jif-oai](https://github.com/jif-oai)
+- [#65484](https://github.com/openai/codex/pull/65484) Move `ConfigToml` parsing tests into `codex-config` [@jif-oai](https://github.com/jif-oai)
+- [#65486](https://github.com/openai/codex/pull/65486) Move MCP and permission profile TOML tests to `codex-config` [@jif-oai](https://github.com/jif-oai)
+- [#65488](https://github.com/openai/codex/pull/65488) Move config diagnostic tests into `codex-config` [@jif-oai](https://github.com/jif-oai)
+- [#65492](https://github.com/openai/codex/pull/65492) Move managed requirements unit tests into codex-config [@jif-oai](https://github.com/jif-oai)
+- [#65493](https://github.com/openai/codex/pull/65493) Expose the startup tool allowlist on `CodexThread` [@jif-oai](https://github.com/jif-oai)
+- [#65494](https://github.com/openai/codex/pull/65494) Move config layer precedence tests to `codex-config` [@jif-oai](https://github.com/jif-oai)
+- [#65496](https://github.com/openai/codex/pull/65496) Move macOS managed preferences loader tests to `codex-config` [@jif-oai](https://github.com/jif-oai)
+- [#65498](https://github.com/openai/codex/pull/65498) Move cloud config layer tests into `codex-config` [@jif-oai](https://github.com/jif-oai)
+- [#65499](https://github.com/openai/codex/pull/65499) Move config layer selection and discovery tests to codex-config [@jif-oai](https://github.com/jif-oai)
+- [#65500](https://github.com/openai/codex/pull/65500) Move project trust tests into the config loader [@jif-oai](https://github.com/jif-oai)
+- [#65505](https://github.com/openai/codex/pull/65505) Move worktree hook tests into the config loader crate [@jif-oai](https://github.com/jif-oai)
+- [#65510](https://github.com/openai/codex/pull/65510) Deduplicate config layer loader test setup [@jif-oai](https://github.com/jif-oai)
+- [#65511](https://github.com/openai/codex/pull/65511) Split core configuration tests into focused modules [@jif-oai](https://github.com/jif-oai)
+- [#65514](https://github.com/openai/codex/pull/65514) Group core configuration tests by behavior [@jif-oai](https://github.com/jif-oai)
+- [#65517](https://github.com/openai/codex/pull/65517) Organize configuration tests by behavior in `codex-config` [@jif-oai](https://github.com/jif-oai)
+- [#65518](https://github.com/openai/codex/pull/65518) Wait for Codex CLI exit in the TypeScript turn failure test [@jif-oai](https://github.com/jif-oai)
+- [#65520](https://github.com/openai/codex/pull/65520) Truncate oversized Guardian channel descriptions [@felixxia-oai](https://github.com/felixxia-oai)
+- [#65522](https://github.com/openai/codex/pull/65522) Ignore unrouted channel descriptions in Guardian housekeeping [@felixxia-oai](https://github.com/felixxia-oai)
+- [#65527](https://github.com/openai/codex/pull/65527) Keep the last duplicate channel description in Guardian routing [@felixxia-oai](https://github.com/felixxia-oai)
+- [#65531](https://github.com/openai/codex/pull/65531) Skip guardian history checkpoints in reviewer compaction [@swastik-oai](https://github.com/swastik-oai)
+- [#65533](https://github.com/openai/codex/pull/65533) Simplify requirements and TUI config test fixtures [@jif-oai](https://github.com/jif-oai)
+- [#65540](https://github.com/openai/codex/pull/65540) Share base configuration loaders across core tests [@jif-oai](https://github.com/jif-oai)
+- [#65544](https://github.com/openai/codex/pull/65544) Deduplicate agent and MCP configuration tests [@jif-oai](https://github.com/jif-oai)
+- [#65545](https://github.com/openai/codex/pull/65545) Simplify permission profile test setup [@jif-oai](https://github.com/jif-oai)
+- [#65550](https://github.com/openai/codex/pull/65550) Deduplicate setup in managed config tests [@jif-oai](https://github.com/jif-oai)
+- [#65551](https://github.com/openai/codex/pull/65551) Keep hosted multi-agent skill guidance with custom mode hints [@rhan-oai](https://github.com/rhan-oai)
+- [#65552](https://github.com/openai/codex/pull/65552) Parameterize web search and service tier config tests [@jif-oai](https://github.com/jif-oai)
+- [#65554](https://github.com/openai/codex/pull/65554) Consolidate network permission configuration tests [@jif-oai](https://github.com/jif-oai)
+- [#65555](https://github.com/openai/codex/pull/65555) Simplify MCP config tests with shared fixtures [@jif-oai](https://github.com/jif-oai)
+- [#65560](https://github.com/openai/codex/pull/65560) Emit a turn milestone when a matching direct Apps tool starts [@akak-oai](https://github.com/akak-oai)
+- [#65561](https://github.com/openai/codex/pull/65561) Consolidate keymap and notice config edit tests [@jif-oai](https://github.com/jif-oai)
+- [#65562](https://github.com/openai/codex/pull/65562) Consolidate configuration layer tests [@jif-oai](https://github.com/jif-oai)
+- [#65563](https://github.com/openai/codex/pull/65563) Scope `--approve-for-me` to the initial conversation [@etraut-openai](https://github.com/etraut-openai)
+- [#65564](https://github.com/openai/codex/pull/65564) Allow per-model overrides of the Code Mode tool catalog format [@adaley-openai](https://github.com/adaley-openai)
+- [#65569](https://github.com/openai/codex/pull/65569) Skip Guardian history checkpoints for reviewer forks [@swastik-oai](https://github.com/swastik-oai)
+- [#65570](https://github.com/openai/codex/pull/65570) Record request authorization denials in turn analytics [@yuhan-oai](https://github.com/yuhan-oai)
+- [#65571](https://github.com/openai/codex/pull/65571) Lay groundwork for caching web search metadata per turn [@btraut-openai](https://github.com/btraut-openai)
+- [#65572](https://github.com/openai/codex/pull/65572) Show long first WebSocket retry waits [@gpeal](https://github.com/gpeal)
+- [#65575](https://github.com/openai/codex/pull/65575) Deduplicate agent configuration tests [@jif-oai](https://github.com/jif-oai)
+- [#65577](https://github.com/openai/codex/pull/65577) Cap MCP planned actions in synchronous Guardian reviews [@ioanbudea-OAI](https://github.com/ioanbudea-OAI)
+- [#65578](https://github.com/openai/codex/pull/65578) Track legacy CLI config override usage [@bc-openai](https://github.com/bc-openai)
+- [#65580](https://github.com/openai/codex/pull/65580) Refresh custom status lines on input changes and retry reads [@joesavona](https://github.com/joesavona)
+- [#65585](https://github.com/openai/codex/pull/65585) Ignore late interrupts in the Guardian V2 WebSocket mock [@jif-oai](https://github.com/jif-oai)
+- [#65586](https://github.com/openai/codex/pull/65586) Support non-interactive Cloud runs in `codex exec` [@bc-openai](https://github.com/bc-openai)
+- [#65588](https://github.com/openai/codex/pull/65588) Derive `Clone` for critical path analytics event parameters [@akak-oai](https://github.com/akak-oai)
+- [#65589](https://github.com/openai/codex/pull/65589) Allow image edits to use references from multiple environments [@sayan-oai](https://github.com/sayan-oai)
+- [#65590](https://github.com/openai/codex/pull/65590) Drain pending mouse reports on exit when startup DA1 times out [@fcoury-oai](https://github.com/fcoury-oai)
+- [#65591](https://github.com/openai/codex/pull/65591) Show clearer file preview messages in the TUI sidebar [@fcoury-oai](https://github.com/fcoury-oai)
+
+[Full release on Github](https://github.com/openai/codex/releases/tag/rust-v0.175.0)
+
+### 2026-12-08 Codex app 26.1204
+
+This update shipped on December 8 for macOS and Linux. Windows followed in a
+separate Microsoft Store rollout.
+
+##### New features
+
+- In pull request comments, see which lines a reviewer suggests replacing or
+  deleting. You can copy the suggested replacement.
+- For a file from an SSH project, choose **Download a copy** in the **Open**
+  menu to save it to your computer’s Downloads folder.
+- When automatic review ends a turn after repeated denials, Codex shows the
+  last blocked action and its reason when available, along with ways to continue.
+- Admins can [block local Codex sessions](https://learn.chatgpt.com/codex/enterprise/managed-configuration#disable-local-codex-sessions)
+  on a managed device. They can also [disable desktop pets or just pet creation](https://learn.chatgpt.com/codex/enterprise/managed-configuration#disable-codex-feature-surfaces).
+
+##### Performance improvements and bug fixes
+
+- Using **Find** in a PDF preview keeps your chat search intact.
+- Pressing the close shortcut twice in quick succession no longer closes the
+  app window after you close a browser tab.
+- If you switch checkouts while confirming **Revert** or **Delete**, the app
+  asks you to cancel and try again in the new checkout.
+- When downloads from the same site start at once, the browser applies your
+  saved decision without asking again for each file.
+- On Windows, **Save As** defaults to the original file type when you
+  download a document or image.
+
+### 2026-12-04 Codex app 26.1201
+
+##### New features
+
+- Turn **Spell check** on or off in **Settings > Appearance > Advanced** to
+  control whether the app underlines misspelled words in your drafts.
+- When approving a browser download, choose **Allow for this site** to allow
+  future downloads from that site in all chats. If you choose to allow
+  downloads from all sites, the app asks you to confirm. Blocked sites stay
+  blocked.
+
+##### Performance improvements and bug fixes
+
+- If a fork still uses an archived chat’s history, the app explains why you
+  can’t delete the original chat yet.
+- The integrated terminal keeps your place when you scroll back as new output
+  arrives.
+- When you restore a worktree, the app shows progress as Git checks out your
+  files.
+- When you fork a chat into a new worktree, Codex no longer copies nested
+  worktrees along with your changes.
+- When you compare a linked worktree with the default branch, **Review**
+  uses the remote branch even if a local branch has the same name.
+- Fixed an issue that could prevent the Windows app from starting with a
+  profile created in Windows Subsystem for Linux (WSL).
 
 ### 2026-12-04 Codex CLI 0.174.0
 
@@ -665,7 +1118,61 @@ Full Changelog: [rust-v0.172.0...rust-v0.173.0](https://github.com/openai/codex/
 
 [Full release on Github](https://github.com/openai/codex/releases/tag/rust-v0.173.0)
 
+### 2026-12-01 Codex app 26.1123
+
+##### New features
+
+- View a GitHub pull request’s labels in **Code Review**. If you have
+  permission to edit them, you can search the repository’s labels and add
+  or remove them without leaving the app.
+- In **Settings > Keyboard shortcuts > Navigation**, choose a group of
+  numbered shortcuts for tabs or chats. Select **Customize** to change
+  individual shortcuts.
+- On macOS and Windows, open **Settings > General** and turn on **Update app
+  when idle** to let the app restart and install updates while your computer
+  is idle. This option requires in-app updates.
+- With the December 2 updates, [your dot’s **Activity** panel](https://learn.chatgpt.com/codex/dots/controls)
+  groups tasks by the day of their latest update. You can filter by status
+  and hide scheduled tasks.
+
+##### Performance improvements and bug fixes
+
+- Find matches in earlier messages while Codex is still writing its reply.
+- If a refresh fails in **Review**, the previous diff stays visible until you
+  refresh again.
+- Use the mouse wheel to scroll through attachments in the message box or
+  tabs in the side panel.
+
+### 2026-12-01 ChatGPT for iOS 1.2026.328
+
+##### New features
+
+- Create and edit Codex Cloud environments on iOS where available. Choose a saved environment or select a starting folder on a registered Cloud computer.
+- Cloud side chats stay saved so you can reopen them from the original task.
+- Choose a model and project in the **Ask Codex** shortcut.
+
+##### Improvements and bug fixes
+
+- Codex task links in replies open in the app rather than Safari.
+- The manual pairing screen opens with the keyboard ready and all eight code cells visible.
+- The file picker explains when an attachment is too large and returns you to your draft.
+- Fixed unpinned chats reappearing in **Pinned** after relaunch and the cursor moving while you type a follow-up.
+
 ## November 2026
+
+### 2026-11-25 ChatGPT for iOS 1.2026.321
+
+##### New features
+
+- Choose whether Recents shows all Codex chats, only chats you sent from this device, or none.
+- Copy links directly from messages in a task.
+
+##### Improvements and bug fixes
+
+- Pulling to refresh starts loading tasks from connected computers sooner. Pinned chats and custom sections keep their order as the list reloads.
+- Fixed duplicate prompts in Cloud tasks and inline images overlapping transcript text.
+- The open task stays in place when you rotate your device.
+- Fixed a crash when opening the Codex sidebar on early iOS 27.2 betas.
 
 ### 2026-11-24 Codex CLI 0.172.0
 
@@ -807,6 +1314,8 @@ Full Changelog: [rust-v0.171.0...rust-v0.172.0](https://github.com/openai/codex/
   when many files have long paths.
 - Fixed an issue that prevented some HTML files with large embedded images or
   videos from opening in preview.
+- The November 24 update keeps your steering messages visible and in order in
+  local chats, even if a safety check stops the reply.
 
 ### 2026-11-20 Codex CLI 0.171.0
 
@@ -1208,6 +1717,7 @@ Full Changelog: [rust-v0.170.0...rust-v0.171.0](https://github.com/openai/codex/
 
 - The subagent indicator counts only agents that are still working or waiting. Open **Subagents** from the task menu to revisit finished agents and see which model and reasoning level each used.
 - Task search dismisses the keyboard when you open a result. Collapsed task list sections stay collapsed on iPhone.
+- In 1.2026.315, the task list and composer suggestions refresh with fewer slowdowns.
 - Fixed the composer becoming unresponsive after opening a task from a completion notification.
 - Fixed transcripts jumping when reopening a task or returning to the app, and crashes when scrolling past or expanding inline videos.
 - Follow-ups no longer get stuck in the queue because an earlier turn still appears active.
@@ -6404,6 +6914,24 @@ Full Changelog: [rust-v0.150.0...rust-v0.151.0](https://github.com/openai/codex/
 
 - Preserved saved chats and projects when renaming an SSH connection.
 
+### 2026-08-27 Codex CLI 0.150.1
+
+```
+$ npm install -g @openai/codex@0.150.1
+```
+
+#### Bug Fixes
+
+- Remote compaction now counts retained images toward its token budget by default, trimming older images as needed. ([#41003](https://github.com/openai/codex/pull/41003))
+
+#### Changelog
+
+Full Changelog: [rust-v0.150.0...rust-v0.150.1](https://github.com/openai/codex/compare/rust-v0.150.0...rust-v0.150.1)
+
+- [#41003](https://github.com/openai/codex/pull/41003) Backport retained-image compaction budgeting to 0.150 [@rhan-oai](https://github.com/rhan-oai)
+
+[Full release on Github](https://github.com/openai/codex/releases/tag/rust-v0.150.1)
+
 ### 2026-08-26 ChatGPT for iOS 1.2026.230
 
 ##### New features
@@ -6426,7 +6954,234 @@ Full Changelog: [rust-v0.150.0...rust-v0.151.0](https://github.com/openai/codex/
 $ npm install -g @openai/codex@0.150.0
 ```
 
-See the full release notes on GitHub.
+#### New Features
+
+- Reference other Codex tasks with `@` mentions, and ask agents to read, create, or message tasks from the terminal. ([#40308](https://github.com/openai/codex/pull/40308), [#40315](https://github.com/openai/codex/pull/40315))
+- `/copy` now offers a picker for full responses, individual code blocks, and blockquotes. ([#39997](https://github.com/openai/codex/pull/39997))
+- Unnamed terminal tasks receive descriptive titles automatically, and `/rename` suggests an editable title based on the conversation. ([#40492](https://github.com/openai/codex/pull/40492), [#40495](https://github.com/openai/codex/pull/40495))
+- Markdown links appear as clickable labels in supported terminals, with visible URLs retained elsewhere. ([#40471](https://github.com/openai/codex/pull/40471))
+- Bind shortcuts to cycle permission modes, and use `.` in Vim mode to repeat your last edit. ([#39873](https://github.com/openai/codex/pull/39873), [#40521](https://github.com/openai/codex/pull/40521))
+- New `Interrupt` hooks can run commands or MCP handlers when an active top-level turn is interrupted. ([#40511](https://github.com/openai/codex/pull/40511))
+
+#### Bug Fixes
+
+- Untrusted projects no longer supply project-level `AGENTS.md` instructions, and managed deny-read rules remain enforced after permission changes. ([#39837](https://github.com/openai/codex/pull/39837), [#40004](https://github.com/openai/codex/pull/40004))
+- Improved credential redaction in app-server diagnostics, including provider, authentication refresh, and attestation fields. ([#39993](https://github.com/openai/codex/pull/39993))
+- Fixed remote MCP bearer-token lookup and required-server startup while preserving compatibility with older executors. ([#39926](https://github.com/openai/codex/pull/39926), [#39952](https://github.com/openai/codex/pull/39952), [#39979](https://github.com/openai/codex/pull/39979))
+- Fixed elevated Windows sandbox setup and launch aliases under Unicode user paths. ([#39971](https://github.com/openai/codex/pull/39971), [#40570](https://github.com/openai/codex/pull/40570))
+- Prevented Unix shutdown hangs caused by detached processes retaining a terminal or full terminal output buffers. ([#40460](https://github.com/openai/codex/pull/40460))
+- Fixed conversation compaction and multi-agent compatibility for Amazon Bedrock models. ([#39804](https://github.com/openai/codex/pull/39804), [#39825](https://github.com/openai/codex/pull/39825))
+
+#### Changelog
+
+Full Changelog: [rust-v0.149.0...rust-v0.150.0](https://github.com/openai/codex/compare/rust-v0.149.0...rust-v0.150.0)
+
+- [#39667](https://github.com/openai/codex/pull/39667) Trace MCP runtime refresh coordination [@copyberry](https://github.com/copyberry)
+- [#39691](https://github.com/openai/codex/pull/39691) Make Guardian v2 parent compaction reuse configurable [@copyberry](https://github.com/copyberry)
+- [#39700](https://github.com/openai/codex/pull/39700) Fail closed on unsafe config and sed parsing [@copyberry](https://github.com/copyberry)
+- [#39702](https://github.com/openai/codex/pull/39702) Wait for turn completion events in multi-agent resume tests [@copyberry](https://github.com/copyberry)
+- [#39703](https://github.com/openai/codex/pull/39703) Move the global scope check into the code-mode runtime [@copyberry](https://github.com/copyberry)
+- [#39706](https://github.com/openai/codex/pull/39706) Harden Seatbelt writable root path binding [@copyberry](https://github.com/copyberry)
+- [#39707](https://github.com/openai/codex/pull/39707) Remove redundant code mode image helper test [@copyberry](https://github.com/copyberry)
+- [#39709](https://github.com/openai/codex/pull/39709) Log TUI app event variants without their payloads [@copyberry](https://github.com/copyberry)
+- [#39712](https://github.com/openai/codex/pull/39712) Reduce unified exec output buffer allocations [@copyberry](https://github.com/copyberry)
+- [#39717](https://github.com/openai/codex/pull/39717) Pass CI workflow inputs through environment variables [@copyberry](https://github.com/copyberry)
+- [#39719](https://github.com/openai/codex/pull/39719) Stop persisting checkout credentials in V8 workflows [@copyberry](https://github.com/copyberry)
+- [#39720](https://github.com/openai/codex/pull/39720) Expose managed policy for browser settings imports [@copyberry](https://github.com/copyberry)
+- [#39722](https://github.com/openai/codex/pull/39722) Track multi-agent v2 spawn calls in analytics [@copyberry](https://github.com/copyberry)
+- [#39726](https://github.com/openai/codex/pull/39726) Box the WebSocket dial future [@copyberry](https://github.com/copyberry)
+- [#39731](https://github.com/openai/codex/pull/39731) Avoid rollout reads for configured TUI sessions [@copyberry](https://github.com/copyberry)
+- [#39736](https://github.com/openai/codex/pull/39736) Remove private executor directory creation [@copyberry](https://github.com/copyberry)
+- [#39738](https://github.com/openai/codex/pull/39738) Honor Guardian runtime settings from model defaults [@copyberry](https://github.com/copyberry)
+- [#39741](https://github.com/openai/codex/pull/39741) Use model-specific auto-review outcome instructions [@copyberry](https://github.com/copyberry)
+- [#39744](https://github.com/openai/codex/pull/39744) Skip postprocessing for short composer input [@copyberry](https://github.com/copyberry)
+- [#39746](https://github.com/openai/codex/pull/39746) Refresh resumed thread capability roots from executors [@copyberry](https://github.com/copyberry)
+- [#39749](https://github.com/openai/codex/pull/39749) Require filesystem backends to implement directory walks [@copyberry](https://github.com/copyberry)
+- [#39752](https://github.com/openai/codex/pull/39752) Expose uncompiled permission profile selection [@copyberry](https://github.com/copyberry)
+- [#39755](https://github.com/openai/codex/pull/39755) Add managed developer instructions to requirements [@copyberry](https://github.com/copyberry)
+- [#39756](https://github.com/openai/codex/pull/39756) Cache shell snapshots in the exec server [@copyberry](https://github.com/copyberry)
+- [#39757](https://github.com/openai/codex/pull/39757) Standardize shell execution on unified exec [@copyberry](https://github.com/copyberry)
+- [#39761](https://github.com/openai/codex/pull/39761) Add app-server MCP event streaming [@copyberry](https://github.com/copyberry)
+- [#39765](https://github.com/openai/codex/pull/39765) Include suggestion IDs in plugin install metadata [@copyberry](https://github.com/copyberry)
+- [#39770](https://github.com/openai/codex/pull/39770) Refresh bundled model definitions [@copyberry](https://github.com/copyberry)
+- [#39772](https://github.com/openai/codex/pull/39772) Standardize shell execution on unified exec [@copyberry](https://github.com/copyberry)
+- [#39776](https://github.com/openai/codex/pull/39776) Verify Codex app signatures before launch or install [@copyberry](https://github.com/copyberry)
+- [#39777](https://github.com/openai/codex/pull/39777) Retry transient registry failures during initial exec connection [@copyberry](https://github.com/copyberry)
+- [#39779](https://github.com/openai/codex/pull/39779) Make tool-result telemetry limits configurable [@copyberry](https://github.com/copyberry)
+- [#39782](https://github.com/openai/codex/pull/39782) Support standalone named function call outputs [@copyberry](https://github.com/copyberry)
+- [#39784](https://github.com/openai/codex/pull/39784) Classify rollout migration failures [@copyberry](https://github.com/copyberry)
+- [#39785](https://github.com/openai/codex/pull/39785) Support turn cost telemetry for custom model providers [@copyberry](https://github.com/copyberry)
+- [#39786](https://github.com/openai/codex/pull/39786) Support host-accepted exec-server WebSockets [@copyberry](https://github.com/copyberry)
+- [#39790](https://github.com/openai/codex/pull/39790) Deduplicate zsh fork test setup [@copyberry](https://github.com/copyberry)
+- [#39791](https://github.com/openai/codex/pull/39791) Handle standalone tool outputs as external context [@copyberry](https://github.com/copyberry)
+- [#39792](https://github.com/openai/codex/pull/39792) Reject settings updates for parent-owned subagents [@copyberry](https://github.com/copyberry)
+- [#39794](https://github.com/openai/codex/pull/39794) Install build tools in full Rust CI [@copyberry](https://github.com/copyberry)
+- [#39795](https://github.com/openai/codex/pull/39795) Add hostname to the configurable TUI status line [@copyberry](https://github.com/copyberry)
+- [#39797](https://github.com/openai/codex/pull/39797) Enrich thread archive analytics with thread context [@copyberry](https://github.com/copyberry)
+- [#39798](https://github.com/openai/codex/pull/39798) Update rmcp to 3.1.3 [@copyberry](https://github.com/copyberry)
+- [#39802](https://github.com/openai/codex/pull/39802) Optimize case-insensitive thread history matching [@copyberry](https://github.com/copyberry)
+- [#39804](https://github.com/openai/codex/pull/39804) Use multi-agent V1 for Amazon Bedrock models [@copyberry](https://github.com/copyberry)
+- [#39807](https://github.com/openai/codex/pull/39807) Finalize reserved PDF uploads with creation context [@copyberry](https://github.com/copyberry)
+- [#39809](https://github.com/openai/codex/pull/39809) Preserve WINDIR in core Windows shell environments [@copyberry](https://github.com/copyberry)
+- [#39811](https://github.com/openai/codex/pull/39811) Restrict macOS preference reads to full-disk policies [@copyberry](https://github.com/copyberry)
+- [#39812](https://github.com/openai/codex/pull/39812) Avoid materializing writable-root carveouts for presence checks [@copyberry](https://github.com/copyberry)
+- [#39813](https://github.com/openai/codex/pull/39813) Defer legacy filesystem policy projection [@copyberry](https://github.com/copyberry)
+- [#39822](https://github.com/openai/codex/pull/39822) Preserve uncapped Guardian classifier instructions [@copyberry](https://github.com/copyberry)
+- [#39825](https://github.com/openai/codex/pull/39825) Use Responses compaction for Amazon Bedrock [@copyberry](https://github.com/copyberry)
+- [#39827](https://github.com/openai/codex/pull/39827) Add history and notes tools for token-budget sessions [@copyberry](https://github.com/copyberry)
+- [#39830](https://github.com/openai/codex/pull/39830) Rename the history notes extension config option [@copyberry](https://github.com/copyberry)
+- [#39837](https://github.com/openai/codex/pull/39837) Ignore project instructions for untrusted projects [@copyberry](https://github.com/copyberry)
+- [#39847](https://github.com/openai/codex/pull/39847) Include context window IDs in response metadata [@copyberry](https://github.com/copyberry)
+- [#39852](https://github.com/openai/codex/pull/39852) Reset registry retries when refreshing Noise bundles [@copyberry](https://github.com/copyberry)
+- [#39864](https://github.com/openai/codex/pull/39864) Limit pending input preview wrapping work [@copyberry](https://github.com/copyberry)
+- [#39870](https://github.com/openai/codex/pull/39870) Allow session configuration with `codex agents` [@copyberry](https://github.com/copyberry)
+- [#39873](https://github.com/openai/codex/pull/39873) Add keybindings for cycling TUI permission modes [@copyberry](https://github.com/copyberry)
+- [#39876](https://github.com/openai/codex/pull/39876) Support attaching to existing realtime calls [@copyberry](https://github.com/copyberry)
+- [#39917](https://github.com/openai/codex/pull/39917) Honor request PATH in exec-server shell snapshots [@copyberry](https://github.com/copyberry)
+- [#39926](https://github.com/openai/codex/pull/39926) Resolve HTTP MCP bearer tokens in executor environments [@copyberry](https://github.com/copyberry)
+- [#39930](https://github.com/openai/codex/pull/39930) Track remote MCP header environment variables [@copyberry](https://github.com/copyberry)
+- [#39935](https://github.com/openai/codex/pull/39935) Enforce issuer binding for MCP OAuth endpoints [@copyberry](https://github.com/copyberry)
+- [#39937](https://github.com/openai/codex/pull/39937) Bound unified exec output delta frames [@copyberry](https://github.com/copyberry)
+- [#39940](https://github.com/openai/codex/pull/39940) Allow more time for local code-mode host startup [@copyberry](https://github.com/copyberry)
+- [#39941](https://github.com/openai/codex/pull/39941) Discover HTTP MCP servers from selected executors [@copyberry](https://github.com/copyberry)
+- [#39952](https://github.com/openai/codex/pull/39952) Honor required MCP servers from selected executors [@copyberry](https://github.com/copyberry)
+- [#39953](https://github.com/openai/codex/pull/39953) Support voice-aware configuration and version-skew builds [@copyberry](https://github.com/copyberry)
+- [#39957](https://github.com/openai/codex/pull/39957) Add in-memory shell snapshots to unified exec [@copyberry](https://github.com/copyberry)
+- [#39958](https://github.com/openai/codex/pull/39958) Stop advertising shell snapshots from local exec servers [@copyberry](https://github.com/copyberry)
+- [#39961](https://github.com/openai/codex/pull/39961) Test browser MCP bearer tokens over executor WebSockets [@copyberry](https://github.com/copyberry)
+- [#39962](https://github.com/openai/codex/pull/39962) Keep Guardian reviews isolated from executor MCP servers [@copyberry](https://github.com/copyberry)
+- [#39967](https://github.com/openai/codex/pull/39967) Upgrade pnpm to 10.34.5 [@copyberry](https://github.com/copyberry)
+- [#39969](https://github.com/openai/codex/pull/39969) Consolidate code mode output helper tests [@copyberry](https://github.com/copyberry)
+- [#39971](https://github.com/openai/codex/pull/39971) Fix elevated Windows sandbox setup activation [@copyberry](https://github.com/copyberry)
+- [#39975](https://github.com/openai/codex/pull/39975) Preserve root user authorization in subagent Guardian reviews [@copyberry](https://github.com/copyberry)
+- [#39976](https://github.com/openai/codex/pull/39976) Allow semaphore limit queries in the macOS sandbox [@copyberry](https://github.com/copyberry)
+- [#39979](https://github.com/openai/codex/pull/39979) Preserve MCP compatibility with older executors [@copyberry](https://github.com/copyberry)
+- [#39980](https://github.com/openai/codex/pull/39980) Enforce environment network policies for remote execution [@copyberry](https://github.com/copyberry)
+- [#39981](https://github.com/openai/codex/pull/39981) Bypass risk scoring for models that require automatic review [@copyberry](https://github.com/copyberry)
+- [#39985](https://github.com/openai/codex/pull/39985) Truncate Guardian instructions after rendering the policy [@copyberry](https://github.com/copyberry)
+- [#39991](https://github.com/openai/codex/pull/39991) Preserve TUI event ordering during active-thread draining [@copyberry](https://github.com/copyberry)
+- [#39992](https://github.com/openai/codex/pull/39992) Keep keymap action descriptions stable while navigating [@copyberry](https://github.com/copyberry)
+- [#39993](https://github.com/openai/codex/pull/39993) Keep credentials out of app-server logs [@copyberry](https://github.com/copyberry)
+- [#39994](https://github.com/openai/codex/pull/39994) Add Guardian internal session support [@copyberry](https://github.com/copyberry)
+- [#39995](https://github.com/openai/codex/pull/39995) Expand browser and computer use requirements [@copyberry](https://github.com/copyberry)
+- [#39997](https://github.com/openai/codex/pull/39997) Add a response target picker to `/copy` [@copyberry](https://github.com/copyberry)
+- [#39999](https://github.com/openai/codex/pull/39999) Hide Fast mode status for unsupported models [@copyberry](https://github.com/copyberry)
+- [#40000](https://github.com/openai/codex/pull/40000) Expose browser and computer-use requirements through app-server [@copyberry](https://github.com/copyberry)
+- [#40004](https://github.com/openai/codex/pull/40004) Preserve managed deny-read rules across permission updates [@copyberry](https://github.com/copyberry)
+- [#40005](https://github.com/openai/codex/pull/40005) Route escalated commands through synchronous Guardian review [@copyberry](https://github.com/copyberry)
+- [#40006](https://github.com/openai/codex/pull/40006) Synchronize Git enrichment tests explicitly [@copyberry](https://github.com/copyberry)
+- [#40007](https://github.com/openai/codex/pull/40007) Implement Amazon Bedrock setup in the app server [@copyberry](https://github.com/copyberry)
+- [#40009](https://github.com/openai/codex/pull/40009) Run allowlisted executor plugin stop hooks [@copyberry](https://github.com/copyberry)
+- [#40011](https://github.com/openai/codex/pull/40011) Synchronize concurrent Git enrichment test explicitly [@copyberry](https://github.com/copyberry)
+- [#40012](https://github.com/openai/codex/pull/40012) Preserve executor context for MCP stop hooks [@copyberry](https://github.com/copyberry)
+- [#40013](https://github.com/openai/codex/pull/40013) Reuse Guardian reviews in async risk scoring [@copyberry](https://github.com/copyberry)
+- [#40015](https://github.com/openai/codex/pull/40015) Harden remote installed plugin cache reconciliation [@copyberry](https://github.com/copyberry)
+- [#40017](https://github.com/openai/codex/pull/40017) Trace turn context creation and realtime state checks [@copyberry](https://github.com/copyberry)
+- [#40018](https://github.com/openai/codex/pull/40018) Add browser and computer use configuration [@copyberry](https://github.com/copyberry)
+- [#40020](https://github.com/openai/codex/pull/40020) Add end-to-end tests for executor Stop hooks [@copyberry](https://github.com/copyberry)
+- [#40021](https://github.com/openai/codex/pull/40021) Cancel Guardian reviews with their tool calls [@copyberry](https://github.com/copyberry)
+- [#40024](https://github.com/openai/codex/pull/40024) Honor granular sandbox approvals in unified exec [@copyberry](https://github.com/copyberry)
+- [#40028](https://github.com/openai/codex/pull/40028) Log Guardian V2 classification results [@copyberry](https://github.com/copyberry)
+- [#40031](https://github.com/openai/codex/pull/40031) Preserve strict MCP auto-review outcomes [@copyberry](https://github.com/copyberry)
+- [#40038](https://github.com/openai/codex/pull/40038) Add unfinished root turn suspension [@copyberry](https://github.com/copyberry)
+- [#40068](https://github.com/openai/codex/pull/40068) Report runtime MCP connection status [@copyberry](https://github.com/copyberry)
+- [#40150](https://github.com/openai/codex/pull/40150) Use thread source metadata for Guardian classifiers [@copyberry](https://github.com/copyberry)
+- [#40161](https://github.com/openai/codex/pull/40161) Allow exec callers to classify new threads [@copyberry](https://github.com/copyberry)
+- [#40166](https://github.com/openai/codex/pull/40166) Move the TUI cursor before showing it [@copyberry](https://github.com/copyberry)
+- [#40169](https://github.com/openai/codex/pull/40169) Add regression coverage for patch approval paging [@copyberry](https://github.com/copyberry)
+- [#40174](https://github.com/openai/codex/pull/40174) Preserve content item kinds in message metadata [@copyberry](https://github.com/copyberry)
+- [#40177](https://github.com/openai/codex/pull/40177) Require content kinds for extension prompt fragments [@copyberry](https://github.com/copyberry)
+- [#40179](https://github.com/openai/codex/pull/40179) Shut down resumed descendants when archiving thread trees [@copyberry](https://github.com/copyberry)
+- [#40180](https://github.com/openai/codex/pull/40180) Classify contextual fragments with content kinds [@copyberry](https://github.com/copyberry)
+- [#40184](https://github.com/openai/codex/pull/40184) Preserve context annotations in merged messages [@copyberry](https://github.com/copyberry)
+- [#40186](https://github.com/openai/codex/pull/40186) Identify detached memory requests as memory consolidation [@copyberry](https://github.com/copyberry)
+- [#40196](https://github.com/openai/codex/pull/40196) Annotate user input and contextual fragments with content kinds [@copyberry](https://github.com/copyberry)
+- [#40200](https://github.com/openai/codex/pull/40200) Remove the Plan mode composer nudge [@copyberry](https://github.com/copyberry)
+- [#40221](https://github.com/openai/codex/pull/40221) Distinguish Guardian review threads from subagents [@copyberry](https://github.com/copyberry)
+- [#40257](https://github.com/openai/codex/pull/40257) Support `cua_repl` as a Node REPL-backed MCP server [@copyberry](https://github.com/copyberry)
+- [#40264](https://github.com/openai/codex/pull/40264) Preserve content metadata when truncating messages [@copyberry](https://github.com/copyberry)
+- [#40266](https://github.com/openai/codex/pull/40266) Preserve content annotations when filtering forked agent history [@copyberry](https://github.com/copyberry)
+- [#40271](https://github.com/openai/codex/pull/40271) Preserve content annotations when rolling back model switches [@copyberry](https://github.com/copyberry)
+- [#40273](https://github.com/openai/codex/pull/40273) Normalize compacted user message annotations [@copyberry](https://github.com/copyberry)
+- [#40275](https://github.com/openai/codex/pull/40275) Classify additional generated context fragments [@copyberry](https://github.com/copyberry)
+- [#40277](https://github.com/openai/codex/pull/40277) Preserve annotations when omitting unsupported media [@copyberry](https://github.com/copyberry)
+- [#40280](https://github.com/openai/codex/pull/40280) Budget retained images during remote compaction [@copyberry](https://github.com/copyberry)
+- [#40281](https://github.com/openai/codex/pull/40281) Preserve content kinds during image preparation [@copyberry](https://github.com/copyberry)
+- [#40292](https://github.com/openai/codex/pull/40292) Add smoke tests for assembled Codex packages [@copyberry](https://github.com/copyberry)
+- [#40294](https://github.com/openai/codex/pull/40294) Classify internal model context by source [@copyberry](https://github.com/copyberry)
+- [#40295](https://github.com/openai/codex/pull/40295) Classify permission instructions under the permissions namespace [@copyberry](https://github.com/copyberry)
+- [#40296](https://github.com/openai/codex/pull/40296) Annotate Responses Lite base instructions [@copyberry](https://github.com/copyberry)
+- [#40297](https://github.com/openai/codex/pull/40297) Preserve developer instruction annotations in subagent forks [@copyberry](https://github.com/copyberry)
+- [#40301](https://github.com/openai/codex/pull/40301) Label Business Pro Lite plans as Business Premium [@copyberry](https://github.com/copyberry)
+- [#40302](https://github.com/openai/codex/pull/40302) Harden bubblewrap synthetic mount registry isolation [@copyberry](https://github.com/copyberry)
+- [#40308](https://github.com/openai/codex/pull/40308) Add TUI tools for managing Codex tasks [@copyberry](https://github.com/copyberry)
+- [#40315](https://github.com/openai/codex/pull/40315) Add task mentions to the TUI composer [@copyberry](https://github.com/copyberry)
+- [#40321](https://github.com/openai/codex/pull/40321) Update the frameless realtime default model [@copyberry](https://github.com/copyberry)
+- [#40343](https://github.com/openai/codex/pull/40343) Cache executor metadata from initialization [@copyberry](https://github.com/copyberry)
+- [#40363](https://github.com/openai/codex/pull/40363) Forward local env vars to Agent Plugin MCP servers [@copyberry](https://github.com/copyberry)
+- [#40368](https://github.com/openai/codex/pull/40368) Use snapshot session sources for MCP projection [@copyberry](https://github.com/copyberry)
+- [#40376](https://github.com/openai/codex/pull/40376) Advertise shell snapshot v2 support on Unix [@copyberry](https://github.com/copyberry)
+- [#40381](https://github.com/openai/codex/pull/40381) Preserve sandbox errors during session initialization [@copyberry](https://github.com/copyberry)
+- [#40382](https://github.com/openai/codex/pull/40382) Expose invocation sources to extension tools [@copyberry](https://github.com/copyberry)
+- [#40393](https://github.com/openai/codex/pull/40393) Classify Guardian V2 risk with a single token [@copyberry](https://github.com/copyberry)
+- [#40398](https://github.com/openai/codex/pull/40398) Stabilize the mismatched executor Stop hook test [@copyberry](https://github.com/copyberry)
+- [#40403](https://github.com/openai/codex/pull/40403) Prewarm more Guardian sampling WebSockets [@copyberry](https://github.com/copyberry)
+- [#40410](https://github.com/openai/codex/pull/40410) Strengthen Agent Plugin MCP environment overlay tests [@copyberry](https://github.com/copyberry)
+- [#40413](https://github.com/openai/codex/pull/40413) Honor response budgets when listing skills [@copyberry](https://github.com/copyberry)
+- [#40420](https://github.com/openai/codex/pull/40420) Represent Guardian policy as a contextual fragment [@copyberry](https://github.com/copyberry)
+- [#40422](https://github.com/openai/codex/pull/40422) Harden Windows updater command execution [@copyberry](https://github.com/copyberry)
+- [#40423](https://github.com/openai/codex/pull/40423) Harden Windows file URI conversion [@copyberry](https://github.com/copyberry)
+- [#40431](https://github.com/openai/codex/pull/40431) Render Guardian review evidence with async scorer truncation [@copyberry](https://github.com/copyberry)
+- [#40436](https://github.com/openai/codex/pull/40436) Add a managed gate for in-app local automation [@copyberry](https://github.com/copyberry)
+- [#40437](https://github.com/openai/codex/pull/40437) Report completed sub-agent activity on parent turns [@copyberry](https://github.com/copyberry)
+- [#40438](https://github.com/openai/codex/pull/40438) Use rust-lld for Bazel Windows MSVC Rust links [@copyberry](https://github.com/copyberry)
+- [#40441](https://github.com/openai/codex/pull/40441) Preserve Windows root reads with deny-read rules [@copyberry](https://github.com/copyberry)
+- [#40443](https://github.com/openai/codex/pull/40443) Batch sandboxed capability root discovery [@copyberry](https://github.com/copyberry)
+- [#40447](https://github.com/openai/codex/pull/40447) Retry failed shell snapshot captures [@copyberry](https://github.com/copyberry)
+- [#40449](https://github.com/openai/codex/pull/40449) Route peer agent completion activity to the initiating turn [@copyberry](https://github.com/copyberry)
+- [#40450](https://github.com/openai/codex/pull/40450) Gate content item kinds behind a feature flag [@copyberry](https://github.com/copyberry)
+- [#40460](https://github.com/openai/codex/pull/40460) Prevent Unix PTY I/O from blocking runtime shutdown [@copyberry](https://github.com/copyberry)
+- [#40464](https://github.com/openai/codex/pull/40464) Enforce subagent ownership across app-server inputs [@copyberry](https://github.com/copyberry)
+- [#40465](https://github.com/openai/codex/pull/40465) Record Guardian classifier input truncation metrics [@copyberry](https://github.com/copyberry)
+- [#40466](https://github.com/openai/codex/pull/40466) Add credential brokering to network proxy feature config [@copyberry](https://github.com/copyberry)
+- [#40471](https://github.com/openai/codex/pull/40471) Render Markdown links as clickable labels in supported terminals [@copyberry](https://github.com/copyberry)
+- [#40472](https://github.com/openai/codex/pull/40472) Add structured full approval reviews to extensions [@copyberry](https://github.com/copyberry)
+- [#40475](https://github.com/openai/codex/pull/40475) Request read control when updating Windows sandbox ACLs [@copyberry](https://github.com/copyberry)
+- [#40477](https://github.com/openai/codex/pull/40477) Reload Multi-Agent V2 children through their parent [@copyberry](https://github.com/copyberry)
+- [#40480](https://github.com/openai/codex/pull/40480) Add a computer-use-only Guardian v2 review scope [@copyberry](https://github.com/copyberry)
+- [#40481](https://github.com/openai/codex/pull/40481) Support managed AWS access keys for Amazon Bedrock [@copyberry](https://github.com/copyberry)
+- [#40484](https://github.com/openai/codex/pull/40484) Broker credential aliases in child environments [@copyberry](https://github.com/copyberry)
+- [#40486](https://github.com/openai/codex/pull/40486) Add root turn IDs to turn and tool analytics [@copyberry](https://github.com/copyberry)
+- [#40487](https://github.com/openai/codex/pull/40487) Extract agent role loading into a dedicated crate [@copyberry](https://github.com/copyberry)
+- [#40488](https://github.com/openai/codex/pull/40488) Export turn cost as an OTEL metric [@copyberry](https://github.com/copyberry)
+- [#40489](https://github.com/openai/codex/pull/40489) Honor disabled managed network configuration [@copyberry](https://github.com/copyberry)
+- [#40490](https://github.com/openai/codex/pull/40490) Harden project config when credential brokering is active [@copyberry](https://github.com/copyberry)
+- [#40491](https://github.com/openai/codex/pull/40491) Honor response budgets when reading skill resources [@copyberry](https://github.com/copyberry)
+- [#40492](https://github.com/openai/codex/pull/40492) Generate descriptive TUI thread titles [@copyberry](https://github.com/copyberry)
+- [#40494](https://github.com/openai/codex/pull/40494) Hide ephemeral system threads from TUI routing [@copyberry](https://github.com/copyberry)
+- [#40495](https://github.com/openai/codex/pull/40495) Suggest conversation-based thread titles in `/rename` [@copyberry](https://github.com/copyberry)
+- [#40496](https://github.com/openai/codex/pull/40496) Track history, notes, and async messages as control tools [@copyberry](https://github.com/copyberry)
+- [#40497](https://github.com/openai/codex/pull/40497) Harden internal Guardian session isolation [@copyberry](https://github.com/copyberry)
+- [#40498](https://github.com/openai/codex/pull/40498) Increase the app-server model refresh interval [@copyberry](https://github.com/copyberry)
+- [#40499](https://github.com/openai/codex/pull/40499) Harden startup rollout migration against concurrent updates [@copyberry](https://github.com/copyberry)
+- [#40501](https://github.com/openai/codex/pull/40501) Deduplicate plugin skills in unified mentions [@copyberry](https://github.com/copyberry)
+- [#40502](https://github.com/openai/codex/pull/40502) Collapse home paths in AGENTS.md status summaries [@copyberry](https://github.com/copyberry)
+- [#40504](https://github.com/openai/codex/pull/40504) Route cyber Trusted Access links by plan type [@copyberry](https://github.com/copyberry)
+- [#40508](https://github.com/openai/codex/pull/40508) Persist realtime events in the thread timeline [@copyberry](https://github.com/copyberry)
+- [#40509](https://github.com/openai/codex/pull/40509) Add persisted thread artifact models [@copyberry](https://github.com/copyberry)
+- [#40511](https://github.com/openai/codex/pull/40511) Add hooks for interrupted turns [@copyberry](https://github.com/copyberry)
+- [#40521](https://github.com/openai/codex/pull/40521) Add dot-repeat to Vim mode [@copyberry](https://github.com/copyberry)
+- [#40523](https://github.com/openai/codex/pull/40523) Retry provider auth commands after initial failures [@copyberry](https://github.com/copyberry)
+- [#40528](https://github.com/openai/codex/pull/40528) Represent terminal input in approval reviews [@copyberry](https://github.com/copyberry)
+- [#40533](https://github.com/openai/codex/pull/40533) Route extension hints into context-window metadata [@copyberry](https://github.com/copyberry)
+- [#40539](https://github.com/openai/codex/pull/40539) Inject history notes hints into context windows [@copyberry](https://github.com/copyberry)
+- [#40544](https://github.com/openai/codex/pull/40544) Include transparent background in image generation analytics [@copyberry](https://github.com/copyberry)
+- [#40551](https://github.com/openai/codex/pull/40551) Derive sandbox contexts from turn environments [@copyberry](https://github.com/copyberry)
+- [#40554](https://github.com/openai/codex/pull/40554) Register the transcript v2 feature flag [@copyberry](https://github.com/copyberry)
+- [#40570](https://github.com/openai/codex/pull/40570) Preserve Unicode paths in Windows batch aliases [@copyberry](https://github.com/copyberry)
+- [#40585](https://github.com/openai/codex/pull/40585) Track remaining multi-agent v2 tools in analytics [@copyberry](https://github.com/copyberry)
+- [#40587](https://github.com/openai/codex/pull/40587) Scope stop hooks for memory consolidation [@copyberry](https://github.com/copyberry)
+- [#40594](https://github.com/openai/codex/pull/40594) Preserve conversation context in Guardian transcripts [@copyberry](https://github.com/copyberry)
 
 [Full release on Github](https://github.com/openai/codex/releases/tag/rust-v0.150.0)
 
@@ -7439,8 +8194,6 @@ The Codex app now includes an early [**in-app browser**](https://learn.chatgpt.c
 can open local or public pages that don’t require sign-in, comment directly on
 the rendered page, and ask Codex to address page-level feedback.
 
-![Codex app showing a browser comment on a local web app preview](https://learn.chatgpt.com/images/codex/app/in-app-browser-light.webp)   ![Codex app showing a browser comment on a local web app preview](https://learn.chatgpt.com/images/codex/app/in-app-browser-dark.webp)   
-
 ![Codex app showing a browser comment on a local web app preview](https://learn.chatgpt.com/images/codex/app/in-app-browser-light.webp) ![Codex app showing a browser comment on a local web app preview](https://learn.chatgpt.com/images/codex/app/in-app-browser-dark.webp)
 
 [**Computer use**](https://learn.chatgpt.com/codex/computer-use) lets Codex operate macOS apps by seeing,
@@ -7733,8 +8486,6 @@ Change the Codex app appearance in **Settings** by choosing a base theme,
 adjusting accent, background, and foreground colors, and changing the UI and
 code fonts. You can also share your custom theme with friends.
 
-![Codex app theme settings showing custom themes, color controls, and font settings](https://learn.chatgpt.com/images/codex/app/themes-side-by-side.webp)   ![Codex app theme settings showing custom themes, color controls, and font settings](https://learn.chatgpt.com/images/codex/app/themes-side-by-side.webp)   
-
 ![Codex app theme settings showing custom themes, color controls, and font settings](https://learn.chatgpt.com/images/codex/app/themes-side-by-side.webp) ![Codex app theme settings showing custom themes, color controls, and font settings](https://learn.chatgpt.com/images/codex/app/themes-side-by-side.webp)
 
 ##### Revamped Automations
@@ -7742,8 +8493,6 @@ code fonts. You can also share your custom theme with friends.
 You can now choose whether automations run locally or on a worktree, define
 custom reasoning levels and models, and use templates to find inspiration for
 new automations.
-
-![Automations settings showing local and worktree options alongside scheduling controls](https://learn.chatgpt.com/images/codex/app/codex-automations-light.webp)   ![Automations settings showing local and worktree options alongside scheduling controls](https://learn.chatgpt.com/images/codex/app/codex-automations-dark.webp)   
 
 ![Automations settings showing local and worktree options alongside scheduling controls](https://learn.chatgpt.com/images/codex/app/codex-automations-light.webp) ![Automations settings showing local and worktree options alongside scheduling controls](https://learn.chatgpt.com/images/codex/app/codex-automations-dark.webp)
 
@@ -7813,8 +8562,6 @@ the latest version.
 ### 2026-03-04 Codex app 26.304
 
 ###### Codex app for Windows
-
-![Codex app for Windows showing a project sidebar, active thread, and review pane](https://learn.chatgpt.com/images/codex/windows/codex-windows-light.webp)   ![Codex app for Windows showing a project sidebar, active thread, and review pane](https://learn.chatgpt.com/images/codex/windows/codex-windows-dark.webp)   
 
 ![Codex app for Windows showing a project sidebar, active thread, and review pane](https://learn.chatgpt.com/images/codex/windows/codex-windows-light.webp) ![Codex app for Windows showing a project sidebar, active thread, and review pane](https://learn.chatgpt.com/images/codex/windows/codex-windows-dark.webp)
 
@@ -8086,8 +8833,6 @@ out.
 
 ###### Codex app
 
-![Codex app showing a project sidebar, thread list, and review pane](https://learn.chatgpt.com/images/codex/app/codex-app-basic-light.webp)   ![Codex app showing a project sidebar, thread list, and review pane](https://learn.chatgpt.com/images/codex/app/codex-app-basic-dark.webp)   
-
 ![Codex app showing a project sidebar, thread list, and review pane](https://learn.chatgpt.com/images/codex/app/codex-app-basic-light.webp) ![Codex app showing a project sidebar, thread list, and review pane](https://learn.chatgpt.com/images/codex/app/codex-app-basic-dark.webp)
 
 The Codex app for macOS is a desktop interface for running agent threads in parallel and collaborating with agents on long-running tasks. It includes a project sidebar, thread list, and review pane for tracking work across projects.
@@ -8325,16 +9070,7 @@ You can now ask questions and assign tasks to Codex directly from Slack. See the
 Integrate the same agent that powers the Codex CLI inside your own tools and workflows with the Codex SDK in Typescript. With the new Codex GitHub Action, you can add Codex to CI/CD workflows. See the [Codex SDK guide](https://learn.chatgpt.com/codex/codex-sdk) to get started.
 
 ```
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10import { Codex } from "@openai/codex-sdk";
+import { Codex } from "@openai/codex-sdk";
 
 const agent = new Codex();
 const thread = agent.startThread();
@@ -8347,28 +9083,7 @@ console.log(result2);
 ```
 
 ```
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19
-20
-21
-22import subprocess
+import subprocess
 import tempfile
 from pathlib import Path
 from openai_codex import Codex, CodexConfig, Sandbox
