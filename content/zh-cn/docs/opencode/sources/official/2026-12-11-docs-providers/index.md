@@ -8,20 +8,20 @@ publisher: "OpenCode（Anomaly）"
 language: zh
 fidelity: 全文
 translation: 不需要
-collectedAt: 2026-12-14
+collectedAt: 2026-12-15
 tags: [模型, 运行环境]
 products: [opencode]
-updatedAt: "3c73e7ff96"
-dateNote: "文档页不标发布日期，date 取仓库 services/site/src/docs/content/zh/ 下该文件最后提交的日期（UTC），updatedAt 记提交号。"
+updatedAt: "baa97828b7"
+dateNote: "文档页不标发布日期，date 取仓库 services/site/src/docs/content/zh/ 下该文件最后提交的日期（UTC），updatedAt 记提交号。2026-12-15 发现原文更新（提交 baa97828b7）：上下文上限一节改为按 ChatGPT/旧版 Codex、OpenAI API 密钥、其他 GPT API 模型和 Zen/OpenRouter 分别说明；新增 Azure 与 Vertex 的组织级配置及通过身份使用（含 OIDC 与 command 身份）；新增 Bifrost、Portkey 提供商说明（实验性功能，需 `experimental` 开关），改写 Kong AI Gateway 与 LiteLLM 的多团队及模型发现说明；模型字段表补充 `realtime` 协议、传输与认证设置；Vertex 默认位置改为 `global`；修正控制台输出注释的 `#` 标题级别与 Callout 渲染。"
 ---
 
 {{< source-info >}}
 
 **收录说明**：取自 opencode.ai 官方文档的中文版（`/zh/docs/providers.md`，与站内渲染同源），正文为官方中文原文，未翻译；标题取自页面原标题，个别英文标题加了中文括注。为本站渲染，代码块的路径标题写成 `{title=…}` 属性，`jsonc` 代码块标为 `json`（本机高亮器没有 jsonc），除此之外未改动正文。
 
-**内容摘要**：OpenCode 内置 models.dev 的提供商与模型目录，常规流程是 `/connect` 登录账号后用 `/models` 选模型；自定义提供商需声明 `package`（运行时包）、`settings.baseURL`、`env` 凭据变量和至少一个模型。用 ChatGPT 套餐登录时上下文窗口被默认收窄以对齐 Codex：GPT-6.1 Sol 及更新模型输入上限 500,000，更早模型 272,000，可用 `"plugins": ["-opencode.provider.openai-context-caps"]` 关闭。传输层默认值明确：等待响应头最长五分钟（Gemini 和 DeepSeek 十分钟），流式两块之间最长十五分钟，WebSocket 两帧之间三十分钟；超限的请求按传输错误失败并最多重试三次。OpenAI、xAI 和受支持的 Azure Responses 模型可保持每个会话一条 WebSocket，连续步骤复用未变化的请求前缀、只发送新增内容，`settings.transport` 可强制 `"http"`；`settings.encoding` 支持 `zstd`/`gzip`/`none`，ChatGPT 登录且未自定义 `baseURL` 时 OpenAI 默认用 `zstd`。另有 LiteLLM、Portkey、Kong 等网关的模型发现规则：多数每 10 分钟刷新一次，中断期间保留上一次列表，Claude 模型自动使用 Anthropic 缓存断点。
+**内容摘要**：OpenCode 内置 models.dev 的提供商与模型目录，常规流程是 `/connect` 登录账号后用 `/models` 选模型；自定义提供商需声明 `package`（运行时包）、`settings.baseURL`、`env` 凭据变量和至少一个模型。用 ChatGPT 或旧版 Codex 登录时遵循 Codex 的默认输入上限：Astra 和 GPT-6.1 之前的模型为 272,000 个 token，其他 GPT-6.1 及更新模型为 500,000；直接使用 OpenAI API 密钥时 GPT-6.1 及更新的 Sol 和 Terra 也采用 500,000 token 输入窗口，超过 272,000 按长上下文 API 费率计费；其他 GPT API 模型以及 Zen、OpenRouter 等提供商按目录价格首次上涨时的上下文长度设限，可用插件列表中的 `-opencode.provider.openai-context-caps` 全局关闭。传输层默认值明确：等待响应头最长五分钟（Gemini 和 DeepSeek 十分钟），流式两块之间最长十五分钟，WebSocket 两帧之间三十分钟；超限的请求按传输错误失败并最多重试三次。OpenAI、xAI 和受支持的 Azure Responses 模型可保持每个会话一条 WebSocket，连续步骤复用未变化的请求前缀、只发送新增内容，`settings.transport` 可强制 `"http"`；`settings.encoding` 支持 `zstd`/`gzip`/`none`，ChatGPT 登录且未自定义 `baseURL` 时 OpenAI 默认用 `zstd`。文档还给出 Azure 与 Vertex 的组织级配置和 OIDC/命令身份登录方式，以及 Kong AI Gateway、Ollama、Bifrost、Portkey、LiteLLM 等网关和运行时（Bifrost、Portkey 为实验性功能）的接入与模型发现规则；自定义模型支持 `realtime` 语音协议、传输方式与认证模式。
 
-**保留理由**：除连接步骤外，还写清各提供商的上下文上限、超时与重试次数、请求压缩和 WebSocket 前缀复用等传输层行为，是 harness 在长会话中控制上传量与失败恢复的关键参数；网关与发现部分说明能力元数据从何而来、缺失时如何兜底。
+**保留理由**：除连接步骤外，还写清各提供商的上下文上限、超时与重试次数、请求压缩和 WebSocket 前缀复用等传输层行为，是 harness 在长会话中控制上传量与失败恢复的关键参数；新增的 Azure/Vertex 组织级配置、身份登录与 Bifrost/Portkey 网关说明，补充了企业环境中凭据分发和模型发现的落地细节。
 
 ---
 
@@ -42,7 +42,7 @@ OpenCode 内置了来自 [models.dev](https://models.dev) 的提供商和模型�
 
 ```text
 /connect
-## Select OpenCode, then sign in with your OpenCode account.
+# Select OpenCode, then sign in with your OpenCode account.
 /models
 ```
 
@@ -58,16 +58,13 @@ OpenCode 内置了来自 [models.dev](https://models.dev) 的提供商和模型�
 ```
 
 ### 上下文上限
+使用 ChatGPT 或旧版 Codex 登录时，OpenCode 遵循 Codex 的默认输入上限：Astra 和 GPT-6.1 之前的模型为 272,000 个 token，其他 GPT-6.1 及更新模型为 500,000 个 token。
 
-使用这些方式登录时，OpenCode 默认会将上下文窗口设得比模型的实际上限更小。这些上限与 Codex 的默认值一致，因此消耗套餐额度的速度和其他 OpenAI 产品相近。
+直接使用 OpenAI API 密钥时，GPT-6.1 及更新的 Sol 和 Terra 模型同样采用 Codex 的 500,000 token 输入窗口。输入超过 272,000 个 token 时，仍按 OpenAI 的长上下文 API 费率计费。
 
-| 模型 | 输入上限 |
-| --- | --- |
-| GPT-6.1 Sol 及更新模型 | 500,000 |
-| 更早的模型 | 272,000 |
+对于其他 GPT API 模型以及 Zen 和 OpenRouter 等提供商，OpenCode 会将输入上限设为提供商目录价格首次上涨时的上下文长度。没有记录价格上涨的模型（例如 GPT-4.1）保持其目录中的上限。自动压缩会在达到输入上限之前开始，为下一步留出空间。
 
-要取消该限制，请在配置中禁用上限插件。`-` 前缀会关闭内置插件，其他插件保持启用。
-
+要在所有提供商中取消该限制，请在配置中禁用上限插件。`-` 前缀会关闭内置插件，其他插件保持启用。
 ```json {title="opencode.jsonc"}
 {
   "plugins": ["-opencode.provider.openai-context-caps"],
@@ -86,7 +83,7 @@ claude auth login
 
 ```text
 /connect
-## Select Claude Agent.
+# Select Claude Agent.
 /models
 ```
 
@@ -327,6 +324,7 @@ HTTP 请求等待响应头的时间最长为五分钟（Gemini 和 DeepSeek 模�
 | `type` | 模型产出的内容：`chat`、`decision`、`image`、`video`、`realtime`、`embedding` 或 `transcription`。默认为 `chat`，只有对话模型会提供给会话使用。以语音作答的实时模型会提供给语音使用，将其设为 `disabled: true` 则不会提供。 |
 | `releaseDate` | 发布日期，格式为 `YYYY-MM-DD` 或 `YYYY-MM`。 |
 | `package` | 为该模型覆盖运行时。转写模型需指定其转写协议，例如 `@opencode/ai/protocols/openai-transcription`；实时模型无需指定，因为语音会话通过其 API 启动。 |
+| `realtime` | 自定义网关或本地实时模型的语音协议（`openai-realtime`、`openai-live`、`xai-realtime` 或 `gemini-live`）、可选的受支持 `transports`（`webrtc`、`websocket`），以及可选的 WebSocket `auth` 模式（`ephemeral`、`none` 或 `direct`）。 |
 | `settings` | 模型级的 OpenCode 控制项，以及特定于包的 JSON 设置。 |
 | `headers` | 额外的字符串类型请求头。 |
 | `body` | 额外的 JSON 请求体字段。 |
@@ -381,7 +379,7 @@ az account set --subscription NAME_OR_ID
 
 除了配置之外，也可以通过 `AZURE_RESOURCE_NAME` 向 OpenCode 服务器提供资源名称。旧的 `AZURE_COGNITIVE_SERVICES_RESOURCE_NAME` 变量同样有效。
 
-### 部署
+### 部署 {#deployments}
 
 Azure 必须先部署模型才能提供服务，因此 OpenCode 会显示你的资源下的部署列表，而不是整个 Azure 目录。该列表会在启动、连接或切换账号后在后台加载。要获取后来添加的部署，请重启 OpenCode 或重新连接。
 
@@ -413,16 +411,83 @@ OpenCode 会先按部署所用的模型匹配目录。如果 Azure 的模型名�
 }
 ```
 
-你的身份需要具有以下角色之一：
+### 为组织配置 Azure {#azure-for-organizations}
+
+要为所有人设置 Azure，请在托管配置中交付资源名称（参阅[部署](https://opencode.ai/zh/docs/enterprise#deploy)）。之后每位成员在 `/connect` 中通过 **Microsoft Entra ID (Azure CLI)** 或 API 密钥连接 Azure。
+
+```json {title="/etc/opencode/opencode.json"}
+{
+  "providers": {
+    "azure": { "settings": { "resourceName": "contoso-ai" } },
+  },
+}
+```
+
+在 Azure 资源上为成员分配以下角色之一：
 
 - **Cognitive Services OpenAI User**，用于 Azure OpenAI 模型。
 - **Cognitive Services User**，用于其他 Foundry 模型。
 
-如果请求使用了其他租户的令牌，请切换到正确的租户，再重新登录。
+如果成员还拥有该资源的读取权限（例如 **Reader**），Azure CLI 连接就会通过 Azure 管理 API 列出部署（参阅[部署](#deployments)）。如需只允许使用 Azure，请参阅[只允许已批准的提供商](https://opencode.ai/zh/docs/enterprise#allow-only-approved-providers)。
 
-```bash
-az login --tenant TENANT_ID
+### 通过身份使用 Azure
+
+可选。在 `azure` 上指定一个[身份](https://opencode.ai/zh/docs/enterprise#company-sign-in)后，请求会发送该身份的令牌，而不是密钥或 Azure CLI 连接，例如可以让成员无需安装 Azure CLI 即可使用 Entra ID 登录。
+
+```json {title="/etc/opencode/opencode.json"}
+{
+  "identities": {
+    "contoso": {
+      "type": "oidc",
+      "name": "Contoso",
+      "issuer": "https://login.microsoftonline.com/<tenant-id>/v2.0",
+      "client_id": "<application-id>",
+      "scope": "openid profile email offline_access https://cognitiveservices.azure.com/.default",
+      "callback_port": 51121,
+    },
+  },
+  "providers": {
+    "azure": { "identity": "contoso", "settings": { "resourceName": "contoso-ai" } },
+  },
+}
 ```
+
+在 Microsoft Entra 管理中心中：
+
+1. 注册一个仅供你的租户使用的应用程序。在 **Authentication** 下，添加 **Mobile and desktop applications** 平台，将 `http://127.0.0.1:51121/callback` 添加为重定向 URI，并使用与 `callback_port` 相同的端口。
+2. 在 **API permissions** 下，添加 **Azure Cognitive Services** 的委托权限 `user_impersonation`，并授予管理员同意。
+3. 在 `issuer` 中使用租户 ID，而不是 `common` 或 `organizations`：OpenCode 会检查令牌是否来自该 issuer。
+
+成员仍需要[上述角色](#azure-for-organizations)。`az` 登录也可以作为 `command` 身份使用。`--query` 会将其输出转换为 OpenCode 读取的 `token` 和 `expires_at`；没有它，OpenCode 将找不到令牌。
+
+```jsonc
+{
+  "identities": {
+    "azure": {
+      "type": "command",
+      "name": "Azure CLI",
+      "command": [
+        "az",
+        "account",
+        "get-access-token",
+        "--scope",
+        "https://cognitiveservices.azure.com/.default",
+        "--query",
+        "{token:accessToken,expires_at:expires_on}",
+        "--output",
+        "json",
+      ],
+    },
+  },
+  "providers": {
+    "azure": { "identity": "azure", "settings": { "resourceName": "contoso-ai" } },
+  },
+}
+```
+
+- 使用身份时，OpenCode 不会列出你的部署，而是显示 Azure 目录，每个模型使用与其同名的部署；其他部署请在 `models` 下映射（参阅[部署](#deployments)）。
+- 已测试：OpenCode 的测试会检查该身份的令牌能否在不使用 API 密钥的情况下到达 Azure OpenAI 的 Responses 和 Chat Completions API 以及 Foundry 中的 Claude，即使已保存 Azure CLI 连接也是如此。
+- 尚未测试：上述 Entra 应用注册和 `az` 命令在真实 Azure 环境中的表现，以及 Foundry 中的 Claude 是否接受 `https://cognitiveservices.azure.com/.default` 的令牌。Azure CLI 连接为 Claude 请求的是 `https://ai.azure.com/.default`。
 
 ## Bedrock
 
@@ -490,7 +555,7 @@ gcloud auth application-default login
 }
 ```
 
-OpenCode 也会依次从 `GOOGLE_VERTEX_PROJECT`、`GOOGLE_CLOUD_PROJECT`、`GCP_PROJECT` 或 `GCLOUD_PROJECT` 中解析项目。位置则从 `GOOGLE_VERTEX_LOCATION`、`GOOGLE_CLOUD_LOCATION` 或 `VERTEX_LOCATION` 中解析，默认为 `us-central1`。
+OpenCode 也会依次从 `GOOGLE_VERTEX_PROJECT`、`GOOGLE_CLOUD_PROJECT`、`GCP_PROJECT` 或 `GCLOUD_PROJECT` 中解析项目。位置则从 `GOOGLE_VERTEX_LOCATION`、`GOOGLE_CLOUD_LOCATION` 或 `VERTEX_LOCATION` 中解析，默认为 `global`，该位置提供的模型最多。
 
 ```bash
 GOOGLE_CLOUD_PROJECT=my-project GOOGLE_VERTEX_LOCATION=europe-west4 opencode --standalone
@@ -506,13 +571,76 @@ opencode --standalone
 
 Gemini、Anthropic 以及兼容 OpenAI 的 Vertex 目录模型统一使用 `google-vertex` 这一个提供商 ID。旧的 `google-vertex-anthropic` 提供商 ID 在 V2 中已不可用。
 
+### 为组织配置 Vertex
+
+要为所有人设置 Vertex，请在托管配置中交付项目和位置（参阅[部署](https://opencode.ai/zh/docs/enterprise#deploy)）。之后每位成员使用 `gcloud auth application-default login` 创建 ADC。
+
+```json {title="/etc/opencode/opencode.json"}
+{
+  "providers": {
+    "google-vertex": { "settings": { "project": "acme-ai", "location": "global" } },
+  },
+}
+```
+
+在项目上为成员授予 **Vertex AI User**（`roles/aiplatform.user`）角色。
+
+使用 Workforce Identity Federation 时，成员通过 `gcloud` 使用你的身份提供商（例如 Okta 或 Entra ID）登录 Google Cloud。通过 MDM 交付登录配置，然后每位成员运行：
+
+```bash
+gcloud iam workforce-pools create-login-config \
+  locations/global/workforcePools/<pool>/providers/<provider> --output-file=login.json
+gcloud auth application-default login --login-config=login.json
+```
+
+### 通过身份使用 Vertex
+
+可选。在 `google-vertex` 上指定一个[身份](https://opencode.ai/zh/docs/enterprise#company-sign-in)后，请求会发送该身份的令牌，而不是 ADC，例如可以让成员无需安装 `gcloud` 即可登录。Vertex 接受 Google OAuth 访问令牌，因此 Google 身份应使用 `token: "access"`。
+
+```json {title="/etc/opencode/opencode.json"}
+{
+  "identities": {
+    "google": {
+      "type": "oidc",
+      "name": "Acme Google",
+      "issuer": "https://accounts.google.com",
+      "client_id": "<client-id>.apps.googleusercontent.com",
+      "client_secret": "<client-secret>",
+      "scope": "openid email https://www.googleapis.com/auth/cloud-platform",
+      "token": "access",
+    },
+  },
+  "providers": {
+    "google-vertex": { "identity": "google", "settings": { "project": "acme-ai", "location": "global" } },
+  },
+}
+```
+
+在 Google Cloud 控制台中：
+
+1. 在 **Google Auth Platform** 下，将受众设置为 **Internal**，这样只有你的组织可以登录，Google 也不会审核该应用。这需要 Google Workspace 或 Cloud Identity。
+2. 创建类型为 **Desktop app** 的客户端。Google 要求提供其客户端密钥，尽管它在桌面应用中并不保密。
+
+成员仍需要 Vertex AI User 角色。OpenCode 会向 Google 请求刷新令牌，因此只有 Google 要求时，成员才需再次登录。`gcloud` 登录也可以作为 `command` 身份使用：
+
+```jsonc
+{
+  "identities": {
+    "gcloud": { "type": "command", "name": "Google Cloud", "command": ["gcloud", "auth", "print-access-token"] },
+  },
+}
+```
+
+- 已测试：OpenCode 的测试会检查该身份的令牌能否代替 ADC 到达 Vertex 上的 Gemini 和 Claude，以及 `Authorization` 标头中的 `{identity:<id>}` 能否同样做到。
+- 尚未测试：上述 OAuth 客户端、`gcloud` 命令和 Workforce Identity Federation 在真实 Google Cloud 环境中的表现。
+
 ## Copilot
 
 GitHub Copilot 使用设备 OAuth 授权，不支持手动输入 API 密钥。连接 **GitHub Copilot**，选择 GitHub.com 或 GitHub Enterprise，完成设备授权流程，然后打开 `/models`。
 
 ```text
 /connect
-## Select GitHub Copilot, then Login with GitHub Copilot.
+# Select GitHub Copilot, then Login with GitHub Copilot.
 /models
 ```
 
@@ -526,7 +654,7 @@ company.ghe.com
 
 ## Kong AI Gateway
 
-将 OpenCode 指向运行 [AI Proxy](https://developer.konghq.com/plugins/ai-proxy/) 或 AI Proxy Advanced 插件、并使用默认 OpenAI 格式的 Kong 路由。请使用 Kong 对外提供的路由 URL，不要包含 `/chat/completions`。运行 `/connect`，选择 Kong AI Gateway，然后输入路由 URL 和密钥；如果配置或 `KONG_BASE_URL` 已设置 URL，则会跳过 URL 输入。你也可以向 OpenCode 服务器提供 `KONG_API_KEY`。密钥会放入 Kong 的 [key-auth](https://developer.konghq.com/plugins/key-auth/) 插件默认读取的 `apikey` 请求头；如果路由的 `key_names` 指定了其他请求头，请在 `headers` 中设置该请求头，而不要保存密钥。
+将 OpenCode 指向运行 [AI Proxy](https://developer.konghq.com/plugins/ai-proxy/) 或 AI Proxy Advanced 插件、并使用默认 OpenAI 格式的 Kong 路由。请使用 Kong 对外提供的路由 URL，不要包含 `/chat/completions`。运行 `/connect`，选择 Kong AI Gateway，然后输入路由 URL 和密钥；如果配置或 `KONG_BASE_URL` 已设置 URL，则会跳过 URL 输入。你也可以向 OpenCode 服务器提供 `KONG_API_KEY`。密钥会放入 Kong 的 [key-auth](https://developer.konghq.com/plugins/key-auth/) 插件默认读取的 `apikey` 请求头；如果路由的 `key_names` 指定了其他请求头，请在 `headers` 中设置该请求头，而不要保存密钥。如果 `kong` 提供商自行设置了 `package`（在 OpenCode 支持 Kong 之前编写的配置必须这样做），它会继续以 `Authorization: Bearer` 发送密钥。
 
 Kong 没有用于列出模型的端点。如果路由通过 `GET <route>/models` 返回 OpenAI 模型列表（Kong 指南会为需要模型列表的客户端进行此类设置），OpenCode 会添加这些模型，并每 10 分钟刷新一次。否则，请在 `models` 下列出模型 ID。如果 AI Proxy 路由固定使用一个模型，则只接受该 ID。对于 models.dev 已知的模型，例如 `gpt-5.2` 或 `openai/gpt-5.2`，OpenCode 会采用其上限、工具和图像支持以及推理强度；显式配置的值优先。
 
@@ -596,6 +724,35 @@ LM Studio 和 vLLM 同样内置了本地发现功能。它们的默认端点分�
 
 LM Studio 从 `/api/v1/models` 发现语言模型。vLLM 会先检查 `/health`，再读取 `/v1/models`；它的发现机制无法推断是否支持工具，因此发现的 vLLM 模型默认禁用工具。对于其他兼容 OpenAI 的运行时，请按照[自定义提供商](#custom)的方法显式列出其模型。
 
+## Bifrost
+
+> **警告**：Bifrost 支持尚处于实验阶段，可能在任何版本中发生变化。开发版本默认启用；在正式版本中，请通过
+> `"experimental": { "bifrost": true }` 或 `OPENCODE_FLAGS=bifrost` 启用。
+
+运行 `/connect`，选择 Bifrost，然后输入 [Bifrost](https://docs.getbifrost.ai) 网关的 URL（例如 `http://localhost:8080`，可以包含或不包含 `/v1`）和[虚拟密钥](https://docs.getbifrost.ai/features/governance/virtual-keys)。如果配置或 `BIFROST_BASE_URL` 已设置 URL，则会跳过 URL 输入。你也可以向 OpenCode 服务器提供 `BIFROST_API_KEY`，或在配置中设置它们，此时 URL 需包含 `/v1`。未强制要求虚拟密钥的网关只需 URL 即可使用。
+
+```json {title="opencode.jsonc"}
+{
+  "$schema": "https://opencode.ai/config.json",
+  "experimental": { "bifrost": true },
+  "providers": {
+    "bifrost": {
+      "settings": {
+        "baseURL": "https://bifrost.example.com/v1",
+        "apiKey": "{env:BIFROST_API_KEY}",
+      },
+      "headers": { "x-bf-dim-team": "platform" },
+    },
+  },
+}
+```
+
+OpenCode 会从 `/v1/models` 中按 Bifrost 的 ID（例如 `bifrost/openai/gpt-5.2`）列出该虚拟密钥可使用的模型，并采用 Bifrost 报告的上下文和输出上限以及价格，Bifrost 的预算也基于这些价格。工具、图像和推理支持来自 models.dev 中的同一模型；models.dev 未知的模型会保持工具调用开启，嵌入、图像和音频模型会被排除。列表每 10 分钟刷新一次，并在密钥或配置变化时刷新；服务中断期间会保留上一次列表。可以在 `models` 下覆盖模型；你的值优先。
+
+密钥会放入 Bifrost 的 `x-bf-vk` 请求头，该请求头也接受不带 `sk-bf-` 前缀的密钥。模型发现会发送与对话请求相同的请求头。被拒绝的密钥会在 `/connect` 中显示为需要新密钥；Bifrost 的拒绝信息（例如模型不在密钥的允许列表中）会说明需要更改什么。预算和速率限制会按 Bifrost 的原始措辞返回。
+
+Bifrost Enterprise 也接受来自身份提供商的令牌来代替虚拟密钥。在 `identities` 下定义身份（请参阅[公司登录](https://opencode.ai/zh/docs/enterprise#company-sign-in)），并将该身份名称设为提供商的 `identity`：此后 `/connect` 只会提供该身份的登录方式，模型发现和对话会将其令牌作为 Bearer 令牌发送；未登录时，发现的模型会隐藏。开源版 Bifrost 不会验证这些令牌。
+
 ## Portkey
 
 > **警告**：Portkey 支持尚处于实验阶段，可能在任何版本中发生变化。开发版本默认启用；在正式版本中，请通过
@@ -633,7 +790,7 @@ Portkey Enterprise 也接受来自身份提供商的 JWT 作为密钥。在 `ide
 
 Portkey 的列表不包含上限、能力或价格，因此 OpenCode 会从 models.dev 中的同一模型获取这些信息，并排除其中已知的嵌入、图像和音频模型。models.dev 未知的模型会保持工具调用开启、仅接受文本并使用默认上限。Claude 模型会使用 Anthropic 提示词缓存断点。列表每 10 分钟刷新一次，并在密钥或配置变化时刷新；服务中断期间会保留上一次列表。在 `models` 下覆盖模型时，你的值优先，其余信息来自模型发现。
 
-## 网关
+## 网关 {#gateways}
 
 OpenRouter 使用其原生运行时和目录。向 OpenCode 服务器提供 `OPENROUTER_API_KEY`，或者连接 OpenRouter 账号，然后在提供商前缀之后使用完整的 OpenRouter 模型 ID 引用模型。
 
@@ -722,7 +879,7 @@ OpenRouter 使用其原生运行时和目录。向 OpenCode 服务器提供 `OPE
 }
 ```
 
-OpenCode 会读取代理的 `/v1/model/info`，并添加其中的对话模型及其上下文和输出上限、工具调用、图像和 PDF 输入、推理强度以及价格。嵌入、图像、音频和其他非对话模型会被排除。除非 LiteLLM 报告支持，否则模型的工具和图像功能保持关闭。Claude 模型会使用 Anthropic 提示词缓存断点。如果一个模型名称对应多个部署，OpenCode 会采用其中最小的上限。对于可能无权读取模型信息的密钥，OpenCode 会回退到 `/v1/models`；该端点提供上限，但不提供能力。没有缓存价格时，缓存 token 按输入价格计费。列表每 10 分钟刷新一次，并在密钥或配置变化时刷新；服务中断期间会保留上一次列表。
+OpenCode 会读取代理的 `/v1/model/info`，并添加其中的对话模型及其上下文和输出上限、工具调用、图像和 PDF 输入、推理强度以及价格。嵌入、图像、音频和其他非对话模型会被排除。除非 LiteLLM 报告支持，否则模型的工具和图像功能保持关闭。Claude 模型会使用 Anthropic 提示词缓存断点。如果一个模型名称对应多个部署，OpenCode 会采用其中最小的上限。对于可能无权读取模型信息的密钥，OpenCode 会回退到 `/v1/models`；该端点提供上限，但不提供能力，因此你在 `models` 下列出的模型会保留各自的能力设置。没有缓存价格时，缓存 token 按输入价格计费。列表每 10 分钟刷新一次，并在密钥或配置变化时刷新；服务中断期间会保留上一次列表。
 
 可以在 `models` 下覆盖发现的模型；你的值优先，其余信息来自 LiteLLM。LiteLLM 不会报告某些图像模型的类型，因此可以禁用误显示为对话模型的模型：
 

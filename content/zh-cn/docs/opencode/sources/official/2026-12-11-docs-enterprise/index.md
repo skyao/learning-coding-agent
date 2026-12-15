@@ -8,20 +8,20 @@ publisher: "OpenCode（Anomaly）"
 language: zh
 fidelity: 全文
 translation: 不需要
-collectedAt: 2026-12-14
+collectedAt: 2026-12-15
 tags: [安全, 商业与规模]
 products: [opencode]
-updatedAt: "3c73e7ff96"
-dateNote: "文档页不标发布日期，date 取仓库 services/site/src/docs/content/zh/ 下该文件最后提交的日期（UTC），updatedAt 记提交号。"
+updatedAt: "87d093b622"
+dateNote: "文档页不标发布日期，date 取仓库 services/site/src/docs/content/zh/ 下该文件最后提交的日期（UTC），updatedAt 记提交号。2026-12-15 发现原文更新（提交 87d093b622）：LiteLLM 团队模型示例与多团队说明更新；`auth logout` 补充无交互终端时的账号标签或凭据 ID；公司登录补充 Azure/Vertex 不需要身份的说明；LiteLLM 示例加入 `experimental.portkey` 开关；版本表新增 `experimental.server.pair` 自 2.4.6 及公司登录、LiteLLM/Kong/Portkey/Bifrost 等下一版本行，结尾改为旧客户端忽略这些语句和设置。"
 ---
 
 {{< source-info >}}
 
 **收录说明**：取自 opencode.ai 官方文档的中文版（`/zh/docs/enterprise.md`，与站内渲染同源），正文为官方中文原文，未翻译；标题取自页面原标题，个别英文标题加了中文括注。为本站渲染，代码块的路径标题写成 `{title=…}` 属性，`jsonc` 代码块标为 `json`（本机高亮器没有 jsonc），除此之外未改动正文。
 
-**内容摘要**：把策略写进系统配置文件（macOS 为 `/Library/Application Support/opencode/opencode.json`，Linux 为 `/etc/opencode/opencode.json`，Windows 为 `C:\ProgramData\opencode\opencode.json`）或通过 MDM 的 `ai.opencode.managed` 域部署，这些策略优先于用户与项目配置，用户无法放行被拒绝的内容。策略可屏蔽未登录的免费 opencode 集成、只允许指定控制台工作区、只允许已批准的提供商、限制 MCP 服务器与工具，并附有加固模板。文档还描述 well-known 端点（`https://<company>/.well-known/opencode`）交付配置与凭据的机制：由必须输出凭据的 `auth.command` 提供密钥，OpenCode 约每 10 分钟重新获取清单和远程配置，刷新失败时沿用上次解析结果，命令超过 10 分钟未完成即登录失败。此外支持 OIDC 身份（授权码 + PKCE，回调端口如 51121），让提供商令牌和远程 MCP 服务器令牌统一由公司身份提供商签发，并可对接 LiteLLM 与 Kong AI Gateway。版本表列出各策略起始版本：`integration.connect` 等自 2.2.3，`websearch.use` 自 2.2.6，内置浏览器的 `tool.use` 自 2.4.0，`experimental.tool.auto` 与 `experimental.permission.save` 自 2.4.4。
+**内容摘要**：把策略写进系统配置文件（macOS 为 `/Library/Application Support/opencode/opencode.json`，Linux 为 `/etc/opencode/opencode.json`，Windows 为 `C:\ProgramData\opencode\opencode.json`）或通过 MDM 的 `ai.opencode.managed` 域部署，这些策略优先于用户与项目配置，用户无法放行被拒绝的内容。策略可屏蔽未登录的免费 opencode 集成、只允许指定控制台工作区、只允许已批准的提供商、限制 MCP 服务器与工具，并附有加固模板。文档还描述 well-known 端点（`https://<company>/.well-known/opencode`）交付配置与凭据的机制：由必须输出凭据的 `auth.command` 提供密钥，OpenCode 约每 10 分钟重新获取清单和远程配置，刷新失败时沿用上次解析结果，命令超过 10 分钟未完成即登录失败；无交互终端时 `auth logout` 还需传入 `opencode auth list` 中的账号标签或凭据 ID。此外支持 OIDC 身份（授权码 + PKCE，回调端口如 51121），让提供商令牌和远程 MCP 服务器令牌统一由公司身份提供商签发，并可对接 LiteLLM、Kong AI Gateway、Portkey 与 Bifrost（Portkey 和 Bifrost 需通过 `experimental.portkey`、`experimental.bifrost` 启用）；Azure 和 Vertex 不需要身份，也仍可指定身份。版本表列出各策略和设置的起始版本：`integration.connect` 等自 2.2.3，`websearch.use` 自 2.2.6，内置浏览器的 `tool.use` 自 2.4.0，`experimental.tool.auto` 与 `experimental.permission.save` 自 2.4.4，`experimental.server.pair` 自 2.4.6，使用 `identities` 的公司登录、LiteLLM、Kong AI Gateway、Portkey 与 Bifrost 的对应能力列为下一版本。
 
-**保留理由**：给出托管配置的分层优先级、策略语句的 action 与 resource 结构，以及从域名分发配置时的凭据注入和刷新周期，是 harness 在信任边界上做强制约束的具体做法；同时说明哪些语句在旧客户端上失效、哪些只能通过系统文件生效，标出权限模型的实际边界。
+**保留理由**：给出托管配置的分层优先级、策略语句的 action 与 resource 结构，以及从域名分发配置时的凭据注入和刷新周期，是 harness 在信任边界上做强制约束的具体做法；同时说明哪些语句和设置在旧客户端上失效、哪些只能通过系统文件生效，以及新增的实验性网关开关，标出权限模型的实际边界。
 
 ---
 
@@ -86,7 +86,7 @@ dateNote: "文档页不标发布日期，date 取仓库 services/site/src/docs/c
 
 将 `org_01M3CAP8H43Z49CER6NT0Y3ZF1` 替换为你工作区的组织 ID。如果还要在工作区中屏蔽免费模型，请在控制台中关闭 **Free models**。
 
-## 只允许已批准的提供商
+## 只允许已批准的提供商 {#allow-only-approved-providers}
 
 拒绝所有提供商，然后允许你批准的提供商。以下示例只允许一个内部的 OpenAI 兼容网关。
 
@@ -175,7 +175,7 @@ OpenCode 只保存一次凭据，不会再次运行该命令。密钥过期后�
 
 ### 行为
 
-- 配置只会在开发者保持登录期间应用。`opencode auth logout https://ai.company.example` 会移除该配置；再次登录后，首次成功获取配置时它便会恢复。
+- 配置只会在开发者保持登录期间应用。`opencode auth logout https://ai.company.example` 会移除该配置；再次登录后，首次成功获取配置时它便会恢复。如果没有交互式终端，还需传入 `opencode auth list` 中显示的账号标签或凭据 ID。
 - OpenCode 会在每次登录后获取远程配置，并大约每 10 分钟重新获取清单和远程配置。
 - 如果刷新失败，OpenCode 上次解析出的配置会继续生效。
 - 如果无法访问清单，OpenCode 会使用上次获取的清单，即使重启后也是如此。
@@ -278,6 +278,8 @@ OpenCode 只保存一次凭据，不会再次运行该命令。密钥过期后�
 
 像其他配置一样交付它：放在系统配置文件中或通过 MDM 部署（参阅[部署](#deploy)），也可以放在清单的 `config` 中（参阅[从你的域名提供配置](#serve-config-from-your-domain)）。
 
+Azure 和 Vertex 不需要身份；请参阅 [Azure](https://opencode.ai/zh/docs/providers#azure) 和 [Vertex](https://opencode.ai/zh/docs/providers#vertex)。你仍然可以为它们指定身份。
+
 ### 登录
 
 - 在 `/connect` 中，每个使用该身份的提供商只会提供 **Sign in with Acme SSO**。使用该身份的远程 MCP 服务器会在 `/mcps` 中提供相同的登录方式。
@@ -321,6 +323,7 @@ OpenCode 只保存一次凭据，不会再次运行该命令。密钥过期后�
 
 ```jsonc
 {
+  "experimental": { "portkey": true },
   "providers": {
     "portkey": { "identity": "acme", "headers": { "x-portkey-api-key": "{identity:acme}" } },
   },
@@ -391,10 +394,10 @@ general_settings:
 curl https://ai.company.example/team/new \
   -H "Authorization: Bearer $LITELLM_MASTER_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"team_id": "platform", "models": ["platform-coder", "platform-vision"]}'
+  -d '{"team_id": "platform", "models": ["claude-sonnet-5-5", "gpt-6-astra"]}'
 ```
 
-- 登录后，OpenCode 只会列出该成员所属团队的模型。请求其他模型会失败并返回 LiteLLM 的 `team_model_access_denied`。
+- 登录后，OpenCode 会列出该成员所属团队的模型。如果成员属于多个团队，LiteLLM 只会列出其中一个团队的模型，但请求可以使用其任一团队的模型。请求其所有团队都没有的模型会失败并返回 LiteLLM 的 `team_model_access_denied`。
 - LiteLLM 会在首次使用时创建用户，并统计该用户和团队的支出。
 - 为每个可登录的组分配一个团队。如果成员所属的组均不匹配任何团队，LiteLLM 会列出所有模型，但拒绝对所有模型的请求。
 
@@ -579,12 +582,15 @@ rmdir /S /Q "C:\ProgramData\opencode" & mkdir "C:\ProgramData\opencode" ^
 
 ## 版本
 
-| 操作                                                                           | 要求         |
-| ------------------------------------------------------------------------------ | ------------ |
-| `integration.connect`、`integration.use`、`mcp.use`、`skill.use`、`plugin.use` | 2.2.3        |
-| `websearch.use`                                                                | 2.2.6        |
-| 用于内置浏览器的 `tool.use`                                                    | 2.4.0        |
-| `experimental.tool.auto`、`experimental.permission.save`                       | 2.4.4        |
-| `experimental.server.pair`                                                     | 下一版本     |
+| 功能                                                                                                                         | 要求     |
+| ---------------------------------------------------------------------------------------------------------------------------- | -------- |
+| `integration.connect`、`integration.use`、`mcp.use`、`skill.use`、`plugin.use`                                               | 2.2.3    |
+| `websearch.use`                                                                                                              | 2.2.6    |
+| 用于内置浏览器的 `tool.use`                                                                                                  | 2.4.0    |
+| `experimental.tool.auto`、`experimental.permission.save`                                                                     | 2.4.4    |
+| `experimental.server.pair`                                                                                                   | 2.4.6    |
+| 使用 `identities` 的[公司登录](#company-sign-in)                                                                             | 下一版本 |
+| [LiteLLM](#litellm) 和 [Kong AI Gateway](#kong-ai-gateway)                                                                   | 下一版本 |
+| [Portkey](https://opencode.ai/zh/docs/providers#portkey) 和 [Bifrost](https://opencode.ai/zh/docs/providers#bifrost)，需通过 `experimental.portkey` 和 `experimental.bifrost` 启用 | 下一版本 |
 
-较旧的客户端会忽略这些语句。
+较旧的客户端会忽略这些语句和设置。
