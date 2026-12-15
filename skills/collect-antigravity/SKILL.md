@@ -13,7 +13,7 @@ description: 收集 Google Antigravity（Google）的资料时使用：Google An
 | --- | --- |
 | 优先级 | P1（见 `skills/collect-sources/references/tracking.md`） |
 | 产品目录 | `content/zh-cn/docs/antigravity/`（2026-12-01 建立） |
-| 最后收集日期 | 2026-12-14（首轮，68 篇） |
+| 最后收集日期 | 2026-12-15（第二轮，累计 122 篇） |
 
 ## 背景（2026-12-14 按官方资料核实）
 
@@ -55,13 +55,19 @@ description: 收集 Google Antigravity（Google）的资料时使用：Google An
 - **媒体 4 篇**：The Register 三篇（2026-02-23 账户封禁与算力压力、2026-05-20 Gemini CLI 迁移、2026-08-21 企业管控）、Cybernews 的 Antigravity 上手评测（2025-12-05，Wayback 快照）。
 - **社区 3 篇**：Pillar Security 的 Antigravity 沙箱逃逸与 RCE 披露（2026-04-20）、Thomas Wiegold 的 Antigravity 2.0 上手评测（2026-05-27）、heyuan110 的中文深度测评（2026-03-07）。
 
+第二轮（2026-12-15）收 54 篇，全部待翻译：
+
+- **官方文档 48 篇**（`2026-12-15-doc-*`）：getting-started、tools、settings、slash-commands、customization-discovery、mcp-apps、build-plugins、marketplace、build-with-google、side-panel、review-changes、search、screenshots、voice-mode、cli-reference、cli-using、cli-conversations、cli-best-practices、cli/commands/{agents,resume,context,permissions,diff}、sdk/{tools,workflows,observability,models,local-models,streaming,structured-output,mcp,personas,authentication,reference}、migration/{claude-code,codex,cursor,workflows-to-skills}、ide/extensions、ide/extensions/acp、learn/{choosing-an-agent-pattern,extending-antigravity,permissions-and-unattended-runs,verification-and-guardrails,choosing-a-surface}、commands/{automation,schedule,compact}。
+- **官方博客 5 篇**：Expanding the Antigravity plugin ecosystem（2026-11-23）、Custom agents in Google plugins（2026-09-28）、Google Antigravity in Gemini Enterprise（2026-05-19，早于 08-20 版）、Google Antigravity for Knowledge Work（2026-11-09）、Voice mode in Antigravity（2026-11-06）。
+- **社区 1 篇**：Richard Seroter（在文首声明自己在 Google 工作）的个人博客评测 Wait, is Google Antigravity good now?（2026-11-18）。
+
 以后待收：
 
-1. 文档其余页：`getting-started`、`tools`、`review-changes`、`side-panel`、`screenshots`、`search`、`settings`、`slash-commands`、`customization-discovery`、`cli_using`、`cli_reference`、`cli_commands_*`、`sdk_tools`、`sdk_workflows`、`sdk_observability`、`sdk_models`、`sdk_local-models`、`sdk_reference`、`mcp-apps`（目前只有博客）、`build-plugins`、`marketplace`、`build-with-google`、`ide/*`、`commands/*`、`learn/*`、`migration/*`，按分析需要再评估。
-2. 官方博客未收：纯模型更新（Gemini 3 Flash、3.1 Pro、3.5–3.8 Flash、Gemini 4 Argon、Neon；`gemini-4-argon-trillion-edge-graphs-and-tpu-kernels` 为研究案例）、Nano Banana Pro/3（图像模型）、Voice mode、Knowledge Work、Expanding the plugin ecosystem（11-23）、Custom agents in Google plugins（09-28）、Google Antigravity in Gemini Enterprise（05-19，早于 08-20 版）、案例文章（game development、visualizing、teamwork research、modernizing scientific code、leveling up 等）。其中部分可按分析需要补收。
-3. 媒体与社区：TechCrunch 2026-05-19 Antigravity 2.0 报道（主要复述官方公告，未收）；The Verge 的 Jules 停止服务报道；The Register 2026-09-17 四家编程智能体 0-click RCE（涉及多个产品，属 industry 候选）；用户论坛讨论帖。
-4. 已收仓库 README 与文档的原文更新：重新取 README.md 最后提交日期/提交号，与 `updatedAt` 对比。
-5. 更新日志是否翻译：整页 82 万字符，待用户决定。
+1. 文档其余 64 页（按分析需要再评估）：CLI 外围与命令（`cli/artifacts`、`cli/credits`、`cli/prompting`、`cli/statusline`、`cli/title`、`cli/troubleshooting`、`cli/vim-editor-mode`、`cli/commands/{changelog,codesearch,credits,effort,statusline,title,usage,voice}`）、SDK 的 `quickstart` 与 `examples`、`ide/*` 各单页（agent-side-panel、allowlist-denylist、browser、browser-recordings、extensions 各编辑器单页、review-changes-editor、separate-chrome-profile、tab、workflows）、`commands/*` 其余页（agy-customizations、antigravity-guide、browser、btw、generative-ui、goal、grill-me、learn、mcp-app-development）、`learn/*` 概念页与教程（how-agents-work、context-and-tokens、prompting、working-remotely、knowledge-work 及 build-* 教程）、`migration/firebase-studio-migration`，以及 install、faq、fork、plan、workspace、ssh、remote-control、sidecars、jupyter-notebooks、artifact-review、at-mentions、cheatsheet。
+2. 官方博客未收：纯模型更新（Gemini 3 Flash、3.1 Pro、3.5–3.8 Flash、Gemini 4 Argon、Neon；`gemini-4-argon-trillion-edge-graphs-and-tpu-kernels` 为研究案例）、Nano Banana Pro/3（图像模型）、案例文章（game development、visualizing、teamwork research、modernizing scientific code、leveling up 等）。其中部分可按分析需要补收。
+3. 媒体与社区：TechCrunch 2026-05-19 Antigravity 2.0 报道与 The Verge 2026-10-29 Jules 停止服务报道都只复述官方公告，未收；The Register 2026-09-17 四家编程智能体 0-click RCE（涉及多个产品，属 industry 候选）；用户论坛讨论帖（账户封禁/申诉主题在 2026-11–12 有较多新帖）；2026-12 用户报告 `antigravity-cli` 磁盘写入过大（GitHub issue #1641 与 Hacker News 讨论）尚未评估。
+4. 已收仓库 README 与文档的原文更新：重新取 README.md 最后提交日期/提交号，与 `updatedAt` 对比（2026-12-15 检查 CLI 与 SDK README 未变）。
+5. 更新日志是否翻译：整页 82 万字符，待用户决定（2026-12-15 检查内容未变）。
 
 ## 媒体与社区检索
 
@@ -69,13 +75,13 @@ description: 收集 Google Antigravity（Google）的资料时使用：Google An
 - 中文检索词：`Google Antigravity 实测`、`Google Antigravity 评测 2026`
 - 首轮评估后的来源：
   - 媒体：The Register（Thomas Claburn 等，产品/价格/企业/安全线，多篇）、Cybernews 上手评测、TechCrunch I/O 报道。
-  - 社区：Pillar Security 安全披露、Thomas Wiegold 个人博客实测、heyuan110 中文实测；`antigravity.codes` 等站点内容疑为 SEO/自动生成，不收。
-  - 尚可再评估：The Register 0-click RCE 报道（多产品，放 industry）；Google AI Developers Forum 上的具体用户问题帖；ZDNET 2025-11 首次体验（主要基于视频，未收）。
+  - 社区：Pillar Security 安全披露、Thomas Wiegold 个人博客实测、heyuan110 中文实测、Richard Seroter 个人博客评测（正文容器 `div.entry-content`，删去 `### Share this:` 之后内容）；`antigravity.codes` 等站点内容疑为 SEO/自动生成，不收。
+  - 尚可再评估：The Register 0-click RCE 报道（多产品，放 industry）；Google AI Developers Forum 上的具体用户问题帖；ZDNET 2025-11 首次体验（主要基于视频，未收）；GitHub issue #1641 磁盘写入问题。
 - 检索结果中的 SEO 横评站、AI 生成的「Best AI coding agents 2026」类榜单不收（2026-12-01 选品时见到大量此类页面，排名和模型版本互相矛盾）。
 
 ## 已知问题
 
-- **文档页不标发布日期。** `date` 取收集日期（2026-12-14），`dateNote` 说明；更新日志的 `date` 取最新条目日期（2026-12-15）。文档 `.md` 接口返回的标题在首行 `# `，入库存为正文第一行纯文本（标题本身由 frontmatter 提供）。
+- **文档页不标发布日期。** `date` 取收集日期（首轮 2026-12-14、第二轮 2026-12-15），`dateNote` 说明；更新日志的 `date` 取最新条目日期（2026-12-15）。文档 `.md` 接口返回的标题在首行 `# `，入库存为正文第一行纯文本（标题本身由 frontmatter 提供）。
 - **文档 `.md` 的站内链接是相对路径。** `(/docs/...)`、`(/blog/...)` 等补成 `https://antigravity.google` 开头的绝对地址；图片 `/assets/...` 先补绝对地址再下载。
 - **官方博客正文抽取。** 用 `extract.py <html> 'div.content-section'`，但正文末尾常带下载引导（`[Download Antigravity...]`）、docs 跳转链接等 CTA，需按行删去；官方博客正文里的 YouTube 嵌入在静态 HTML 中是 `img.youtube.com/vi/<ID>/maxresdefault.jpg` 缩略图，要改为 `[视频：<说明>](https://www.youtube.com/watch?v=<ID>)` 占位行。博客作者在页面 meta 里，多数是 The Antigravity Team，也有个人作者（如 Nohe、Nick Van der Auwermeeren）与联合署名，收集时从页面作者栏取。
 - **官方博客图片。** 图片地址在 `antigravity.google/assets/image/...`，部分 URL 带 `?v=` 查询串；直接用 `localize_images.py` 下载，单张超过 600 KB 用 `shrink_images.py` 压缩；**大于上限的动图不下载**，改为 `[动图：说明](原图地址)` 链接行（首轮 `introducing-ide-extensions` 的 4.6 MB 动图即如此处理）。
@@ -86,6 +92,8 @@ description: 收集 Google Antigravity（Google）的资料时使用：Google An
 - **The Register。** 正文容器 `div.bodytext`；抽取后删除正文中孤立的 `REG AD` 行和 `## MORE CONTEXT` 推荐列表。发布日期取页面 `Published` 标注；2026-08-21 一文页面标注与 `article:published_time` 差一日，已在 `dateNote` 说明。
 - **heyuan110 中文测评。** 正文容器 `article.thin`；抽取后删去标题、摘要、作者栏、标签、分类、字数、日期和文末「相关阅读」，保留文章正文与免责声明；中文资料不建 `original.md`，原文放在 `index.md` 分隔线下。
 - **文档与博客 `sourceUrl` 尾部斜杠。** antigravity.google 的规范地址带尾部斜杠；`.md` 地址放在 `altUrls` 便于去重。
+- **文档 `.md` 里的外部 SVG 图片。** 2026-12-15 `marketplace` 页有一张 gstatic 的 Notion SVG 以 `<svg` 换行开头，`localize_images.py` 判为「不是图片」而保留远程地址；可从页面下载后手工存进 `images/` 并改链接。
+- **官方博客的 CTA。** 正文末尾的 CTA 有时单独成行（如 `[Browse the Marketplace]...[Download Antigravity]`），有时带正文句子的 `[Download Google Antigravity](...) to try...`，抽取后按行删去，并检查删去后是否留下悬空引用句。
 
 ## 命名约定
 
