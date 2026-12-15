@@ -24,7 +24,7 @@ products: [codex]
 
 ---
 
-An open-source spec for Codex orchestration: Symphony
+Codex 编排的开源规范：Symphony
 
 作者：Alex Kotliarskyi、Victor Zhu 和 Zach Brock
 

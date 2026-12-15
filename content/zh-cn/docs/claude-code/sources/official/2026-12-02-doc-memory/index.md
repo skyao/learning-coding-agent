@@ -25,7 +25,7 @@ dateNote: "文档页不标发布日期，date 取收集日期（美东时间）�
 
 ---
 
-How Claude remembers your project
+Claude 如何记住你的项目
 
 > 用 CLAUDE.md 或 AGENTS.md 文件给 Claude 持久的指令，并让 Claude 通过自动记忆（auto memory）自行积累学到的东西。
 

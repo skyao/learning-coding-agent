@@ -25,7 +25,7 @@ dateNote: "文档页不标发布日期，date 取收集日期。"
 
 ---
 
-Auto-review
+自动审批评审（Auto-review）
 
 Auto-review 把符合条件的审批请求发送给一个单独的 reviewer agent。你的沙箱、命令规则和工具设置决定哪些动作需要审批。reviewer 决定这些动作能否继续。
 

@@ -25,7 +25,7 @@ dateNote: "文档页不标发布日期，date 取收集日期。"
 
 ---
 
-Workflows
+工作流（Workflows）
 
 在 Python 中使用 `google.antigravity.beta.workflows` 和 `await agent.beta.run_workflow(...)`，编排多 agent 扇出（fan-out）、分阶段管道、程序化工具调用和多轮专家对话。与开放式[子 agent 委派](https://antigravity.google/docs/sdk/subagents)不同，工作流直接在 Python 代码中表达控制流，同时将单个推理步骤委派给受模式（schema）约束的 agent。
 

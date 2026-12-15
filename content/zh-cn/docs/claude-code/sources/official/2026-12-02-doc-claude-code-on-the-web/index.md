@@ -479,7 +479,7 @@ Claude 可以监视拉取请求，并自动响应 CI 失败和评审意见。
 
 在 Claude Code 早于 v2.1.246 的[自托管 runner](https://code.claude.com/docs/en/self-hosted-environments)上运行会话时，对最新消息以外的任何消息使用 **Rewind to here** 都会报此错误。请让管理你组织 runner 的人[升级它们](https://code.claude.com/docs/en/self-hosted-environments-deploy.md#pin-the-version)。
 
-### Unable to get organization UUID
+### 无法获取组织 UUID
 
 `claude --cloud` 和 `claude --teleport` 需要用 claude.ai 账户登录。如果你改用 API 密钥或 Console 登录进行认证，或者存储的账户信息已过期，你会看到类似这样的消息：
 

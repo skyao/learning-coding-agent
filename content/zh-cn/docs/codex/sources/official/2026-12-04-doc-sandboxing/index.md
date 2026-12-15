@@ -26,7 +26,7 @@ dateNote: "文档页不标发布日期，date 取收集日期。2026-12-15 发�
 
 ---
 
-Sandbox
+沙箱
 
 <ContentModeSwitch group="codex-surface" ids="app,cli,ide">
 

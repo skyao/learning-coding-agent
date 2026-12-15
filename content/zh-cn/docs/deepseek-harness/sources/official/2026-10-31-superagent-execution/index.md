@@ -26,7 +26,7 @@ dateNote: "date 取该文件最后一次提交的日期（与仓库创建同日�
 
 ---
 
-003 Execution
+003 执行
 
 本文跟随一个已被接受的 Ticket，贯穿它的执行、交付与恢复。它建立在 [001 Domain model](https://github.com/deepseek-ai/dsh-superagent-prototype/blob/main/docs/001-domain.md) 和 [002 Authorization](https://github.com/deepseek-ai/dsh-superagent-prototype/blob/main/docs/002-authorization.md) 之上。
 

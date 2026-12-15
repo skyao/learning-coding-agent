@@ -1703,8 +1703,6 @@ app-server 在同一 `threadId` 上以标准 `turn/*` 和 `item/*` 通知发出�
 { "id": 31, "result": {} }
 ```
 
-On success, the turn finishes with `status: "interrupted"`.
-
 成功时，回合以 `status: "interrupted"` 结束。
 
 ## 审查

@@ -25,7 +25,7 @@ dateNote: "文档页不标发布日期，date 取收集日期。"
 
 ---
 
-Record & Replay
+录制并回放（Record & Replay）
 
 Record & Replay 在 macOS 上可用。Computer Use 也必须可用并已启用。
 

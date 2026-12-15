@@ -42,7 +42,7 @@ Google Antigravity SDK 支持四条认证路径：Gemini Developer API、Gemini 
 
 * * *
 
-## Gemini developer API
+## Gemini Developer API
 
 默认情况下，`LocalAgentConfig` 将请求路由到 Gemini Developer API。在 [Google AI Studio](https://aistudio.google.com/app/api-keys) 创建 API 密钥，并导出 `GEMINI_API_KEY`：
 
@@ -106,7 +106,7 @@ config = LocalAgentConfig(
 
 * * *
 
-## Gemini Enterprise express mode
+## Gemini Enterprise 快速模式（Express Mode）
 
 Gemini Enterprise Agent Platform（原 Vertex AI）通过 Express Mode 支持 API 密钥认证，因此无需配置 Google Cloud 项目、区域位置或应用默认凭证即可调用后端。
 
@@ -164,7 +164,7 @@ config = LocalAgentConfig(
 
 * * *
 
-## Gemini Enterprise standard mode (ADC)
+## Gemini Enterprise 标准模式（ADC）
 
 对于通过区域级 `aiplatform.googleapis.com` 端点路由并带有 IAM 访问控制的 Google Cloud 部署，使用应用默认凭证（ADC）进行认证，并提供你的 Google Cloud `project` 和 `location`。
 

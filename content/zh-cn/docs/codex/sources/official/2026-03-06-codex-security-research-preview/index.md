@@ -24,7 +24,7 @@ products: [codex]
 
 ---
 
-Codex Security: now in research preview
+Codex Security 进入研究预览
 
 今天，我们推出 Codex Security，这是我们的应用安全智能体（application security agent）。它会围绕你的项目构建深入的上下文，找出其他 agent 类工具漏掉的复杂漏洞，给出置信度更高的发现项和修复方案，在切实提升系统安全性的同时，让你免于为无关紧要的缺陷噪声所困。
 

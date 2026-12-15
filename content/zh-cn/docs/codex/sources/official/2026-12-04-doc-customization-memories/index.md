@@ -26,7 +26,7 @@ dateNote: "文档页不标发布日期，date 取收集日期。2026-12-15 发�
 
 ---
 
-Memories
+记忆
 
 记忆（Memories）让 ChatGPT 和 Codex 把早期工作中的有用上下文带入后续工作。
 ChatGPT 网页版使用 ChatGPT 记忆（ChatGPT memory），而本地 Codex 客户端使用独立的本地记忆存储与控制。

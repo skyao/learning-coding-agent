@@ -26,7 +26,7 @@ dateNote: "date 取该文件最后一次提交的日期（与仓库创建同日�
 
 ---
 
-008 Cookbook
+008 操作手册（Cookbook）
 
 本实战手册（Cookbook）说明如何扩展 dsh-superagent。它使用 [001 Domain model](https://github.com/deepseek-ai/dsh-superagent-prototype/blob/main/docs/001-domain.md) 和 [002 Authorization](https://github.com/deepseek-ai/dsh-superagent-prototype/blob/main/docs/002-authorization.md) 中的术语，以及 [007 Architecture](https://github.com/deepseek-ai/dsh-superagent-prototype/blob/main/docs/007-architecture.md) 中的组件。
 

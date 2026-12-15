@@ -25,7 +25,7 @@ dateNote: "文档页不标发布日期，date 取收集日期。"
 
 ---
 
-Worktrees
+工作树（Worktrees）
 
 Worktrees（工作树）让 Codex 在同一项目里运行多个互不干扰的独立对话。仓库、worktree 和命令都留在包含该项目的计算机或远程开发环境中。你可以直接在 ChatGPT 桌面应用中工作，或用 ChatGPT 移动应用中的 [Codex](https://learn.chatgpt.com/docs/mobile) 在已连接的计算机上启动、引导、审批和审阅 worktree 对话。
 

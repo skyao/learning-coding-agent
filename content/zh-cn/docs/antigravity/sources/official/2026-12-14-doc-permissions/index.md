@@ -80,7 +80,7 @@ Antigravity 使用稳健、统一的权限引擎，在支持自主工作流的�
 
 要更改所有项目的预设，打开 **Settings** > **General** > **Global Permissions** > **Permission Preset**（如果你可以使用远程智能体，则为 **Permissions** > **This Computer**）：
 
-![The Permission Preset list open under Global Permissions in Settings > General, with Default checked and the options Request Review, Default, Auto, and Turbo](images/img-01-833110.png)
+![在「设置 > 通用」的「全局权限」下打开的权限预设列表，已勾选 Default，选项包括 Request Review、Default、Auto 和 Turbo](images/img-01-833110.png)
 
 _勾号标记你当前的全局预设。截图显示的是 `v2.39.0` 之前的菜单，当时单独的 **Default** 行尚未合并到 **Request Review** 中。_
 
@@ -92,7 +92,7 @@ _勾号标记你当前的全局预设。截图显示的是 `v2.39.0` 之前的�
 
 在 `v2.23.0+` 中，你也可以从消息框中的权限选择器选择预设：
 
-![The permissions picker open above the message box, with Default checked and the options Request Review, Default, Auto, and Turbo](images/img-02-a46dea.png)
+![消息框上方打开的权限选择器，已勾选 Default，选项包括 Request Review、Default、Auto 和 Turbo](images/img-02-a46dea.png)
 
 _截图显示的是 `v2.39.0` 之前的选择器，当时单独的 **Default** 行尚未合并到 **Request Review** 中。_
 

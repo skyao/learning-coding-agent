@@ -25,7 +25,7 @@ dateNote: "文档页不标发布日期，date 取收集日期。"
 
 ---
 
-Computer History
+电脑活动历史（Computer History）
 
 Computer History 在 macOS 上的 ChatGPT 桌面应用中对 ChatGPT Pro、Business 和 Enterprise 用户**默认关闭**。Pro 用户可以选择开启它。对于 Business 和 Enterprise 工作区，管理员必须明确授予访问权限，然后每个成员才能选择开启它。Computer History 还依赖 [Memories](https://learn.chatgpt.com/docs/customization/memories)，并且在使用 API key 或 Amazon Bedrock 时不可用。它可在受支持的地区使用，包括欧洲经济区（EEA）、瑞士和英国。
 
