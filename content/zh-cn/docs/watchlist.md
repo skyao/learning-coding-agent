@@ -7,9 +7,9 @@ description: >
   已经注意到、但暂不收集资料的编程智能体产品：简介与近况
 ---
 
-这些产品是 2026-12-01 选定跟踪产品时整理出来的。用户当天决定：只记录，不收资料、不建目录。以后某个产品有重大变化，或用户开始使用时，再决定是否纳入跟踪。
+这些产品是 2026-12-01 选定跟踪产品时整理出来的，后续收集中发现的产品补在「后续新增」一节。用户当天决定：只记录，不收资料、不建目录。以后某个产品有重大变化，或用户开始使用时，再决定是否纳入跟踪。
 
-简介来自 2026-12-01 的检索摘要和整理时的已有了解，多为二手信息，官方网站尚未核实。
+简介来自 2026-12-01 的检索摘要和整理时的已有了解，多为二手信息，官方网站尚未核实；后续新增条目来自当轮 industry 报道和项目 README，同样尚未逐一核实。
 
 ## 曾在第一批候选中
 
@@ -42,6 +42,17 @@ description: >
 | Kimi Code | 月之暗面 | CLI、IDE 插件、Web | 依托 Kimi 长上下文模型的编程 agent |
 | 文心快码 Comate | 百度 | IDE 插件 | 百度的编程助手 |
 | Qwen Code | 阿里通义 | CLI | 开源终端 agent |
+
+## 后续新增
+
+2026-12-15 补充：2026-12 上旬 industry 资料收集中发现、暂不纳入跟踪的编程智能体产品。
+
+| 产品 | 厂商 | 形态 | 简介 |
+| --- | --- | --- | --- |
+| Lumo Code | Proton（瑞士） | CLI（Windows、macOS、Linux） | 2026-12-10 发布，GPLv3 开源；默认使用基于 Z.ai GLM-5.3 的 Lumo 2.0 Max，在 Proton 欧洲服务器上推理，主打隐私；支持第三方与本地模型、MCP，以及自动发现问题并准备修复的 Hunting 功能 |
+| MiniMax Code | MiniMax | CLI、SDK | 2026-12-09 随技术报告以 MIT 许可开源；`mcode` 终端应用，支持多家模型提供商，采用 Tool Search、PTC、上下文压缩和 Bunny 协调者等 harness 机制 |
+| fx | Vercel Labs | CLI、SDK（可嵌入） | 用 Zig 编写的单文件原生编程智能体（实验性，Apache-2.0）；可通过 `fx ask`、ACP 编辑器接入和 libfx 嵌入，支持多种模型登录方式、MCP、skills 与 `AGENTS.md` |
+| Kite | JetBrains | Slack 智能体（JetBrains Air） | 2026-12-09 开放早期访问；在 Slack 中调用 Claude Code、Codex 或 Junie 完成任务、开 PR，带团队共享记忆和事件触发；面向 JetBrains 商业客户，按 AI credits 计费 |
 
 ## 生成应用的平台
 
