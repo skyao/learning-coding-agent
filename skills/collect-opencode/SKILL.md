@@ -13,7 +13,7 @@ description: 收集 OpenCode（开源项目，由 Anomaly 维护）的资料时�
 | --- | --- |
 | 优先级 | P0（见 `skills/collect-sources/references/tracking.md`） |
 | 产品目录 | `content/zh-cn/docs/opencode/`（2026-12-01 建立） |
-| 最后收集日期 | 2026-12-14（第一批） |
+| 最后收集日期 | 2026-12-15（第二批） |
 
 ## 背景
 
@@ -44,6 +44,7 @@ description: 收集 OpenCode（开源项目，由 Anomaly 维护）的资料时�
 | 文档的更新时间 | 仓库 `services/site/src/docs/content/zh/` | 文件最后提交日期与提交号 | `gh api "repos/anomalyco/opencode/commits?path=<path>&per_page=1"` |
 | 代码仓库 | `github.com/anomalyco/opencode`，默认分支 `dev` | README（含 20 多种语言的 `README.<lang>.md`）、`CHANGELOG.md` | `raw.githubusercontent.com/anomalyco/opencode/dev/<path>`；README 收 `README.zh.md`（官方简体中文），英文版填 `altUrls` |
 | GitHub Releases | `github.com/anomalyco/opencode/releases` | `v2.x`、`v1.19.x`、`cli-rs-v*`（opencode-native）、`process-daemon-v*`、`vscode-v*` 等标签 | `gh api repos/anomalyco/opencode/releases/tags/<tag> --jq .body`；收大版本节点与形态变化（v1.0.0、Rust 客户端 preview.1） |
+| 安全公告 | `github.com/anomalyco/opencode/security/advisories/GHSA-*` | 官方仓库发布的安全公告（严重性、受影响版本、修复版本、报告者与正文） | `gh api repos/anomalyco/opencode/security-advisories/<GHSA-ID>` 取 description 与元数据；公告正文常不含元数据，写进收录说明与摘要 |
 | 官方笔记 | `anoma.ly/notes/` | Anomaly 团队的架构文章，现有 `opencode-2-0`（2026-10-12）与 `opencode-reloaded`（2026-09-21） | 正文是逐词 span 的动效排版，需按词还原（见「已知问题」） |
 | Changelog 站 | `opencode.ai/changelog`、`/changelog/<version>` | 逐版发布说明，最早的页面是 v2.2.0 | 版本页有 JSON-LD 日期；只用于核对版本节点 |
 | Console | `opencode.ai/console`、`docs/console/*` | 工作区、推理网关、策略、预算、harness 接入 | 同文档；计费与成员管理等操作页不收 |
@@ -57,6 +58,14 @@ description: 收集 OpenCode（开源项目，由 Anomaly 维护）的资料时�
 - 官方其他 5 篇：`README.zh.md`（2026-11-23 提交）、`anoma.ly` 的 OpenCode 2.0 与 OpenCode Reloaded、GitHub Release v1.0.0、`cli-rs-v0.1.0-preview.1`。
 - 媒体 2 篇：TechCrunch 的 Console 泄露报道（2026-10-19）、Tech Funding News 的公司背景（2026-01-13，Wayback 快照）。
 - 社区 5 篇：heyuan110 两周实测（2026-03-13）、zengineer 源码级架构分析（2026-04-09）、Cloudflare 的 AI 代码评审实践（2026-04-20）、Flavio Copes 的 Code Mode 解析（2026-10-17）、StepSecurity 的泄露事件分析（2026-10-18）。
+
+第二批（2026-12-15）新增 4 篇，更新文档 2 篇（含补首批遗漏的 12-08 两条）：
+
+- 官方 1 篇：GitHub 安全公告 GHSA-6rrh-crf8-pfvx（2026-12-12，OpenCode 2.x 通过 `/api/fs/read/` 的远程代码执行，报告者 christophetd，影响 `@opencode/cli` 2.0.0–2.2.6 之前，修复 2.2.6）。
+- 社区 2 篇（首批遗漏，第二批检索补入）：Microsoft Security Blog 的 ClickFix 活动滥用 OpenCode 分析（2026-12-08，Sagar Patil、Ric Robielos、Microsoft Security Research）；OpenAgents 博客的 OpenCode 2.4.6 单任务逐步追踪（2026-12-08，7 次模型调用、46,982 输入 token、875 输出 token）。
+- 媒体 1 篇：The New Stack 的持久 JavaScript REPL 试验报道（2026-12-14，Amanda Caswell；直接下载被 Cloudflare 拦截，用网页抓取工具取得正文）。
+- 文档更新 2 篇：`docs/enterprise`（`updatedAt` `87d093b622`，2026-12-15：LiteLLM 多团队、`auth logout` 无交互终端、Azure/Vertex 身份、Portkey 开关、版本表）；`docs/providers`（`updatedAt` `baa97828b7`，2026-12-15：上下文上限重写、Azure/Vertex 组织配置与身份登录、Bifrost/Portkey 提供商、LiteLLM 多团队、`realtime` 字段、Vertex 默认 `global`）。
+- 第二批判断未收：Cloud Security Alliance 的 ClickFix 研究笔记（2026-12-11，转述 Microsoft 报告，无新一手事实）；AITamer 的 GHSA-6rrh 解读（2026-12-14，文末标注由 bot 撰写，属 AI 生成的搬运）；Google 官方博客 Google AI Ultra 面向编程智能体的试点（2026-12-09，OpenCode 只在列表中出现，按模型资料规则不收）；opencode.asia、aicoder、tpsreport 等版本汇总站；Muse Ember 1.1 免费模型推广。行业综合候选（按「一个产品一个会话」未收）：Rob's Lab 的 Pi vs Hermes vs OpenCode 源码对比（2026-12-09，涉及 Pi 与 OpenCode）；SnackOnAI 的 OpenCode V2 源码分析（2026-11-14）。
 
 以后待收：
 
@@ -83,7 +92,7 @@ description: 收集 OpenCode（开源项目，由 Anomaly 维护）的资料时�
 - **组件渲染。** 文档源里的 `<Callout type="warning">`、`<Card>` 在 `.md` 接口里仍是原样，收成资料时转成带「**警告**：」「**提示**：」的引用块与链接行。
 - **站内锚点。** 中文页的标题锚点与英文原页不同，页内 `](#anchor)` 链接会在对应标题后加 `{#anchor}` 显式固定；标题按中英文件逐一对齐后写入。
 - **anoma.ly 的正文要按词还原。** 页面把每个词拆进 `span.j-word > span.j-piece`，行内还叠了 `aria-hidden` 的动效副本（不去掉会得到「hot hot hot reloading」）。做法：删掉 `aria-hidden`、`canvas`、`svg`，逐词拼接 `.j-piece`，保留其中的 `<a>`，再用 markdownify 转。脚本是临时的，用完不留在仓库。
-- **文档站有 `.md` 接口。** 除文档外，`opencode.ai/changelog/<v>` 与 `/zh/docs/<path>` 都有对应的 `.md`（changelog 页的 `.md` 未必有），抓取前先试 `.md`，比 HTML 抽取干净。
+- **文档站有 `.md` 接口。** 除文档外，`opencode.ai/changelog/<v>` 与 `/zh/docs/<path>` 都有对应的 `.md`（changelog 页的 `.md` 未必有），抓取前先试 `.md`，比 HTML 抽取干净。但中文翻译刚更新、站点尚未切到新译文时，`/zh/docs/<path>.md` 会返回英文（2026-12-15 `providers` 遇到，网页提示「此页面尚未翻译」而仓库 `zh/providers.mdx` 已是中文）；更新文档或取中文正文以仓库 `services/site/src/docs/content/zh/*.mdx` 为准，再按既有规则把 `/...` 链接改为 `https://opencode.ai/zh/docs/...`、给被页内或跨页锚点引用的中文标题补 `{#english-slug}`、转换代码块 `title` 与 `<Callout>`。
 - **版本号分布。** GitHub Releases 里有 `v2.x` 与 `v1.19.x` 并存；`v2.0.0` 只有 tag 没有 Release；`CHANGELOG.md` 只覆盖 v2.0.26 之后。收版本节点时以 `v1.0.0`、`anoma.ly` 的 2.0 文章、`cli-rs` preview 为准，不要按 `v2.0.0` 找不到 Release 认为资料缺失。
 - **抓取限制。** Tech Funding News 直接下载 403，用 Wayback 快照（`id_`）取 `.entry-content`；Medium（towardsai、ai.sulat.com）对 curl 与 Wayback 都拿不到正文，不收。Cloudflare 博客的图片是懒加载占位，`src` 是 `data:image/...`，要换回 `data-lightbox-src` 或 `_image?href=` 的原始地址再下载。
 
