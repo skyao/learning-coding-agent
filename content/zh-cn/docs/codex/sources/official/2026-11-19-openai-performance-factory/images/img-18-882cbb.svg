@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24.75" height="24" viewBox="0 0 24.75 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 2147263859 sleeping">
+<mask id="sleeping-agent-face" fill="white">
+<path d="M1.75 9C1.75 7.61929 2.86929 6.5 4.25 6.5H20.5C21.8807 6.5 23 7.61929 23 9V19C23 21.7614 20.7614 24 18 24H6.75C3.98858 24 1.75 21.7614 1.75 19V9Z"/>
+</mask>
+<path d="M1.75 19V9C1.75 7.61929 2.86929 6.5 4.25 6.5H20.5C21.8807 6.5 23 7.61929 23 9V19C23 21.7614 20.7614 24 18 24H6.75C3.98858 24 1.75 21.7614 1.75 19Z" stroke-width="2" stroke="black" mask="url(#sleeping-agent-face)"/>
+<path d="M5.375 13H9.375" stroke-linecap="round" stroke="black"/>
+<path d="M15.375 13H19.375" stroke-linecap="round" stroke="black"/>
+<circle cx="12.375" cy="2" r="1.5" stroke="black"/>
+<path d="M12.375 6.5V4" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path d="M0.5 15.875V13.375C0.5 13.0298 0.779822 12.75 1.125 12.75C1.47018 12.75 1.75 13.0298 1.75 13.375V15.875C1.75 16.2202 1.47018 16.5 1.125 16.5C0.779822 16.5 0.5 16.2202 0.5 15.875Z" fill="black" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path d="M24.25 15.875V13.375C24.25 13.0298 23.9702 12.75 23.625 12.75C23.2798 12.75 23 13.0298 23 13.375V15.875C23 16.2202 23.2798 16.5 23.625 16.5C23.9702 16.5 24.25 16.2202 24.25 15.875Z" fill="black" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path d="M14.875 18.375C13 19.2083 11.75 19.2083 9.875 18.375" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+</g>
+</svg>

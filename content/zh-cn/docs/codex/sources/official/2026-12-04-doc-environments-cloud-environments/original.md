@@ -1,5 +1,5 @@
 来源：https://learn.chatgpt.com/docs/environments/cloud-environments
-取文：2026-12-04，直接下载（页面地址加 .md 取 Markdown）
+取文：2026-12-15，直接下载（页面地址加 .md 取 Markdown）
 
 Cloud environments
 
@@ -57,6 +57,9 @@ app, you can configure the task without leaving the chat.
 
 Choose the named environment when you start another task. Reopen the original
 chat to continue working with that task's files.
+
+To check which plugin tools a running task can use, see
+[Check a plugin in an existing Codex Cloud chat](https://learn.chatgpt.com/docs/plugins#check-a-plugin-in-an-existing-codex-cloud-chat).
 
 ## Create and publish an environment
 
@@ -277,10 +280,9 @@ For registered root domains, Codex also allows the corresponding `www` hostname.
 Other subdomains require their own allowed-domain entries. Add any other hosts
 your dependencies require under **Additional allowed domains**.
 
-For services reached over the public internet that filter connections by source IP, use the [agent egress IP feed](https://openai.com/chatgpt-agents.json).
-Allow every published range, check the feed daily, and update the service's
-allowlist when ranges change. These ranges are shared across customers; keep
-the service's authentication and authorization controls in place.
+For help with IP allowlists on services you access over the public internet,
+contact your OpenAI account team. If you don't have an account team, contact [OpenAI Support](https://help.openai.com/en/articles/6614161-how-can-i-contact-support).
+Keep the service's authentication and authorization controls in place.
 
 <a id="connect-to-private-services-with-tailscale"></a>
 

@@ -9,17 +9,18 @@ publisher: "OpenAI"
 language: en
 fidelity: 全文
 translation: 已翻译
-collectedAt: 2026-12-04
+collectedAt: 2026-12-15
 tags: [产品形态, 运行环境]
 products: [codex]
-dateNote: "文档页不标发布日期，date 取收集日期。"
+updatedAt: "2026-12-15"
+dateNote: "文档页不标发布日期，date 取收集日期。2026-12-15 发现原文更新：删去「从 CLI 发起云端工作」链接条目（译文同步删去），其余内容未变。"
 ---
 
 {{< source-info >}}
 
 **收录说明**：页面地址加 `.md` 直接取 Markdown，原文存为 original.md。删去开头的「For the complete documentation index」引用行，唯一的一级标题降为普通文本；原文中的 MDX 组件（如 `<ContentModeSwitch>`）连同属性照原样保留，属性里的文字也是页面内容。已翻译。
 
-**内容摘要**：Codex Cloud 让用户把编码任务交给云端处理，从排查 bug 到构建功能，并可在网页、移动端或桌面应用中查看变更并继续。每个任务有自己的工作区，电脑休眠时仍可继续运行；默认环境可用时无需选择仓库，也可让 Codex 检出用户通过 GitHub 或 GitLab 账号可访问的仓库。入门步骤是登录 ChatGPT、选择 Work in > Cloud、选择环境、发送第一个任务，并可创建并发布可复用环境。页面还链接到互联网访问配置、环境变量与 network secrets、saved state 以及 Slack 用法，并提到可从 CLI 启动云端任务。
+**内容摘要**：Codex Cloud 让用户把编码任务交给云端处理，从排查 bug 到构建功能，并可在网页、移动端或桌面应用中查看变更并继续。每个任务有自己的工作区，电脑休眠时仍可继续运行；默认环境可用时无需选择仓库，也可让 Codex 检出用户通过 GitHub 或 GitLab 账号可访问的仓库。入门步骤是登录 ChatGPT、选择 Work in > Cloud、选择环境、发送第一个任务，并可创建并发布可复用环境。页面还链接到互联网访问配置、环境变量与 network secrets、saved state 以及 Slack 用法。
 
 **保留理由**：Codex Cloud 当前的入口页，说明云端形态的使用流程和适用场景，并与各配置页相互链接。
 
@@ -82,4 +83,3 @@ Codex Cloud
 - [工作需要远程运行](https://learn.chatgpt.com/docs/environments/cloud-environments)：给 Codex 一个配备所需仓库和工具的云端环境。
 - [多个任务需要相同的设置](https://learn.chatgpt.com/docs/environments/cloud-environments)：从已发布的环境启动任务，同时让每个任务的工作状态相互独立。
 - [你的工作流需要服务凭据](https://learn.chatgpt.com/docs/environments/cloud-environments#connect-to-services)：对允许的 HTTPS 服务使用 network secrets，并限制环境的网络目标。
-- [从 CLI 发起云端工作](https://learn.chatgpt.com/docs/developer-commands?surface=cli#cli-codex-cloud)：从终端启动任务，或列出最近的云端对话并查看其状态。

@@ -9,17 +9,18 @@ publisher: "OpenAI"
 language: en
 fidelity: 全文
 translation: 已翻译
-collectedAt: 2026-12-04
+collectedAt: 2026-12-15
 tags: [产品形态, 运行环境]
 products: [codex]
-dateNote: "文档页不标发布日期，date 取收集日期。"
+updatedAt: "2026-12-15"
+dateNote: "文档页不标发布日期，date 取收集日期。2026-12-15 发现原文更新：删去「把工作移到 Codex 云端」和「你想把工作交给云端」两条 `codex cloud` 说明（译文同步删去），其余内容未变。"
 ---
 
 {{< source-info >}}
 
 **收录说明**：页面地址加 `.md` 直接取 Markdown，原文存为 original.md。删去开头的「For the complete documentation index」引用行，唯一的一级标题降为普通文本；原文中的 MDX 组件（如 `<ContentModeSwitch>`）连同属性照原样保留，属性里的文字也是页面内容。已翻译。
 
-**内容摘要**：Codex CLI 让用户在终端里检查代码、修改并运行命令，并通过 `codex exec` 接入脚本与 CI。安装方式包括 macOS/Linux 与 Windows 的独立安装脚本、`npm install -g @openai/codex` 和 `brew install --cask codex`；首次运行 `codex` 后可选择 Sign in with ChatGPT 登录。页面列出的 CLI 功能有 `codex resume` 恢复会话、`codex --image` 传入图片、subagents、`codex --search` 实时网络搜索、`codex cloud` 移交云端任务、`codex mcp` 连接 MCP 服务器以及 `/permissions` 设置权限边界。建议在任务前后创建 Git checkpoint 以便回退。
+**内容摘要**：Codex CLI 让用户在终端里检查代码、修改并运行命令，并通过 `codex exec` 接入脚本与 CI。安装方式包括 macOS/Linux 与 Windows 的独立安装脚本、`npm install -g @openai/codex` 和 `brew install --cask codex`；首次运行 `codex` 后可选择 Sign in with ChatGPT 登录。页面列出的 CLI 功能有 `codex resume` 恢复会话、`codex --image` 传入图片、subagents、`codex --search` 实时网络搜索、`codex mcp` 连接 MCP 服务器以及 `/permissions` 设置权限边界。建议在任务前后创建 Git checkpoint 以便回退。
 
 **保留理由**：Codex CLI 形态的入口页，给出官方安装命令和 CLI 能力清单，说明 CLI 与云端、MCP、subagents 的关系。
 
@@ -155,7 +156,6 @@ Tell me about this project
 - [**把视觉上下文带入提示词**](https://learn.chatgpt.com/docs/image-inputs?surface=cli) — `codex --image`：随第一条提示词传入错误截图、架构图或设计参考，或把图片粘贴到交互式输入区。
 - [**拆分更大的调查**](https://learn.chatgpt.com/docs/agent-configuration/subagents) — `subagents`：让 Codex 把聚焦的工作委派给专门化的智能体，然后把它们的发现带回主终端会话。
 - [**搜索当前上下文**](https://learn.chatgpt.com/docs/web-search?surface=cli) — `codex --search`：当任务依赖当前版本、文档或外部行为时，把一次运行切换到实时网络搜索。搜索活动会一直显示在记录中。
-- [**把工作移到 Codex 云端**](https://learn.chatgpt.com/docs/cloud#use-codex-cloud-from-the-cli) — `codex cloud`：浏览进行中和已完成的对话，把工作提交到已配置的环境，并从终端把结果应用到本地仓库。
 - [**用 MCP 连接外部工具**](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) — `codex mcp`：添加本地或远程 MCP 服务器，需要时完成认证，并在 Codex 使用之前检查当前会话可用的工具。
 - [**为每次运行设定边界**](https://learn.chatgpt.com/docs/agent-approvals-security) — `/permissions`：选择 Codex 何时可以不经询问就编辑文件或运行命令，并在继续之前查看当前沙箱和可写根目录。
 - [**让 Codex 适配你的终端**](https://learn.chatgpt.com/docs/cli-customization) — `codex completion`：为你的 shell 生成补全，选择语法主题，并在由 VISUAL 或 EDITOR 配置的编辑器中打开较长的提示词。
@@ -165,4 +165,3 @@ Tell me about this project
 - [你从终端工作](https://learn.chatgpt.com/docs/developer-commands?surface=cli)：在一个聚焦的循环中探索、编辑和运行仓库。
 - [你需要脚本或 CI](https://learn.chatgpt.com/docs/non-interactive-mode)：在可重复的工作流中运行非交互式命令。
 - [你想要本地代码评审](https://learn.chatgpt.com/docs/code-review?surface=cli)：在提交或开拉取请求之前检查改动。
-- [你想把工作交给云端](https://learn.chatgpt.com/docs/cloud#use-codex-cloud-from-the-cli)：启动一个云端对话，稍后回到终端。

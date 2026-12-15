@@ -1,5 +1,5 @@
 来源：https://learn.chatgpt.com/docs/cloud
-取文：2026-12-04，直接下载（页面地址加 .md 取 Markdown）
+取文：2026-12-15，直接下载（页面地址加 .md 取 Markdown）
 
 Codex Cloud
 
@@ -58,4 +58,3 @@ Run coding tasks with your project tools and service access, then review the res
 - [Work should run remotely](https://learn.chatgpt.com/docs/environments/cloud-environments): Give Codex a cloud environment with the repositories and tools it needs.
 - [Several tasks need the same setup](https://learn.chatgpt.com/docs/environments/cloud-environments): Start tasks from a published environment while keeping each task's working state separate.
 - [Your workflow needs service credentials](https://learn.chatgpt.com/docs/environments/cloud-environments#connect-to-services): Use network secrets for allowed HTTPS services and limit the environment's network destinations.
-- [Start cloud work from the CLI](https://learn.chatgpt.com/docs/developer-commands?surface=cli#cli-codex-cloud): Start a task from your terminal, or list recent cloud chats and check their status.

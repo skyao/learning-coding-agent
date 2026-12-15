@@ -1,5 +1,5 @@
 来源：https://learn.chatgpt.com/docs/features
-取文：2026-12-04，直接下载（页面地址加 .md 取 Markdown）
+取文：2026-12-15，直接下载（页面地址加 .md 取 Markdown）
 
 Features
 
@@ -102,9 +102,15 @@ Features
           icon: "computerUse",
         },
         {
-          title: "ChatGPT Voice",
+          title: "Skydive",
           description:
-            "Try voice in Chat, Work, and Codex in the ChatGPT desktop app.",
+            "Control your Mac by voice and steer ChatGPT as it works.",
+          href: "/codex/features/skydive",
+          icon: "computerUse",
+        },
+        {
+          title: "ChatGPT Voice",
+          description: "Talk to ChatGPT or Codex in the desktop app.",
           href: "/codex/features/voice",
           icon: "chat",
         },

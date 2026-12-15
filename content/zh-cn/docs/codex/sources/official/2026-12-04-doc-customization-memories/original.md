@@ -1,5 +1,5 @@
 来源：https://learn.chatgpt.com/docs/customization/memories
-取文：2026-12-04，直接下载（页面地址加 .md 取 Markdown）
+取文：2026-12-15，直接下载（页面地址加 .md 取 Markdown）
 
 Memories
 
@@ -33,7 +33,7 @@ feature is available.
 
 <ContentModeSwitch group="codex-surface" id="web">
 
-Manage ChatGPT memory from **Settings > Personalization**. ChatGPT Work uses
+Manage ChatGPT memory from **Settings > Personalization**. On the web, ChatGPT uses
 the memory settings available to your account and workspace; it doesn't use a
 local Codex memory store or local memory controls.
 
