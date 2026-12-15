@@ -1,5 +1,5 @@
 来源：https://flaviocopes.com/pi/
-取文：2026-12-02，直接下载站点提供的 Markdown 版（https://flaviocopes.com/pi.md）
+取文：2026-12-15，直接下载站点提供的 Markdown 版（https://flaviocopes.com/pi.md）
 
 > Pi is a minimal open source coding agent for the terminal. Install it, pick a model, extend it with TypeScript, and compare it with Claude Code and Codex.
 
@@ -9,9 +9,9 @@ Pi is a small, open source coding agent that runs in your terminal. You give it 
 
 [Mario Zechner](https://mariozechner.at) started it, and it's MIT licensed. In April 2026 he joined [Earendil](https://earendil.com), the company founded by Armin Ronacher and Colin Daymond Hanna, and brought Pi with him. The code now lives at [github.com/earendil-works/pi](https://github.com/earendil-works/pi), and the website is [pi.dev](https://pi.dev).
 
-![The pi.dev homepage, with the install command](images/img-01-3a944e.png)
+![The pi.dev homepage, with the install command](images/img-01-c15097.png)
 
-Pi reached 1.0 in October 2026, and Earendil's [announcement](https://earendil.com/posts/pi-1-0/) calls it a stable version that people and businesses can depend on. It still ships new versions often, so some details here will move. Everything in this post was checked against 1.0, in October 2026.
+Pi reached 1.0 in October 2026, and Earendil's [announcement](https://earendil.com/posts/pi-1-0/) calls it a stable version that people and businesses can depend on. It still ships new releases almost every week, adding Google AI Ultra sign-in, native `llama.cpp` router support, stateless MCP, `api()` lookup in codemode, and terminal session resume through 1.9.
 
 ## Why Pi?
 
@@ -33,7 +33,7 @@ The idea is that you shape the agent around how you work. And the agent can shap
 
 The pi.dev homepage shows this with a live demo, where you ask Pi to change the website you're looking at.
 
-![The "Why Pi?" section on pi.dev, with the interactive Pi demo](images/img-02-6f8dea.png)
+![The "Why Pi?" section on pi.dev, with the interactive Pi demo](images/img-02-fa622a.png)
 
 This is also why Pi shows up inside other projects. [OpenClaw](https://github.com/openclaw/openclaw) uses it as its agent, and the [Flue framework](https://flaviocopes.com/flue-framework/) runs on it. The coding agent is one package in a monorepo that also contains `pi-ai` (one API for many LLM providers), `pi-agent-core` (the agent loop) and `pi-tui` (the terminal UI).
 
@@ -66,7 +66,7 @@ Alternatively, the official installer checks your setup and offers to install No
 curl -fsSL https://pi.dev/install.sh | sh
 ```
 
-On Omarchy, install Node and npm with `omarchy pkg add nodejs npm`, then use the npm command. Pi also has a PowerShell installer for Windows.
+On Omarchy, install Node and npm with `omarchy pkg add nodejs npm`, then use the npm command. If you use Nix, `nix run github:earendil-works/pi/stable` runs the latest release and `nix profile add github:earendil-works/pi/stable` installs it. Pi also has a PowerShell installer for Windows.
 
 Check it worked:
 
@@ -95,17 +95,31 @@ Start `pi` and type:
 /login
 ```
 
-Then pick a provider. Pi can sign in with a ChatGPT plan, GitHub Copilot, a Grok or X subscription, Meta's Muse, Kimi Code, OpenRouter and Claude Pro or Max. The list also has Radius, Earendil's own AI gateway for Pi, which is still in early alpha.
+Then pick a provider. Pi can sign in with a ChatGPT plan, GitHub Copilot, a [Google AI Ultra](https://flaviocopes.com/google-ai-ultra/) plan, a Grok or X subscription, Meta's Muse, Kimi Code, OpenRouter, and Claude Pro or Max. It also accepts plan API keys from OpenCode Go, Z.AI's GLM Coding Plan, Qwen Token Plan, and Xiaomi MiMo Token Plan, plus Radius, Earendil's own AI gateway for Pi.
 
 In 1.0, ChatGPT lives under the OpenAI provider, so `/login openai` takes you straight there. The older sign-in through Codex is still in the list as "OpenAI Codex (legacy)", and it's the one you see in my screenshot, taken before 1.0:
 
-![The /login provider list in an older Pi, with OpenAI Codex already stored](images/img-03-1b25c0.png)
+![The /login provider list in an older Pi, with OpenAI Codex already stored](images/img-03-275ebe.png)
 
 The ChatGPT one is the one I picked. OpenAI officially supports using it from Pi, and requests count against your plan. I explain how that works in [how to use your ChatGPT subscription in other apps](https://flaviocopes.com/sign-in-with-chatgpt/). If you don't want another subscription at all, [OpenCode can use DeepSeek or a local Ollama model](https://flaviocopes.com/coding-agents-without-subscription/) and you pay for usage or hardware.
+
+Since Pi 1.9, `/login google-ai-ultra` signs into a personal Google AI Ultra account and gives you Gemini 4 Hydrogen, Gemini 4 Neon, Gemini 4 Carbon, and Gemini 3.5 Flash-Lite under Google's [third-party coding agent pilot](https://flaviocopes.com/google-ai-account-bans/). All four models share one monthly allowance, and when you hit it Pi stops and shows Google's reset message so you can switch to a `GEMINI_API_KEY` until then.
+
+Keep two things in mind with that login: Google expires it every 7 days so you run `/login` again, and requests run under Google's Unpaid Services terms, where Google may log and review prompts and responses.
 
 Be careful with the Claude one. When you use a Claude model with that login, Pi warns you that a third-party agent draws from Claude's extra usage, billed per token, and not from your plan limits. You'll see it on your bill.
 
 Tokens are saved in `~/.pi/agent/auth.json` and refresh by themselves. On a machine where the browser can't reach Pi, like a server you use over SSH, Pi asks you to paste the final redirect URL or code back into the terminal.
+
+You can also sign in and out straight from the shell without starting a session:
+
+```bash
+pi auth login google-ai-ultra
+pi auth logout google-ai-ultra
+pi auth check --provider openai --json
+```
+
+Pass `--api-key` to store a key without echoing it, or `--no-browser` over SSH to force a device-code or copy-code flow.
 
 ### Use an API key
 
@@ -116,13 +130,23 @@ export ANTHROPIC_API_KEY=sk-ant-...
 pi
 ```
 
-The list is long: Anthropic, OpenAI, Google Gemini and Vertex, Amazon Bedrock, Azure OpenAI, Mistral, Groq, Cerebras, xAI, DeepSeek, OpenRouter, Vercel AI Gateway, Cloudflare Workers AI and AI Gateway, Hugging Face, Fireworks, Together AI and more. `pi --help` prints most of the variable names, and the [Providers page](https://pi.dev/docs/latest/providers) in the docs has all of them.
+The list is long: Anthropic, OpenAI, Google Gemini and Vertex, Amazon Bedrock, Azure OpenAI, Mistral, Groq, Cerebras, xAI, DeepSeek, OpenRouter, Vercel AI Gateway, Cloudflare Workers AI and AI Gateway, Hugging Face, Fireworks, Together AI and more. With an OpenRouter key, Pi fetches only the models that key is allowed to call, with its actual context sizes and prices. `pi --help` prints most of the variable names, and the [Providers page](https://pi.dev/docs/latest/providers) in the docs has all of them.
+
+If you don't want raw keys sitting in `~/.pi/agent/auth.json`, prefix the `key` field with `!` and point it at your secret manager, like `"!security find-generic-password -ws 'anthropic'"`. Pi runs the command once when the key is first needed and caches stdout for that process.
 
 ### Use a local model
 
-Pi talks to anything that speaks the OpenAI, Anthropic or Google APIs. That includes Ollama, LM Studio and vLLM running on your own machine.
+Pi talks to anything that speaks the OpenAI, Anthropic or Google APIs, including `llama.cpp`, Ollama, LM Studio and vLLM running on your own machine.
 
-You add them in `~/.pi/agent/models.json`. This is the one I have for LM Studio:
+The smoothest local setup is the built-in `llama.cpp` router provider. Start `llama serve` (or open the Llama desktop app), then run `/login llama.cpp` in Pi and accept the default `http://127.0.0.1:9931` URL, or export `LLAMA_BASE_URL` before starting Pi.
+
+Once connected, `/llama` lets you load and unload models on demand, or search Hugging Face and download a GGUF quantization straight from Pi. When the router autoloads models, `/model` also shows unloaded models sitting in your Hugging Face cache or `--models-dir` and loads them when you pick one.
+
+Since Pi 1.9, `/model` and `/llama` label each entry (`preset`, `models-dir`, `hf cache`, `same repo as <preset>`, `draft for <preset>`) and rank loaded models and presets ahead of cache copies and draft models. That keeps a fuzzy `--model` flag from picking a small draft model by mistake.
+
+On `llama.cpp` 0.6.0 and later, local decision models like Julia-1, Laya, Kev, lev and OpenJev also show up natively as classifiers for codemode scripts. Regular local chat models can even run as classifiers using next-token probabilities.
+
+For LM Studio, Ollama, or any other OpenAI-compatible server, you add a provider in `~/.pi/agent/models.json`. This is the one I have for LM Studio:
 
 ```json
 {
@@ -169,7 +193,9 @@ Since 1.0, Pi runs full screen by default. The editor and the footer stay at the
 
 Links stay clickable in full screen. In [Ghostty](https://flaviocopes.com/ghostty/), hold `Shift+Command` (`Shift+Ctrl` on Linux) if you want Ghostty's own link preview, because Pi captures the mouse.
 
-Pi also takes its colors from your terminal's theme, so it matches your palette, and it switches when the terminal goes from light to dark.
+Pi also takes its colors from your terminal's theme, so it matches your palette, and it switches when the terminal goes from light to dark. It renders Mermaid diagrams directly in the terminal too, including pie charts and clickable labels where the terminal supports them.
+
+In terminals that support the Program Status protocol (OSC 7501) and Program Resume (OSC 7577), such as [Rex](https://flaviocopes.com/rex/), Pi reports whether it is working, waiting on a dialog, done, or hit an error. If the terminal restarts and closes Pi, it can reopen your session in the same folder with its original session ID, tool flags, and instructions. Over remote SSH or multiplexer sessions where clipboard detection fails, setting `PI_CLIPBOARD_OSC52=1` forwards copies back to your local clipboard.
 
 Type a request and press Enter:
 
@@ -181,11 +207,11 @@ The model reads files and runs commands, and you see each tool call as it happen
 
 This is what I got when I asked about the repository of this site:
 
-![Pi explaining the flaviocopes.com repository, with the footer showing tokens, cost, context and model](images/img-04-88c0d8.png)
+![Pi explaining the flaviocopes.com repository, with the footer showing tokens, cost, context and model](images/img-04-c80c88.png)
 
 The footer is worth a look. It shows the folder and Git branch, the input and output tokens (`↑` and `↓`), the cache reads (`R`) and the cache hit rate (`CH`), the cost, and how much of the context window is used. `(sub)` means the cost is covered by a subscription, in this case my ChatGPT plan. On the right you see the model and the thinking level.
 
-Those cache numbers matter with models like Claude, whose [prompt cache](https://flaviocopes.com/agent-prompt-caching/) expires after a few minutes. During a long tool run, Pi refreshes the cache before it expires, but only when it expects the refresh to save money. `/session` shows the session's cost and cache use in detail.
+Those cache numbers matter with models like Claude, whose [prompt cache](https://flaviocopes.com/agent-prompt-caching/) expires after a few minutes. During a long tool run, Pi refreshes the cache before it expires, and with `cacheWarming` enabled in `/settings` it can also keep eligible caches warm for up to 30 minutes while you're idle between turns when a refresh is expected to pay for itself. Switching thinking levels mid-session preserves the cache on supported OpenAI GPT-6 and GitHub Copilot models too. `/session` shows the session's cost and cache use in detail, and Notices in `/settings` lets you toggle separate alerts for cache misses, cache warming, compaction costs, and dropped reasoning items.
 
 A few things make the editor faster:
 
@@ -202,9 +228,9 @@ You don't have to wait for the agent to finish. Type while it's working and pres
 
 ### Switch models and thinking
 
-`Ctrl+L` opens the model picker, and you can switch in the middle of a session. `Shift+Tab` cycles the thinking level, from `off` to `max`.
+`Ctrl+L` opens the model picker, and you can switch in the middle of a session. When you switch, Pi drops the previous model's thinking blocks instead of feeding them to the new model as plain text. `Shift+Tab` cycles the thinking level, from `off` to `max` (for `llama.cpp` models whose chat template declares specific effort levels, such as `low`, `medium`, and `xhigh` for Qwen3.8, `/thinking` offers those exact levels and enables thinking even when the server sets `reasoning = off`).
 
-If you use two or three models regularly, run `/scoped-models` to pick them, then `Ctrl+P` cycles through that short list.
+`/model` and `/scoped-models` show model labels (like `preset` or `hf cache`) and rank search results by priority, and extension providers can set their own `label` and `rank` fields. If you use two or three models regularly, run `/scoped-models` to pick them, then `Ctrl+P` cycles through that short list.
 
 The commands you'll use most are `/model`, `/settings`, `/resume`, `/new`, `/compact` and `/tree`. `/hotkeys` shows every shortcut.
 
@@ -252,9 +278,11 @@ To undo files, use Git. Commit before you try something, and `git restore .` if 
 
 A few more session tools:
 
-- `/compact` summarizes old messages to free up context. Pi also does it automatically when the context gets close to the limit. The full history stays in the file.
+- `/compact` summarizes old messages to free up context, using the model's full output limit so long reasoning doesn't cut summaries off. Pi also runs it automatically near the limit, and the full history stays in the file.
+- If a session's original folder was moved or deleted, you can fork it straight into your current folder when resuming so later resumes stop asking about the missing path.
+- Resumed sessions remember which tools were active, and `--tools +name,-name` adjusts on top of them.
 - `/export` saves the session as an HTML page, or as JSONL.
-- `/share` uploads it and gives you a link that renders it. It uses a private GitHub gist, or a Radius artifact if you signed in to Radius.
+- `/share` uploads it and gives you a link that renders it. Set `sessionShareDestination` in settings to choose `auto`, a private GitHub `gist`, or a `radius` artifact.
 - `--no-session` runs Pi without saving anything.
 
 ## Skills and prompt templates
@@ -288,10 +316,11 @@ Extensions are how you change what Pi does. An extension is a TypeScript file th
 - register tools the model can call
 - add slash commands and keyboard shortcuts
 - listen to events, and block or change tool calls before they run
-- ask the user something with a dialog
-- replace parts of the UI, like the footer or the editor
+- ask the user something with a dialog (and tag it with `blockedKind` so compatible terminals know whether it's a permission check, question, or login)
+- replace parts of the UI, like the footer or the editor, or register custom renderers with `pi.registerToolRenderer()` for tools that aren't loaded yet
+- record extra token and cost usage from side calls or subagents with `pi.appendUsage()`, so the footer and `/session` totals stay accurate
 - change the system prompt or the active tools in the middle of a conversation
-- register virtual models and MCP servers
+- register virtual models, custom ranked providers, and MCP servers
 
 When an extension changes the prompt or the tools, Pi writes the change into the session. It survives `/resume` and `/tree`, and on models that support it the prompt cache stays valid.
 
@@ -395,7 +424,9 @@ pi install npm:@foo/pi-tools
 pi install git:github.com/badlogic/pi-doom
 ```
 
-Add `-l` to install into the project instead of globally. `pi list` shows what's installed, `pi config` turns single resources on and off, and `pi update --all` updates Pi and every package.
+Add `-l` to install into the project instead of globally. `pi list` shows what's installed, `pi config` turns single resources on and off, and `pi update --all` updates Pi and every package (`pi update --extensions` prints each package's version or commit change, and Pi shows extension changelogs on the next fresh launch).
+
+Pi also publishes JSON schemas at `https://pi.dev/schemas/` for `settings.json`, `models.json`, `keybindings.json`, `mcp.json`, and themes, so adding `"$schema"` gives you autocomplete and validation in your editor.
 
 Creating a package means adding a `pi` key to `package.json` that points to your folders. You'll find packages on npm under the [`pi-package` keyword](https://www.npmjs.com/search?q=keywords%3Api-package).
 
@@ -420,13 +451,25 @@ cloudflare-docs: connected, 2 tools (codemode, global)
   tools: search_cloudflare_documentation, migrate_pages_to_workers_guide
 ```
 
-Servers are saved in `~/.pi/agent/mcp.json`. With `-l` they go in the project's `.pi/mcp.json` instead, which Pi reads only after you trust the project. For a local server, put its command after `--`, like `pi mcp add filesystem -- npx -y @modelcontextprotocol/server-filesystem .`. For one that needs a login, like Sentry's, `pi mcp login <name>` opens the browser. Inside a session, `/mcp` lists the servers and lets you sign in, reconnect, and turn them on and off.
+Servers are saved in `~/.pi/agent/mcp.json`, or in the project's `.pi/mcp.json` when you pass `-l` (read only after you trust the project). A project entry with just `enabled` or `exposure` overrides that global server for one repo without repeating its URL or credentials, and adding `"$schema": "https://pi.dev/schemas/mcp.schema.json"` gives you editor validation.
 
-By default, Pi doesn't list the MCP tools in the prompt. When you configure a server, it turns on a tool called **codemode**, where the model writes a short JavaScript script and calls tools as functions, like `tools.mcp__cloudflare_docs__search_cloudflare_documentation({ query: '...' })`. Only what the script outputs goes back to the model. A script can run several searches in parallel and filter the results, so a big JSON response never fills the context.
+For a local server, put its command after `--`, like `pi mcp add filesystem -- npx -y @modelcontextprotocol/server-filesystem .`. For one that needs a login, like Sentry's, `pi mcp login <name>` opens the browser, and inside a session `/mcp` lists servers so you can sign in, reconnect, and toggle them.
 
-If you want the model to see a server's tools directly, add it with `--exposure direct`. With `--exposure deferred`, the model loads a tool only when it finds it with a `tool_search` tool.
+Pi also speaks the stateless `2026-07-28` MCP revision automatically with servers that reject `initialize`, or whenever you set `"protocol": "2026-07-28"`.
 
-The scripts run in a QuickJS sandbox with no file system, network or Node APIs. They reach the outside world only through Pi's tools, and those tools still run with your permissions. A script that calls `tools.bash()` runs the command like any other bash call.
+By default, Pi doesn't dump every MCP tool schema into the prompt. When you configure a server, it turns on **codemode**, where the model writes a short JavaScript script and calls tools as functions, like `tools.mcp__cloudflare_docs__search_cloudflare_documentation({ query: '...' })`.
+
+Only what the script outputs goes back to the model, so a script can run several searches in parallel and filter the results before they touch the context window.
+
+The `codemode` tool description stays short and identical across sessions, while the tools and MCP servers scripts can call appear one line per namespace in a `codemode` section of the system prompt (servers with `codemode` or `deferred` tools appear as connecting while starting up). Codemode scripts start without blocking on slow MCP servers: only tool calls or `api()` lookups that name a connecting server wait for it (up to a minute), and extensions can register late-arriving tools with `pi.registerPendingNamespace()`.
+
+Inside a script, the model calls `await api(...)` to fetch compact TypeScript signatures for a namespace, a tool in any spelling (`github`, `github.get_me`, `mcp__github__get_me`), or a search (`api({ query: 'latest release', namespace: 'github' })`) right before using it.
+
+Scripts also forgive minor case or punctuation mismatches when they point to a single tool (like `tools.Bash`), and `store(key, value)` / `load(key)` keeps small JSON state across codemode calls inside the session tree so each branch sees only its own values.
+
+If you want the model to see a server's tools directly, add it with `--exposure direct`. With `--exposure deferred`, the model loads a tool only when it finds it with `tool_search`.
+
+The scripts run in a QuickJS sandbox with no file system, network or Node APIs. They reach the outside world only through Pi's tools, which still run with your permissions, so `tools.bash()` runs commands like any other bash call. If parallel scripts or subagents hit the worker limit, extra calls queue instead of failing (`PI_CODEMODE_MAX_WORKERS` raises the limit).
 
 Codemode is useful without MCP too. To turn it on everywhere, add it to the default tools in `~/.pi/agent/settings.json`:
 
@@ -436,9 +479,11 @@ Codemode is useful without MCP too. To turn it on everywhere, add it to the defa
 }
 ```
 
-The `+` adds it next to `read`, `bash`, `edit` and `write` instead of replacing them. Scripts also get a `models` object that runs classifier models like [Jev](https://flaviocopes.com/jev/) and [image models](https://flaviocopes.com/image-generation/) with the logins you already have. Earendil's "You said no MCP!" post has an example that pulls the issues from Linear's MCP server and asks Jev how frustrated each commenter is.
+The `+` adds it next to `read`, `bash`, `edit` and `write` instead of replacing them. Scripts also get a `models` object that runs decision models like [Jev](https://flaviocopes.com/jev/), Cloudflare Clef, OpenAI GPT-6 Luna, GitHub Copilot, Radius, and local `llama.cpp` classifiers (including image input on supported models), plus [image generation](https://flaviocopes.com/image-generation/) on OpenRouter and Radius.
 
-If you'd rather not have any of this, `pi config` has a Built-in section where you turn off the MCP and codemode extensions.
+Every image returned through `image()` is also saved to a temp file and its path is printed in the result, so later turns can copy or move it. Earendil's "You said no MCP!" post has an example that pulls the issues from Linear's MCP server and asks Jev how frustrated each commenter is.
+
+If you don't want any of this, `pi config` has a Built-in section where you turn off the MCP and codemode extensions.
 
 ## Use Pi from scripts
 
@@ -459,6 +504,8 @@ git diff | pi -p "Write a commit message for this diff"
 ```bash
 pi --tools read,grep,find,ls -p "Review the code in src/"
 ```
+
+You can also tweak the default tools without retyping them using `+name` and `-name` (like `pi --tools +codemode,-write`), filter tools with `*` patterns (`--tools read,codemode,'mcp__radius__*'`), disable specific matches with `--exclude-tools`, or pass `--no-mcp` to skip MCP servers for one run.
 
 `--mode json` prints every event as one JSON object per line: the session, each turn, every streaming update, every tool call and its result. It's useful when another program needs to follow what the agent does, like a CI job that stores the tool calls.
 
@@ -517,7 +564,7 @@ For your own projects, with you watching, that's the same deal you get from most
 
 A remote machine is another option. I tried a few of those in [my exe.dev deep dive](https://flaviocopes.com/exe-dev/). Fun fact: exe.dev donated the pi.dev domain.
 
-Pi also contacts `pi.dev` at startup to check for a newer version and to refresh its list of models, and it sends an anonymous ping after installs and updates. `PI_OFFLINE=1` (or `--offline`) turns off all of that automatic network activity.
+Pi contacts `pi.dev` at startup to check for a newer version and to refresh its list of models. Install and update telemetry was removed completely in 1.7, and `PI_OFFLINE=1` (or `--offline`) turns off the remaining startup checks to `pi.dev`.
 
 ## How does Pi compare to other coding agents?
 
@@ -530,7 +577,7 @@ Claude Code and Codex come from model companies, so they're built around their o
 | | Pi | fx | Claude Code | Codex CLI | OpenCode |
 | --- | --- | --- | --- | --- | --- |
 | License | MIT | Apache-2.0 | Closed source | Apache-2.0 | MIT |
-| Models | 15+ providers, several subscriptions, local | Vercel AI Gateway, Codex or Grok plan, local preview | Claude | OpenAI | Many providers, local |
+| Models | 15+ providers, ChatGPT / Google AI Ultra / Copilot plans, local (`llama.cpp`, LM Studio, Ollama) | Vercel AI Gateway, Codex or Grok plan, local preview | Claude | OpenAI | Many providers, local |
 | MCP | Built in, codemode by default | Built in | Built in | Built in | Built in |
 | Subagents | Extension or package | Built in | Built in | Built in | Built in |
 | Permission prompts | Extension | Built in | Built in | Sandbox and approvals | Built in |
@@ -541,7 +588,9 @@ Cursor's agent is a different kind of tool. It lives in an editor first, the ter
 
 My advice is to pick Pi if you like tuning your tools and want every model provider in one place, including your ChatGPT plan and local models. Pick Claude Code or Codex if you want the most polished experience with one vendor's models and a sandbox you don't have to set up. Pick OpenCode if you want an open source agent with the features already included. If the choice is Codex, Claude Code, or Cursor, that's [its own comparison](https://flaviocopes.com/coding-tool-loyalty/). For OpenCode and Codex CLI on one bug fix, see [OpenCode vs Codex CLI on one bug fix](https://flaviocopes.com/opencode-claude-codex/).
 
-Pi also works well next to the others. It's a normal terminal program, so a terminal workspace like [Herdr](https://flaviocopes.com/herdr/) can run Pi, Claude Code and Codex in panes side by side. Herdr installs a small extension into `~/.pi/agent/extensions/` so it can show whether Pi is working or waiting for you.
+Pi also works well next to the others. It's a normal terminal program, so a terminal workspace like [Herdr](https://flaviocopes.com/herdr/) or [Rex](https://flaviocopes.com/rex/) can run Pi, Claude Code and Codex in panes together.
+
+Herdr uses a small extension in `~/.pi/agent/extensions/` to show whether Pi is working or waiting for you, while terminals that speak OSC 7501 and OSC 7577 like Rex get live status and session resume natively.
 
 ## How I use Pi
 
@@ -552,6 +601,8 @@ I logged in with my ChatGPT subscription and made GPT-5.5 the default, with the 
 The first thing I did was ask Pi about itself. I wanted to know why the `remotion-best-practices` and `wrangler` skills showed up in the header, and where they were stored. Then I used it to reorganize my skills. It copied a few of them into `~/.agents/skills` and replaced the old copies with symlinks, so each skill lives in one place.
 
 Then the sled game. I started an empty folder and asked for "a 3D game about running dogs on sleds in the snow". Pi set up Vite, TypeScript and Three.js, wrote the game with lane steering, obstacles, fish to collect and a score, and ran the build. I kept going from there, asking for the dogs to turn when they change lane and for an endless world to move around in. That's also the session where I learned that `/clone` doesn't bring your files back.
+
+If you want to take a generated scene into AR, here’s how I [exported Three.js scenes with Three-Live](https://flaviocopes.com/three-live-ai-generated-3d/).
 
 After that, Pi became my agent for small jobs:
 

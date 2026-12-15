@@ -1,5 +1,5 @@
 来源：https://github.com/earendil-works/pi/blob/main/README.md
-取文：2026-12-01，经 GitHub API 下载
+取文：2026-12-15，经 GitHub API 下载
 
 <p align="center">
   <a href="https://pi.dev">
@@ -201,6 +201,10 @@ I regularly publish my own `pi-mono` work sessions here:
 ## License
 
 MIT
+
+### Forks and the Google AI Ultra plan sign-in
+
+pi's Google AI Ultra plan sign-in uses a Google OAuth client that Google approved for pi only (`PI_GOOGLE_AI_ULTRA_CLIENT` in [`packages/coding-agent/src/core/client-identity.ts`](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/src/core/client-identity.ts)). Forks and other apps built on pi's packages must register their own Google OAuth client and replace pi's. `@earendil-works/pi-ai` ships no client; see "OAuth Providers" in [`packages/ai/README.md`](https://github.com/earendil-works/pi/blob/main/packages/ai/README.md#oauth-providers).
 
 <p align="center">
   <a href="https://pi.dev">pi.dev</a> domain graciously donated by
