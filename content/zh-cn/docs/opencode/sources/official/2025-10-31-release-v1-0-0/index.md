@@ -9,7 +9,7 @@ author: "OpenCode 团队"
 publisher: "OpenCode（Anomaly）"
 language: en
 fidelity: 全文
-translation: 待翻译
+translation: 已翻译
 collectedAt: 2026-12-14
 tags: [发布, 产品形态]
 products: [opencode]
@@ -24,3 +24,67 @@ products: [opencode]
 **保留理由**：提供 TUI 重写的技术栈选择、升级与降级版本号，以及键位重命名和删除的具体清单，可作为版本时间线与界面架构变化的对照点。
 
 ---
+
+OpenCode 1.0 是对 TUI 的完全重写。
+
+我们从存在性能和能力问题的、基于 go+bubbletea 的 TUI，迁移到了用 zig+solidjs 编写的自研框架（OpenTUI）。
+
+新 TUI 的工作方式与旧版相同，因为它连接到同一个 opencode server。
+
+---
+
+## 升级
+
+如果你当前使用的是以前的版本，你不应被自动升级到 1.0。不过某些较旧的 OpenCode 版本总是会获取最新版。
+
+要手动升级，请运行
+```bash
+$ opencode upgrade 1.0.0
+```
+
+要降级回 0.x，请运行
+```bash
+$ opencode upgrade 0.15.31
+```
+
+---
+
+## UX 变更
+
+会话历史更加紧凑，仅完整显示 edit 和 bash 工具的细节。
+
+我们新增了一个几乎承载所有操作的命令栏。在任何上下文中按 ctrl+p 即可调出，查看你可以做的所有事情。
+
+新增了会话侧栏（可切换），包含有用信息。
+
+我们移除了一些我们不确定是否真有人使用的功能。如果缺少了重要功能，请提交 issue，我们会很快加回来。
+
+---
+
+## 破坏性变更
+
+### 主题
+
+`system` 主题尚未移植，自定义主题也还未加载，但这两项都会在本周修复。
+
+### 重命名的键位
+
+- messages_revert -> messages_undo
+- switch_agent -> agent_cycle
+- switch_agent_reverse -> agent_cycle_reverse
+- switch_mode -> agent_cycle
+- switch_mode_reverse -> agent_cycle_reverse
+
+### 移除的键位
+
+- messages_layout_toggle
+- messages_next
+- messages_previous
+- file_diff_toggle
+- file_search
+- file_close
+- file_list
+- app_help
+- project_init
+- tool_details
+- thinking_blocks
