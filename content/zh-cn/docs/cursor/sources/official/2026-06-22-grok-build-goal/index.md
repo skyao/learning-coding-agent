@@ -9,7 +9,7 @@ author: "未署名"
 publisher: "Grok（SpaceXSI）"
 language: en
 fidelity: 转载全文
-translation: 待翻译
+translation: 已翻译
 collectedAt: 2026-12-15
 tags: [功能更新, Agent 循环]
 products: [cursor]
@@ -25,3 +25,34 @@ dateNote: "原站直接下载返回 403，使用 Wayback 快照（2026-12-09 21:
 **保留理由**：说明 `/goal` 的自主执行流程、进度清单、监控与暂停等控制命令。
 
 ---
+
+今天，我们在 Grok Build 中推出 `/goal`。这个新模式带来长时间运行的自主执行，帮助你将较大的实现任务交给智能体。
+
+现已在 Grok Build 中可用。用一条命令安装并登录你的账户：
+
+大多数编码会话都需要来回执行和验证。使用 `/goal`，智能体会持续工作，直到任务完成并验证，无论这意味着审查代码、检查网页还是执行脚本。
+
+## [一行设定目标](#set-a-goal-in-one-line)
+
+给 `/goal` 一个目标，Grok Build 就会接手：
+
+```
+/goal Migrate the auth module to the new API
+```
+
+它会规划方法、把工作拆成进度清单，并开始执行。你可以在它工作时继续与智能体分享额外指令。
+
+这个新模式提供额外命令来监控和引导长时间运行的任务：
+
+```
+/goal status     # see the live progress panel
+/goal pause      # stop work, keep the goal
+/goal resume     # pick back up
+/goal clear      # drop the goal entirely
+```
+
+当目标完成时，面板会切换为 **Complete**，每个清单项都已勾选。
+
+## [开始使用](#getting-started)
+
+使用上面的命令安装 Grok Build，然后调用 `/goal` 交出你的第一个长时间运行的任务。

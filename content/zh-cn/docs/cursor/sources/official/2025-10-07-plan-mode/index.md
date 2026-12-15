@@ -8,7 +8,7 @@ author: "Jai Smith"
 publisher: "Cursor"
 language: en
 fidelity: 全文
-translation: 待翻译
+translation: 已翻译
 collectedAt: 2026-12-15
 tags: [发布, 功能更新, Agent 循环]
 products: [cursor]
@@ -23,3 +23,28 @@ products: [cursor]
 **保留理由**：说明了 Plan Mode 的工作流程、生成计划的形式和启动方式。
 
 ---
+
+推出 Plan Mode
+
+Jai Smith
+
+![Cursor 中的 Plan Mode](images/img-01-772e88.png)
+
+Cursor 现在可以创建计划、研究你的代码库，并运行耗时更长的 agent。
+
+Plan Mode（计划模式）为模型提供了创建和更新计划的新工具，以及一个可原地修改计划的交互式编辑器。Cursor 现在的许多新功能都从 Agent 编写计划开始。我们看到这显著改进了生成的代码。
+
+当你提示 Agent 创建计划时，Cursor 会研究你的代码库以找到相关文件、查阅文档并提出澄清问题。当你对计划满意时，它会创建一个包含文件路径和代码引用的 Markdown 文件。你可以直接编辑该计划，包括添加或删除待办项。
+
+[视频：演示（Mux 播放 ID pKHdZecYt5Cu4Y1IFvolb6nTBC7UZM02SPwrLB55YiWQ）](https://stream.mux.com/pKHdZecYt5Cu4Y1IFvolb6nTBC7UZM02SPwrLB55YiWQ.m3u8)
+
+### 如何使用 Plan Mode
+
+- 在 agent 输入框中按 Shift + Tab 开始规划。
+- 回答关于需求的澄清问题，以获得最佳输出质量。
+- 审查或编辑详细的计划，准备好后直接基于计划进行构建。
+- 可选地，将计划保存为仓库中的 Markdown 文件，以备将来参考。
+
+当你描述复杂任务时，Cursor 也会自动建议使用 plan mode。
+
+在我们的最新版本中试试 Plan Mode。

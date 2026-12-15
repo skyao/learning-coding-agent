@@ -8,7 +8,7 @@ author: "未署名"
 publisher: "Anthropic"
 language: en
 fidelity: 全文
-translation: 待翻译
+translation: 已翻译
 collectedAt: 2026-12-15
 tags: [功能更新, 产品形态]
 products: [claude-code]
@@ -24,3 +24,7 @@ dateNote: "date 取页面标注的发布日期。"
 **保留理由**：记录 computer use 在 Team 和 Enterprise 套餐上的适用范围与开启方式，补充了该能力的官方准入信息。
 
 ---
+
+在 Team 和 Enterprise 套餐上，你现在可以通过 [Claude Code 中的 computer use（计算机使用）](https://support.claude.com/en/articles/18483812)，指示 Claude 在你批准的桌面 app 中点击和输入。它可在 Mac 和 Windows 上 Claude Desktop 的 Code 标签页中使用，也可在 Mac 上从终端使用。
+
+Computer use 处于 beta 阶段，正逐步向符合条件的 Team 和 Enterprise 组织推出，且默认关闭。你组织的 Owners 和 Primary Owners 在 **Organization settings > Capabilities** 中将其开启。如果 computer use 已为你的组织开启，则 Claude Code 不需要再开启其他任何东西。

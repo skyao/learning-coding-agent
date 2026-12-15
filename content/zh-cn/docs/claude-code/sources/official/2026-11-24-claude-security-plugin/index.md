@@ -8,7 +8,7 @@ author: "未署名"
 publisher: "Anthropic"
 language: en
 fidelity: 全文
-translation: 待翻译
+translation: 已翻译
 collectedAt: 2026-12-15
 tags: [安全, 协作流程, 扩展机制]
 products: [claude-code]
@@ -24,3 +24,15 @@ dateNote: "date 取页面标注的发布日期。"
 **保留理由**：说明安全插件对 SARIF 结果分诊、攻击面分析和 PR 评审的用法及安全限制，补充了安全与协作流程的官方细节。
 
 ---
+
+Claude Code 的 [Claude Security 插件（Claude Security plugin）](https://claude.com/marketplace/plugins/claude-security)现在可以分诊你已有的一份结果列表。它从现有扫描器读取 SARIF 文件形式的结果，逐一检查，并按修复顺序返回其判定为有效的项。请检查它拒绝的项，并只使用来自你信任来源的列表。
+
+该插件现在会分析仓库的攻击面，还会在 GitHub Actions 中评审 pull request。pull request 评审通过插件自带的 GitHub Action 运行，需要 GitHub.com 上由 GitHub 托管的 Linux runner，以及 Claude API 访问权限或第三方提供商。它不能用 Claude 订阅登录。
+
+仅应在信任所有可推送者的仓库中使用 pull request 评审，因为 pull request 中的文本或代码可能引导扫描，让扫描运行该代码，并使用该 job 的凭据。在公共仓库中，其结果可能泄露一个真实存在的漏洞。
+
+默认情况下，GitHub Action 的 job 在来自 fork 的 pull request 上会失败。使用示例工作流时，Dependabot 的 pull request 会无扫描通过，来自你仓库分支的草稿 pull request 也是如此，直到它们被标记为 ready for review。建议的补丁或修复由你自行审查并应用。
+
+该插件运行于付费套餐、Claude API、Amazon Bedrock、Google Cloud 的 Agent Platform 或 Microsoft Foundry。在 Pro 上，使用前需先在 `/config` 中开启动态工作流（dynamic workflows）。
+
+要安装该插件，请按 [Claude Security 插件文档](https://code.claude.com/docs/en/claude-security)所示，在 Claude Code 中运行 `/plugin install claude-security@claude-plugins-official`。要进行 pull request 评审，请将该工作流文件添加到你的仓库。每次运行分诊或攻击面分析都计入你的用量，pull request 评审则计入拥有该 job 凭据的账户。

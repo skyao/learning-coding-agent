@@ -9,7 +9,7 @@ author: "未署名"
 publisher: "Grok（SpaceXSI）"
 language: en
 fidelity: 转载全文
-translation: 待翻译
+translation: 已翻译
 collectedAt: 2026-12-15
 tags: [发布, 产品形态, 多智能体]
 products: [cursor]
@@ -25,3 +25,29 @@ dateNote: "原站直接下载返回 403，使用 Wayback 快照（2026-12-09 21:
 **保留理由**：说明早期 beta 的开放范围、计划审查、并行子智能体与 worktree、无头模式及 ACP 支持。
 
 ---
+
+今天我们推出 Grok Build 的早期 beta，这是一个面向专业软件工程和复杂编码工作的强大新编程智能体（coding agent）。
+
+现已在所有 SuperGrok 和 X Premium Plus 订阅者中开放。使用一条命令安装 Grok Build，并用你的账户登录：
+
+## [制定计划、审查、批准](#plan-review-approve)
+
+对于复杂任务，在 plan mode 中启动 Grok Build。你可以在执行开始前批准计划、评论单个步骤或完全重写计划。计划获批后，每项更改都会以清晰的 diff 呈现。
+
+## [与你已有的工具配合使用](#works-with-what-you-already-use)
+
+你的 AGENTS.md、插件（plugins）、钩子（hooks）、技能（skills）和 MCP 服务器（MCP servers）都可开箱即用。在仓库中启动 Grok Build，它就会立即采用你的约定。
+
+## [并行工作的子智能体](#subagents-that-work-in-parallel)
+
+对于更大的任务，Grok Build 将工作委派给并行运行的专用子智能体（subagents）。Grok Build 还支持深度 worktree 集成，你可以让子智能体在各自的 worktree 中启动。
+
+## [为适配你的工作流而构建](#built-to-fit-your-workflow)
+
+无头模式（Headless mode，`-p`）让你可以轻松地在脚本和自动化中运行智能体。Grok Build 还提供完整的 ACP 支持，用于构建你自己的机器人和智能体编排应用。
+
+## [今天就试用](#try-it-today)
+
+这是一个早期 beta，你的反馈是让它变得更好的最快方式。在 Grok Build 中输入 `/feedback`，即可将 bug、请求和感想直接发送给团队。
+
+SuperGrok 和 X Premium Plus 订阅者可以使用上面的命令安装 Grok Build，并开始构建。如果你还没有 SuperGrok，请[在此升级](https://grok.com/supergrok?referrer=grok-build) — 我们很期待看到你创造的作品。
