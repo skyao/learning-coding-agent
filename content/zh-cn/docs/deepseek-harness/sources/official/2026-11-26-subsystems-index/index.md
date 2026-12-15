@@ -9,18 +9,18 @@ publisher: "DeepSeek"
 language: zh
 fidelity: 全文
 translation: 不需要
-collectedAt: 2026-12-01
+collectedAt: 2026-12-15
 tags: [Agent 循环, 扩展机制]
 products: [deepseek-harness]
-updatedAt: "提交 5cff6056ba（2026-11-26）"
-dateNote: "仓库文档不标发布日期，date 取该文件最后一次提交的日期。"
+updatedAt: "提交 c753c36ca1（2026-12-08）"
+dateNote: "仓库文档不标发布日期，date 取该文件最后一次提交的日期。2026-12-15 发现原文更新：environment 条目更名为 exec-host。"
 ---
 
 {{< source-info >}}
 
 **收录说明**：经 GitHub API 下载仓库 docs/subsystems/README.zh.md（中文版，文档站 reference/subsystems 页由此生成，只收中文版）。这是各子系统文档的索引页，各子系统的单篇文档另行收录。相对链接改为 GitHub 绝对地址；唯一的一级标题降为普通文本。
 
-**内容摘要**：这是 DeepSeek Harness 子系统文档的索引页，每个子系统一页，说明其职责、操作的数据结构及生成的 Cordis API 小节，与架构文档互补。表格列出 73 个子系统页面，覆盖 core、llm-streaming、session、tools、mcp、skills、compaction、subagent、agent-team、sandbox、approval、shell、ssh、plan、workflow、jobs、webhook、computer-use、browser-use、web-client、telemetry 等。页末说明类型声明与源码等价，并由 `pnpm run verify-type-equiv` 检查漂移。
+**内容摘要**：这是 DeepSeek Harness 子系统文档的索引页，每个子系统一页，说明其职责、操作的数据结构及生成的 Cordis API 小节，与架构文档互补。表格列出 73 个子系统页面，覆盖 core、llm-streaming、session、tools、mcp、skills、compaction、subagent、agent-team、sandbox、approval、shell、ssh、plan、workflow、jobs、webhook、computer-use、browser-use、web-client、telemetry 等；其中 environment 条目已更名为 exec-host。页末说明类型声明与源码等价，并由 `pnpm run verify-type-equiv` 检查漂移。
 
 **保留理由**：给出官方子系统清单的全貌（含实验性项如 worktrees、forge、voice-input 及 claude-code-mods 桥接），其他同批资料只涉及其中个别部分。
 
@@ -49,7 +49,7 @@ dateNote: "仓库文档不标发布日期，date 取该文件最后一次提交�
 | [session.md](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/session.zh.md) | 完整的 `SessionEventMap` 变体目录、`TurnEndReason`、`deriveMessages()`、执行封闭与独立事件 |
 | [working-directory.md](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/working-directory.zh.md) | Session 执行目录、持久化变更、恢复与用户上下文 |
 | [worktrees.md](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/worktrees.zh.md) | 现有权限下的实验性 Git 分支与检出目录创建 |
-| [environment.md](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/environment.zh.md) | 在另一台机器上的守护进程中运行的工具函数，支持调用 host 端处理函数 |
+| [exec-host.md](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/exec-host.zh.md) | 在另一台机器上的守护进程中运行的工具函数，支持调用 host 端处理函数 |
 | [forge.md](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/forge.zh.md) | 实验性代码托管变更请求：提供方契约、共享状态轮询与 Session 绑定 |
 | [persistence.md](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/persistence.zh.md) | 持久性 seam：`SessionPersistence`、JSONL 提供方、`session/flush`、崩溃恢复、`SessionHeader` |
 | [settings.md](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/settings.zh.md) | 用户设置 seam：`SettingsNamespace` 注册、分层解析（默认值 → 组合 `base` → 用户文档）、owner scope、热提交 |

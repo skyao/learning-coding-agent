@@ -9,10 +9,10 @@ publisher: "DeepSeek"
 language: zh
 fidelity: 全文
 translation: 不需要
-collectedAt: 2026-12-01
+collectedAt: 2026-12-15
 tags: [多智能体]
 products: [deepseek-harness]
-updatedAt: "提交 74cf97c265（2026-11-26）"
+updatedAt: "提交 c98fcba5fb（2026-12-13）"
 dateNote: "仓库子系统文档不标发布日期，date 取该文件最后一次提交的日期。"
 ---
 
@@ -30,7 +30,7 @@ Agent Teams
 
 [English](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/agent-team.md) | 中文
 
-共享任务板、模型工具和 host 适配器共享的类型。[任务板等待决策](https://github.com/deepseek-ai/deepseek-harness/blob/master/.agents/notes/implemented/architecture/2026-10-19-team-task-board-inbox.zh.md)负责协调语义；本页记录 [`packages/team/agent-team/src/types.ts`](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/team/agent-team/src/types.ts) 中的持久化和客户端可见形式。
+共享任务板、模型工具和 host 适配器共享的类型。[包 README](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/team/agent-team/README.zh.md)负责协调语义；本页记录 [`packages/team/agent-team/src/types.ts`](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/team/agent-team/src/types.ts) 中的持久化和客户端可见形式。
 
 ## 身份与历史名册
 

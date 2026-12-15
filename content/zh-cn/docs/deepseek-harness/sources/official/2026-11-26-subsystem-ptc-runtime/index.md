@@ -9,18 +9,18 @@ publisher: "DeepSeek"
 language: zh
 fidelity: 全文
 translation: 不需要
-collectedAt: 2026-12-01
+collectedAt: 2026-12-15
 tags: [Agent 循环, 运行环境]
 products: [deepseek-harness]
-updatedAt: "提交 74cf97c265（2026-11-26）"
-dateNote: "仓库子系统文档不标发布日期，date 取该文件最后一次提交的日期。"
+updatedAt: "提交 c98fcba5fb（2026-12-13）"
+dateNote: "仓库子系统文档不标发布日期，date 取该文件最后一次提交的日期。2026-12-15 发现原文更新：绑定函数接收 `AbortSignal`；新增 `ptc-runtime/state-lost` 事件。"
 ---
 
 {{< source-info >}}
 
 **收录说明**：经 GitHub API 下载仓库 docs/subsystems/ptc-runtime.zh.md（中文版，与英文版 ptc-runtime.md 成对维护，只收中文版）；文档站 reference/subsystems/ptc-runtime 页由此生成。删去文件开头说明生成与维护方式的 HTML 注释；相对链接改为 GitHub 绝对地址；唯一的一级标题降为普通文本。
 
-**内容摘要**：PTC 运行时通过 `dsh-ptc-runtime` 提供 `ctx.ptcRuntime`，针对 Host 绑定运行一个程序，报告输出、失败与适用的沙箱事实；它是可选能力，不属于智能体循环主干。`PtcRunRequest` 含程序、绑定、取消和可选执行选择，`resolve` 校验选择并应用默认值，`run` 接收 `PtcRunSpec`；timeout 省略用默认值，`null` 表示不设经过时间截止。`programFormat` 区分异步函数体、REPL、scoped REPL 与脚本。每个 `PtcBindingNamespace` 成为异步函数全局对象，PTC 传入 `tools`，参数与返回值须为无损 JSON。输出按发出顺序保存文本与图片，失败分八类（`exception`、`timeout`、`abort`、`worker-exit`、`invalid-output`、`output-limit`、`protocol`、`sandbox-unavailable`），作为正交结果独立报告。
+**内容摘要**：PTC 运行时通过 `dsh-ptc-runtime` 提供 `ctx.ptcRuntime`，针对 Host 绑定运行一个程序，报告输出、失败与适用的沙箱事实；它是可选能力，不属于智能体循环主干。`PtcRunRequest` 含程序、绑定、取消和可选执行选择，`resolve` 校验选择并应用默认值，`run` 接收 `PtcRunSpec`；timeout 省略用默认值，`null` 表示不设经过时间截止。`programFormat` 区分异步函数体、REPL、scoped REPL 与脚本。每个 `PtcBindingNamespace` 成为异步函数全局对象，PTC 传入 `tools`，参数与返回值须为无损 JSON。输出按发出顺序保存文本与图片，失败分八类（`exception`、`timeout`、`abort`、`worker-exit`、`invalid-output`、`output-limit`、`protocol`、`sandbox-unavailable`），作为正交结果独立报告。运行时可向绑定函数传入在评估结束或中断（如超时或释放）时立即中止的 `AbortSignal`；`ptc-runtime/state-lost` 事件在一个此前可用的保留环境永久关闭时对每个环境发出一次。
 
 **保留理由**：提供程序化工具调用（PTC）执行层的请求、绑定、输出与失败分类契约；已收资料中没有该运行时的接口说明。
 
@@ -30,7 +30,7 @@ PTC 运行时
 
 [English](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/ptc-runtime.md) | 中文
 
-PTC 执行[能力 seam](https://github.com/deepseek-ai/deepseek-harness/blob/master/.agents/notes/implemented/architecture/2026-06-13-capability-seams.zh.md)通过 [dsh-ptc-runtime](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/ptc-runtime/ptc-runtime) 提供 `ctx.ptcRuntime`。它针对 Host 绑定运行一个程序，报告输出、失败与适用的沙箱事实。PTC 执行是可选能力，不属于[智能体循环主干](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/core.zh.md)。[PTC 基础](https://github.com/deepseek-ai/deepseek-harness/blob/master/.agents/notes/implemented/feature/2026-06-15-ptc.zh.md)负责注册表呈现，[类型化返回约定](https://github.com/deepseek-ai/deepseek-harness/blob/master/.agents/notes/implemented/feature/2026-07-20-ptc-typed-tool-returns.zh.md)负责绑定值，[沙箱 Node 决策](https://github.com/deepseek-ai/deepseek-harness/blob/master/.agents/notes/implemented/architecture/2026-09-11-sandboxed-node-ptc-runtime.zh.md)负责已发布的执行提供方。
+PTC 执行[能力 seam](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/glossary.zh.md#capability-seam)通过 [dsh-ptc-runtime](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/ptc-runtime/ptc-runtime) 提供 `ctx.ptcRuntime`。它针对 Host 绑定运行一个程序，报告输出、失败与适用的沙箱事实。PTC 执行是可选能力，不属于[智能体循环主干](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/core.zh.md)。[PTC 工具注册表](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/tool-registry-ptc/README.zh.md)负责注册表呈现，[tools 包](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/tools/README.zh.md)负责规范工具返回值，[Node 提供方](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/ptc-runtime/ptc-runtime-node/README.zh.md)负责已发布的执行提供方。
 
 源码：[`packages/ptc-runtime/ptc-runtime/src/types.ts`](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/ptc-runtime/ptc-runtime/src/types.ts)
 
@@ -204,9 +204,12 @@ type PtcJsonValue = null | boolean | number | string | PtcJsonValue[] | { [key: 
  * inspected directly. A runtime rejects a lossy or non-cloneable value with a
  * descriptive error rather than corrupting the run. No seam-level byte cap
  * applies to a binding resolution. A rejection of this function surfaces inside
- * the program as a rejection of the corresponding call.
+ * the program as a rejection of the corresponding call. The runtime passes an
+ * `AbortSignal` that aborts as soon as the evaluation ends or is interrupted
+ * (such as on timeout or disposal), before graceful revocation or cleanup
+ * settles.
  */
-type PtcBindingFunction = (args: unknown) => Promise<PtcJsonValue>
+type PtcBindingFunction = (args: unknown, signal?: AbortSignal) => Promise<PtcJsonValue>
 ```
 
 `@deepseek-ai/dsh-ptc-runtime` 导出的 `PtcInspectableValue` 通过 `new PtcInspectableValue(value, text)`，为无损 JSON 对象或数组关联宿主提供的文本。提供方向程序交付数据本身，不暴露描述符，也不添加程序可见属性。只有直接 `inspect` 原结果，且其数据仍与初始快照一致时，才使用附带文本；空文本不产生输出。拷贝、字段选择、修改后的结果和嵌套值使用普通格式。该关联由 Node 进程拥有，不序列化到 Session 日志，复制程序值也不会传递该关联。参见 [`src/inspectable-value.ts`](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/ptc-runtime/ptc-runtime/src/inspectable-value.ts)。
@@ -336,6 +339,27 @@ abstract resolve(request: PtcRunRequest): PtcRunSpec
  * @returns Captured output and the execution outcome.
  */
 abstract run(spec: PtcRunSpec): Promise<PtcRunResult>
+```
+
+Source: [`packages/ptc-runtime/ptc-runtime/src/index.ts`](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/ptc-runtime/ptc-runtime/src/index.ts)
+
+<a id="ptc-runtime-events"></a>
+
+### `ptc-runtime/*` events
+
+<a id="ptc-runtimestate-lost--emit"></a>
+
+#### `ptc-runtime/state-lost` — emit
+
+A previously usable retained environment is permanently closed to further runs. Emitted once per environment.
+
+```ts cordis-catalog
+/**
+ * A previously usable retained environment is permanently closed to further runs. Emitted once per environment.
+ * @mode emit
+ * @param loss - Provider instance and the exact state owner of the closed environment.
+ */
+'ptc-runtime/state-lost'(loss: { runtime: PtcRuntime; owner: object }): void
 ```
 
 Source: [`packages/ptc-runtime/ptc-runtime/src/index.ts`](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/ptc-runtime/ptc-runtime/src/index.ts)

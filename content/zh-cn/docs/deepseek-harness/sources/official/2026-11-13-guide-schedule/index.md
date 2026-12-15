@@ -9,18 +9,18 @@ publisher: "DeepSeek"
 language: zh
 fidelity: 全文
 translation: 不需要
-collectedAt: 2026-12-01
+collectedAt: 2026-12-15
 tags: [产品形态]
 products: [deepseek-harness]
-updatedAt: "提交 ae4b016740（2026-11-13）"
-dateNote: "仓库用户指南不标发布日期，date 取该文件最后一次提交的日期。"
+updatedAt: "提交 38bdf3840c（2026-12-01）"
+dateNote: "仓库用户指南不标发布日期，date 取该文件最后一次提交的日期。2026-12-15 发现原文更新：补充 `chat` preset 也不提供提醒工具。"
 ---
 
 {{< source-info >}}
 
 **收录说明**：经 GitHub API 下载仓库 docs/user/guide/schedule.zh.md（中文版，与英文版 schedule.md 成对维护，只收中文版）；文档站 guide/schedule 页由此生成。相对链接改为 GitHub 绝对地址；唯一的一级标题降为普通文本。
 
-**内容摘要**：可在对话中请模型创建、列出、查看、修改、暂停、恢复或删除提醒；每条提醒按规则重复，把指令投递到现有对话、新对话，或每个时点各开一个新对话。`standard`、`cordis`、`ptc` preset 提供 `schedule_create`、`schedule_list`、`schedule_view`、`schedule_edit` 四个工具，`minimal` preset 不提供；被委派的 subagent 调用这些工具会被拒绝。自动化任务页面可手动创建、修改、「立即执行」、暂停、恢复和删除任务，并查看最新 20 条运行记录。提醒在 Session 未打开时仍保存，宿主重启后补投逾期的一次性提醒和每条重复任务最近错过的一次；记录按 `deliveryHistoryDays` 和 `deliveryHistoryRecords` 裁剪。
+**内容摘要**：可在对话中请模型创建、列出、查看、修改、暂停、恢复或删除提醒；每条提醒按规则重复，把指令投递到现有对话、新对话，或每个时点各开一个新对话。`standard`、`cordis`、`ptc` preset 提供 `schedule_create`、`schedule_list`、`schedule_view`、`schedule_edit` 四个工具，`minimal` 与 `chat` preset 均不提供；被委派的 subagent 调用这些工具会被拒绝。自动化任务页面可手动创建、修改、「立即执行」、暂停、恢复和删除任务，并查看最新 20 条运行记录。提醒在 Session 未打开时仍保存，宿主重启后补投逾期的一次性提醒和每条重复任务最近错过的一次；记录按 `deliveryHistoryDays` 和 `deliveryHistoryRecords` 裁剪。
 
 **保留理由**：说明宿主定时提醒的工具、投递语义、自动化任务页面和历史记录保留规则；已收资料中没有 Schedule 的用户指南。
 
@@ -47,7 +47,7 @@ Schedule 提醒
 
 发布的 Web profile 自带宿主 Schedule 服务与自动化任务页面。在请求模型创建提醒前，先配置模型 provider。
 
-`standard`、`cordis` 和 `ptc` preset 声明四个提醒工具与把当前时间和浏览器时区交给模型的时钟上下文，因此这些 preset 提供 `schedule_create`、`schedule_list`、`schedule_view` 和 `schedule_edit`；`minimal` preset 两者都不声明。被委派的 subagent 能看到这四个工具，但每个工具都会拒绝来自被委派 subagent 的调用，因此 subagent 无法读取或修改提醒。
+`standard`、`cordis` 和 `ptc` preset 声明四个提醒工具与把当前时间和浏览器时区交给模型的时钟上下文，因此这些 preset 提供 `schedule_create`、`schedule_list`、`schedule_view` 和 `schedule_edit`；`minimal` 与 `chat` preset 两者都不声明。被委派的 subagent 能看到这四个工具，但每个工具都会拒绝来自被委派 subagent 的调用，因此 subagent 无法读取或修改提醒。
 
 向模型提出创建、列出、查看、修改、暂停、恢复或删除提醒的请求。模型用 `schedule_create` 创建提醒，用 `schedule_list` 列出所有对话的提醒，用 `schedule_view` 读取一条提醒，用 `schedule_edit` 修改、暂停、恢复或删除一条提醒；修改保留提醒 id 与已保存的投递记录。模型创建的提醒有名称、指令、UTC 或某个 IANA 时区下的开始时间，以及一条 RFC 5545 重复规则，例如每个工作日 09:00 或仅一次。它投递到当前对话、首次投递时创建的一个新对话，或在每次投递时投递到一个新对话；新对话使用当前对话的工作目录与 preset。同一提醒的每次投递都在上一次投递的计划时间或上一次“立即执行”之后至少一分钟；每次投递都打开新对话的提醒改为等待宿主的最小运行间隔，默认为一分钟。延迟的投递（例如宿主重启之后）不会推迟下一次投递。
 

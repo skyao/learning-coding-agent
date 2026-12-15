@@ -9,18 +9,18 @@ publisher: "DeepSeek"
 language: zh
 fidelity: 全文
 translation: 不需要
-collectedAt: 2026-12-01
+collectedAt: 2026-12-15
 tags: [扩展机制]
 products: [deepseek-harness]
-updatedAt: "提交 720075b06e（2026-11-25）"
-dateNote: "仓库子系统文档不标发布日期，date 取该文件最后一次提交的日期。"
+updatedAt: "提交 093b701ed1（2026-12-12）"
+dateNote: "仓库子系统文档不标发布日期，date 取该文件最后一次提交的日期。2026-12-15 发现原文更新：补充 `cua-mcp` profile 不挂载 MCP 消费方。"
 ---
 
 {{< source-info >}}
 
 **收录说明**：经 GitHub API 下载仓库 docs/subsystems/mcp.zh.md（中文版，与英文版 mcp.md 成对维护，只收中文版）；文档站未见对应页面。删去文件开头说明生成与维护方式的 HTML 注释；相对链接改为 GitHub 绝对地址；唯一的一级标题降为普通文本。
 
-**内容摘要**：MCP 让模型使用外部服务器的工具，每个已配置服务器提供普通 Harness 工具，支持取消、权限检查、结果记录和受支持的图像输出。服务器通过在目标 Cordis 作用域配置 `@deepseek-ai/dsh-mcp-client` 条目接入，调用方作用域内没有已配置服务器时，native 与 PTC 模式都不获得 MCP 提示词文本或工具。支持 stdio 和 Streamable HTTP；`isError` 结果与请求失败抛出 `McpToolError`，code 含 `MCP_TOOL_ERROR`、`MCP_CONNECTION_CLOSED`、`MCP_TIMEOUT`。共享资源工具要求显式指定服务器名，服务器指令作为带归属的章节进入系统提示词，大小受 `maxInstructionBytes` 限制。Web 与 Desktop profile 另挂载 MCP 服务器管理器（`ctx.mcpManager`）；不支持提示词模板、人工输入征询、基于任务的执行和资源订阅。
+**内容摘要**：MCP 让模型使用外部服务器的工具，每个已配置服务器提供普通 Harness 工具，支持取消、权限检查、结果记录和受支持的图像输出。服务器通过在目标 Cordis 作用域配置 `@deepseek-ai/dsh-mcp-client` 条目接入，调用方作用域内没有已配置服务器时，native 与 PTC 模式都不获得 MCP 提示词文本或工具。支持 stdio 和 Streamable HTTP；`isError` 结果与请求失败抛出 `McpToolError`，code 含 `MCP_TOOL_ERROR`、`MCP_CONNECTION_CLOSED`、`MCP_TIMEOUT`。共享资源工具要求显式指定服务器名，服务器指令作为带归属的章节进入系统提示词，大小受 `maxInstructionBytes` 限制。只有运行模型回合的随附 profile 才挂载 MCP 消费方与资源服务；`cua-mcp` profile 向其他 harness 提供 MCP，不运行模型回合，因此不挂载 MCP 消费方。Web 与 Desktop profile 另挂载 MCP 服务器管理器（`ctx.mcpManager`）；不支持提示词模板、人工输入征询、基于任务的执行和资源订阅。
 
 **保留理由**：提供 MCP 在 dsh 中的作用域、资源工具、指令注入和不支持项的完整说明；已收的第三方记忆服务器指南只讲产品配置，没有这些。
 
@@ -49,7 +49,7 @@ MCP
 <a id="configuration"></a>
 ## 配置
 
-MCP 服务器需要主动配置。在目标 Cordis 作用域中，为每台服务器配置一个 `@deepseek-ai/dsh-mcp-client` 条目。每个随附 profile 都提供[工具注册表](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/tools.zh.md)，并统一挂载共享资源服务一次；用户只需配置客户端条目。调用方没有可见的已配置服务器时，在 native 或 PTC 模式下都不会获得 MCP 提示词文本或工具。
+MCP 服务器需要主动配置。在目标 Cordis 作用域中，为每台服务器配置一个 `@deepseek-ai/dsh-mcp-client` 条目。每个运行模型回合的随附 profile 都提供[工具注册表](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/tools.zh.md)，并统一挂载共享资源服务一次；用户只需配置客户端条目。`cua-mcp` profile 向其他 harness 提供 MCP，不运行模型回合，因此不挂载 MCP 消费方。调用方没有可见的已配置服务器时，在 native 或 PTC 模式下都不会获得 MCP 提示词文本或工具。
 
 Web 与 Desktop profile 还统一挂载一次 [MCP 服务器管理器](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/mcp/mcp-manager/README.zh.md)。它运行通过 Settings 配置的服务器、组合中以 `@deepseek-ai/dsh-mcp-manager/server` 独立成行声明的服务器，以及已安装插件在自身生命周期内注册的服务器，并向 Remote 客户端提供它们的状态、重启与探测操作。注册 OAuth 服务器的插件通过 [`dsh-mcp-account`](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/mcp/mcp-account/README.zh.md) 的 `ctx.mcpAccounts` 注册账号，使其显示在**插件**页面上。
 
@@ -57,7 +57,7 @@ Web 与 Desktop profile 还统一挂载一次 [MCP 服务器管理器](https://g
 |---|---|
 | 服务器身份、本地进程或 HTTP 端点、凭据和进程环境 | [客户端配置](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/mcp/mcp-client/README.zh.md#use-this-package) |
 | 工具与资源请求超时、启动失败策略和重连 | [客户端配置](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/mcp/mcp-client/README.zh.md#use-this-package) |
-| 资源发现与读取 | 随附 profile 已包含 [MCP 资源服务](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/mcp/mcp-resources/README.zh.md#use-this-package)；该服务没有配置字段 |
+| 资源发现与读取 | 运行模型回合的随附 profile 已包含 [MCP 资源服务](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/mcp/mcp-resources/README.zh.md#use-this-package)；该服务没有配置字段 |
 | 服务器指令大小限制 | 客户端 `maxInstructionBytes`；组合提供[系统提示词装配](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/system-prompt.zh.md) |
 | 权限决策和受支持的图像输出 | [工具执行](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/tools.zh.md)和[附件](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/attachment.zh.md) |
 
@@ -143,7 +143,7 @@ interface McpResourceProvider {
 - [资源可见性参考](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/mcp/mcp-resources/README.zh.md) — profile 统一挂载及由已配置服务器决定的可见性。
 - [第三方记忆服务器](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/mcp-memory.zh.md) — 产品配置指南。
 - [协议协商参考](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/mcp/mcp-client/README.zh.md) — SDK 职责与兼容性决策。
-- [Computer Use MCP 服务器](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/experimental/cua-mcp/README.zh.md) — DSH 作为 MCP stdio 服务器向其他 harness 提供 Computer Use 程序。
+- [Computer Use MCP 服务器](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/computer-use/cua-mcp/README.zh.md) — DSH 作为 MCP stdio 服务器向其他 harness 提供 Computer Use 程序。
 
 <a id="cordis-surface"></a>
 
