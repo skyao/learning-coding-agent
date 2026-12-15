@@ -13,7 +13,7 @@ description: 收集 OpenAI Codex（OpenAI）的资料时使用：OpenAI Codex �
 | --- | --- |
 | 优先级 | P0（见 `skills/collect-sources/references/tracking.md`） |
 | 产品目录 | `content/zh-cn/docs/codex/`（2026-12-01 建立） |
-| 最后收集日期 | 2026-12-15（第一批至第四批，见下面「收集进度」） |
+| 最后收集日期 | 2026-12-15（第一批至第五批，见下面「收集进度」） |
 
 ## 背景
 
@@ -55,10 +55,9 @@ description: 收集 OpenAI Codex（OpenAI）的资料时使用：OpenAI Codex �
 
 以后待收：
 
-1. 文档剩余页（2026-12-15 第四批评估后）：model-selection（与已收 `models` 重叠、偏 ChatGPT 通用模型选择）、configuration（导航目录页）、auth、cli-customization、glossary、windows/wsl、integrated-terminal（账号、界面、术语和安装运维细节，边缘资料）、cloud/internet-access 与 environments/cloud-environment（Legacy 页面，已有新版 `cloud-environments`）、developer-commands（Markdown 里交互式 `<ConfigTable>` 只有组件占位、没有表数据，需从 HTML 提取后再评估）、custom-prompts（已废弃）、app（主要是 ChatGPT 桌面应用，按收录范围只收 Codex 形态变化）。`learn.chatgpt.com/guides/` 下的 prompting-gpt-6-2-astra 与 build-ai-native-engineering-team 已收。
-2. 模型的系统卡与附录：GPT-5.2-Codex 系统卡（`cdn.openai.com/pdf/...oai_5_2_Codex.pdf`、`deploymentsafety.openai.com/gpt-5-2-codex`，旧笔记引用过）等，按模型原则评估。
-3. 发布 Codex CLI 的 2025-04 o3/o4-mini 公告：只顺带提到 CLI，按模型原则不收；需要 CLI 最初发布的时间线证据时再找一手材料。
-4. 第二批没取到的（见下一节）。openai.com 的 `learn-teach-chatgpt-work-codex` 地址连接失败且不在当前 sitemap 中，暂未取得。
+1. 文档剩余页（2026-12-15 第五批评估后）：model-selection（与已收 `models` 重叠、偏 ChatGPT 通用模型选择）、configuration（导航目录页）、auth、cli-customization、glossary、windows/wsl、integrated-terminal（账号、界面、术语和安装运维细节，边缘资料）、cloud/internet-access 与 environments/cloud-environment（Legacy 页面，已有新版 `cloud-environments`）、custom-prompts（已废弃）、app（主要是 ChatGPT 桌面应用，按收录范围只收 Codex 形态变化）。developer-commands 已在第五批从 HTML 提取收录。`learn.chatgpt.com/guides/` 下的 prompting-gpt-6-2-astra 与 build-ai-native-engineering-team 已收。
+2. 发布 Codex CLI 的 2025-04 o3/o4-mini 公告：只顺带提到 CLI，按模型原则不收；需要 CLI 最初发布的时间线证据时再找一手材料。
+3. 第二批没取到的（见下一节）。openai.com 的 `learn-teach-chatgpt-work-codex` 地址连接失败且不在当前 sitemap 中，暂未取得。
 第二批（2026-12-04，媒体、社区与 industry）收 20 篇（含 Wayback 补收 4 篇），全部待翻译：
 
 - 媒体 2 篇：Unite.AI 评测（2026-11-13，GPT-6 时期、ChatGPT 桌面应用里的三项实测）、BleepingComputer 沙箱逃逸报道（2026-09-20，含 OpenAI 回应）。
@@ -81,6 +80,15 @@ description: 收集 OpenAI Codex（OpenAI）的资料时使用：OpenAI Codex �
 - 更新 10 篇已收文档页：上午第三批后官网又修改了这些页面。仅删除内容的 2 篇（`cloud` 删 CLI 入口链接、`codex-cli` 删两条 `codex cloud` 说明）已同步删去译文对应行，保持已翻译；其余 8 篇（`agent-approvals-security`、`agent-configuration-subagents`、`customization-memories`、`environments-cloud-environments`、`extend-mcp`、`features`、`hooks`、`sandboxing`）为改写或新增（主要是 ChatGPT Work 改名 ChatGPT，subagents 新增 `gpt-6.3-astra`，hooks 新增 MCP Apps 一行，cloud-environments 改 IP allowlist 说明等），覆盖 original.md、删去旧译文、translation 改回待翻译并在 dateNote 记明；`amazon-bedrock` 只是图片链接改回绝对地址，未算内容更新。`2026-12-04-doc-extend-mcp` 的新 Markdown 把示例图改成远程地址，仍保留已存档的本地图片引用。
 - 第四批评估未收：见上面「以后待收」第 1 条；12-12 之后的媒体、社区渠道未见新资料。
 - 新增经验：官网文档在收集当天仍可能继续修改；提交前重新抓一遍本次涉及的已收文档页做比对（`learn.chatgpt.com/docs/<slug>.md`），按原文更新规则处理。`learn.chatgpt.com/docs/llms.txt` 的链接不带 `.md` 后缀，带查询参数的条目（如 `developer-commands?surface=cli`）在地址后追加 `.md` 会返回 HTML，需用不带查询参数的基础 Markdown 地址。
+
+第五批（2026-12-15，系统卡与补充）：
+
+- 新增官方 5 篇（全部待翻译）：4 篇 Codex 专用模型系统卡——`2025-09-15-gpt-5-codex-system-card`、`2025-11-18-gpt-5-1-codex-max-system-card`、`2025-12-18-gpt-5-2-codex-system-card`、`2026-02-05-gpt-5-3-codex-system-card`；1 篇文档 `2026-12-15-doc-developer-commands`（从 HTML 提取全部命令/flags/斜杠命令表格）。系统卡的 `sourceUrl` 填 PDF，`altUrls` 填 openai.com 发布页和 Deployment Safety Hub；旧笔记引用过 GPT-5.2-Codex 系统卡，第五批一并收齐四篇 Codex 模型系统卡。`2025-11-18` 的 date 取系统卡 PDF 封面日期，openai.com 发布页标 November 19，Deployment Safety Hub 标 November 18。
+- 更新 2 篇：`2026-12-04-changelog` 再次由 217 条增至 219 条，页面补入 2026-08-24 Codex CLI 0.149.1 与 2026-08-20 Codex CLI 0.149.0 两条旧条目，按相同格式插入 `original.md`（仍 `translation: 不需要`）；`2026-12-04-doc-guides-best-practices` 原文把模型选择段落里的 GPT-6.2 Astra 改为 GPT-6.3 Astra，覆盖原文、删去旧译文、`translation` 改回待翻译并在 `dateNote` 说明。
+- 评估未收：`openai.com/index/meet-skydive` 和文档 `features/skydive`（Skydive 是 ChatGPT 桌面应用功能，官方页面只提共享 ChatGPT/Codex 用量，不改变 Codex 形态，按收录范围不收）；TechRadar 报道 Reddit 用户让 Codex 给电脑提速发现挖矿软件（社交媒体轶事，非一手可核）；Business Insider 2026-12-15「OpenAI engineer shares his 5-step approach」（转述 X 帖，非 Codex 专项、无一手实测）；The Decoder 2026-12-14 对 Chat/Work 合并的报道（官方公告转述，已收官方页）；Latent Space AINews 2026-12-15 的 Skydive 汇总（推特汇总，非 Codex 专项）；TestingCatalog 等关于 Codex CLI 接入 Dots 的传言；CSDN 等 AI 生成的横评/教程。openai.com 的通用模型发布与客户案例按模型原则、客户案例规则不收。`openai/codex` README 只改了上游相对链接，未更新。
+- 系统卡取文方法：`deploymentsafety.openai.com/<model>` 的 HTML 页面多数表格由 canvas/交互组件渲染，DOM 里拿不到数值；从页面「View PDF」或 openai.com 发布页链接下载官方 PDF，用 `pdftotext -layout` 抽取。删去封面页、Contents 目录页、每页页眉/页码，按 Deployment Safety Hub 小节的编号层级把标题转为 `##` 及以下，表格保留文本对齐，图表未单独保存图片并在收录说明写明。
+- `developer-commands` 取文方法：Markdown 版（带或不带 `?surface=`）里 `<ConfigTable client:load ... />` 只有组件占位，需下载 `learn.chatgpt.com/docs/developer-commands` 的 HTML（浏览器标识），取 `main > div.page-container`。每个表格有桌面版 `div.md:block` 和移动端 `div.md:hidden` 重复卡片，要删去 `md:hidden`；表格只保留桌面 `<table>`。表格行的 `<code>` 中含 `|`（如 `on-request | never`）需转义为 `\|` 才不破坏 Markdown 表格。页面里的站内链接是 `/codex/...`（308 重定向到 `/docs/...`），抽取时补为绝对地址并把 `/codex/` 改为 `/docs/`。页面顶部有界面标签图片和重复的「ChatGPT desktop app」文字，属于 UI 要删去。
+- 同一天也可能连续更新：提交前重抓所有已收文档页比对时，注意只比较去掉来源头后的正文（`original.md` 中标题已降为普通文本）；`guides-best-practices` 这类只有一处模型名的改写也要按原文更新规则回退翻译状态。openai.com `sitemap.xml` 的 `lastmod` 会批量刷新旧页面，不能单靠 `lastmod >= 日期` 判断新文章，应按 URL 集合与标题核对。
 
 ## 媒体与社区检索
 
