@@ -13,7 +13,7 @@ description: 收集 Pi（开源编程智能体，作者 Mario Zechner，2026-04 
 | --- | --- |
 | 优先级 | P0（见 `skills/collect-sources/references/tracking.md`） |
 | 产品目录 | `content/zh-cn/docs/pi/`（2026-12-01 建立） |
-| 最后收集日期 | 2026-12-02（第三批，见下面「收集进度」） |
+| 最后收集日期 | 2026-12-15（第四批，见下面「收集进度」） |
 
 ## 背景
 
@@ -67,9 +67,17 @@ description: 收集 Pi（开源编程智能体，作者 Mario Zechner，2026-04 
 
 第三批（2026-12-02，用户逐篇确认）收 3 篇，全部待翻译：作者博客「What if you don't need MCP at all?」（2025-11-02）、「Armin is wrong and here's why」（2025-11-22）；community 的 Flavio Copes「A deep dive into Pi」（2026-09-23）。同时更新 `docs/mcp.md`（提交 9171697c0d，新增 JSON schema 与 `auth` 字段），补下两张 Earendil 图片（Shopify 截图走 Wayback）。核对时官方渠道没有新内容：最新版本仍是 1.7.0，Earendil 博客 16 篇、RFC 9 篇都已收或已判定不收。
 
+第四批（2026-12-15）新增 6 篇，另更新 7 篇已收资料的原文，新增与更新页面均待翻译：
+
+- 版本说明 3 篇：v1.8.0（12-03）、v1.9.0–v1.9.1（12-09 至 12-10，合并为一篇）、v1.10.0（12-11）。v1.9.1 推出 Radius 会员，启动时加入一次性 Radius 介绍页（后被 v1.10.0 移除）；v1.9.0 加入 Google AI Ultra 套餐登录与 llama.cpp 模型排名与标签。
+- Earendil 博客「Radius」（12-10）：Radius 结束 alpha，推出每月 15–195 美元会员与按量付费，Radius Inference 作为 Pi 原生推理网关，由 OpenRouter 提供支持。
+- 补收 Armin 博客「What is Codemode」（2026-10-06）：收购之后的维护者文章，按收录范围应在第一批内，此前漏收，本轮补收并归 official。
+- community：Lizard 博客「Pi coding agent: setup, models and running it in a cloud sandbox」（12-10）：云沙箱厂商的 Pi 指南与在 cloud microVM 中的实测（发布方与产品关系在收录说明注明）。
+- 原文更新 7 篇：仓库文档 `skills`、`extensions`、`codemode`、`mcp`、`sdk` 和根目录 README（新增 forks 与 Google AI Ultra 登录说明）；Flavio Copes「A deep dive into Pi」更新到 1.9/1.10 内容（页面标注 Updated 2026-12-09）。按「原文更新」规则覆盖 original.md 并更新 updatedAt、collectedAt，删去旧译文，`translation` 改回「待翻译」（旧译文由 git 保留）；摘要按新版更新。
+
 以后待收：
 
-1. 1.x 以后的版本说明：按小版本系列收，见「命名约定」；下一批从 1.7.x 补丁和 1.8.0 起。以后每个大版本（2.0 等）同样处理。
+1. 1.x 以后的版本说明：按小版本系列收，见「命名约定」；下一批从 1.10.x 补丁和 1.11.0 起。以后每个大版本（2.0 等）同样处理。
 2. 0.99 以前的里程碑版本（如 0.74.0 改包名、0.50.0 等说明较长的版本）按分析需要再评估。
 3. `docs/` 其余文档：`usage`、`quickstart`、`models`、`providers`、`subscriptions`、`settings`、`tui`、`json`、`session-format`、`cli`、`keybindings`、`themes`、`custom-provider`、`message-types`、`rpc-commands`、`rpc-extension-ui`、`cli-integration`、`llama-cpp`、`windows`、`termux`、`tmux` 等，属操作细节或参考清单，按分析需要再评估。`packages/durable`、`packages/env` 的 spec 与 `packages/codemode/README` 与 Pi Durable 相关，分析时如需要再收。
 4. RFC 其余 6 篇（0019 已被 0038 取代、0031 终端复用、0039 动态模型配置、0043 实验特性开关、0044 首次设置、0047 锁定安装、0054 Responses Lite），按分析需要再评估。
@@ -81,6 +89,8 @@ description: 收集 Pi（开源编程智能体，作者 Mario Zechner，2026-04 
 - 英文检索词：`pi coding agent Mario Zechner`、`Earendil Pi 1.0 coding agent harness review`、`Armin Ronacher Pi minimal agent`、`Databricks pi harness benchmark`
 - 中文检索词：`Pi 编程智能体`、`Pi Agent 深度解析`（2026-12-01 检索到 CSDN 一篇，未查看）
 - 作者博客其余文章（2026-12-02 评估）：「Year in Review 2025」只有部分章节讲 Pi，「Thoughts on slowing the fuck down」谈 agent 编程节奏、不涉及 Pi，「How to build a shitty robot」与 Pi 无关，都不收。
+- Armin 博客（2026-12-15 评估）：2026-10-06「What is Codemode」讲 Pi 1.0 的 Codemode 与 MCP，本轮补收；2026-09 至 2026-12 的其余新文（qwen3-custom-voices、deser、pdoom、interpreting-pangram、poisoning、irontown、bob、debugging-routers、a-language-for-nobody）正文不提 Pi，不收。
+- 2026-12-15 评估：收 Lizard 博客的 Pi 指南与云沙箱实测（社区，厂商博客，文中有实际命令与输出）；不收 dvnc.dev 的 Pi 评测（带联盟链接的多主题 SEO 站）、betterclaw.io 的安装指南（SEO 搭建指南）、developersdigest.tech 的 pi Deep Dive（2026-08-23，二手整理）。Reddit r/PiCodingAgent 与 Hacker News 上关于 Pi 1.9.1 启动时展示 Radius 全屏介绍页的讨论、GitHub issue #13002 是用户反应，不是独立资料；相关产品变化已记在版本说明。检索未发现 2026-12-02 之后专门报道 Pi 或 Radius 的科技媒体文章。
 - 2026-12-02 评估后不收：CSDN「Pi 深度解析」（aicoding.csdn.net，README 转述，无实测）、agentic-ai.readthedocs.io 的 Pi 词条（二手整理）、Real Python 的 Pi 词条（Cloudflare 拦截，参考词条）、dev.to andrew-ooo 评测（404）、gradually.ai（SEO 站）。arXiv 2604.25850、2605.13357 是通用 harness engineering 论文，正文不提 Pi，留给 industry 评估。
 - 主流科技媒体（The New Stack、The Register、heise、InfoQ）2026-12-01 没有检索到专门报道；eWeek 2026-05-01 一篇是对 Armin 博客的转述，不收。
 - 有实测或一手内容的来源：heyuan110.com（Bruce）、glukhov.org、flaviocopes.com（站点给每篇文章提供 `.md` 版，地址把末尾的 `/` 换成 `.md`，可直接存档）、Composio 博客、Databricks 博客；播客 Syntax #976、The Weekly Dev's Brew #19 有文字稿，AI Engineer 演讲页有文字稿下载。
@@ -99,6 +109,10 @@ description: 收集 Pi（开源编程智能体，作者 Mario Zechner，2026-04 
 - AI Engineer 演讲页的文字稿在 `ai.engineer/api/data/transcript?slug=<slug>&format=json`（`startMs` + `text` 的数组）；页面上站方生成的要点摘要不收。
 - pi.dev 首页的演示视频由脚本加载，静态 HTML 只有「Pi - …」标题和页首一组视频说明，标题改为占位行。
 - `/usr/bin/grep -r` 跨 `industry/` 批量改 `original.md` 时只针对本轮新建的目录，2026-12-01 一个清理脚本的通配误改了 DeepSeek 批次的两篇，已用 `git checkout` 恢复。
+- Earendil 博客列表页 `earendil.com/posts/` 的静态 HTML 只有导航，文章列表由脚本渲染；查新文章用 RSS/Atom（`/posts/feed.rss`、`/posts/feed.atom`，含最近 10 篇及发布时间）。2026-12-15 的 Radius 即从 feed 发现。
+- 仓库文档的相对链接在 2026-12 后大量改回相对路径；更新 `original.md` 时按文件所在目录补成 GitHub 绝对地址（目录链接用 `tree/main/…`，文件用 `blob/main/…`），README 的链接以仓库根目录为基准。
+- Flavio Copes 的 `.md` 版（2026-12-15 取文时）开头新增了 `# 标题`、`Author: … | Published: … | Updated: …` 元信息行和 `<video>` HTML，取文时删去标题与元信息行、视频改为占位行；图片地址带 `?v=` 缓存参数，重新下载后用 `shrink_images.py` 压缩。
+- Lizard 博客页 `extract.py` 的 `auto` 选择会因找不到 `article` 报错，用 `main` 选择器抽取后截去页面首尾的导航、分享组件和页尾 CTA（FAQ 保留）。
 
 ## 命名约定
 
