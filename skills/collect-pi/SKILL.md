@@ -13,7 +13,7 @@ description: 收集 Pi（开源编程智能体，作者 Mario Zechner，2026-04 
 | --- | --- |
 | 优先级 | P0（见 `skills/collect-sources/references/tracking.md`） |
 | 产品目录 | `content/zh-cn/docs/pi/`（2026-12-01 建立） |
-| 最后收集日期 | 2026-12-15（第五批，见下面「收集进度」） |
+| 最后收集日期 | 2026-12-16（第六批，见下面「收集进度」） |
 
 ## 背景
 
@@ -87,6 +87,10 @@ description: 收集 Pi（开源编程智能体，作者 Mario Zechner，2026-04 
 
 本批核对官方渠道（2026-12-15 晚）：最新 Release 仍为 v1.10.0（12-11），Earendil feed 最新 Radius（12-10），RFC 无新增，Mario 与 Armin 博客无新增讲 Pi 的文章，已收仓库文档的最后提交号与 `updatedAt` 一致。Archived 页面未列入官方。
 
+第六批（2026-12-16）新增 0 篇，更新 1 篇原文：仓库文档 `extensions`（提交 c97567e53d，2026-12-16）在自定义工具字段与 `prepareLoadout` 钩子中新增 `directCallError(name, loadout)`，用于改写模型直接调用本轮不可用工具时的错误文本（如提示从 codemode 脚本调用）。已覆盖 `original.md`，更新 `updatedAt`、`collectedAt`，删去旧译文，`translation` 改回「待翻译」，摘要按新版更新。
+
+本批核对官方渠道：最新 Release 仍为 v1.10.0（12-11），无新 tag；Earendil RSS/Atom 最新仍为 Radius（12-10）；pi.dev 首页静态链接无新增博客；RFC 无新增；Mario 博客无新增。Armin 2026-12-12「Debugging Routers」两处提到用 Pi 排查路由器故障（非编程用途），与 `there-are-many-agent-harnesses-but-this-one-is-mine` 同类，不收（此前 2026-12-15 评估记作「正文不提 Pi」，本轮改正）；2026-12-13「A language for nobody」不提 Pi。Hacker News 检索 2026-12-11 之后没有新的 Pi 评测或实测文章（仅有 `pi_agent_rust` 等工具仓库的 Show HN，不收）。2026-12-16 本轮 websearch 免费额度用完，社区检索只靠 Hacker News Algolia、dev.to API 与直接抓取，下次可补搜 12-12 之后的中英文社区文章。
+
 以后待收：
 
 1. 1.x 以后的版本说明：按小版本系列收，见「命名约定」；下一批从 1.10.x 补丁和 1.11.0 起。以后每个大版本（2.0 等）同样处理。
@@ -102,6 +106,7 @@ description: 收集 Pi（开源编程智能体，作者 Mario Zechner，2026-04 
 - 中文检索词：`Pi 编程智能体`、`Pi Agent 深度解析`（2026-12-01 检索到 CSDN 一篇，未查看）
 - 作者博客其余文章（2026-12-02 评估）：「Year in Review 2025」只有部分章节讲 Pi，「Thoughts on slowing the fuck down」谈 agent 编程节奏、不涉及 Pi，「How to build a shitty robot」与 Pi 无关，都不收。
 - Armin 博客（2026-12-15 评估）：2026-10-06「What is Codemode」讲 Pi 1.0 的 Codemode 与 MCP，本轮补收；2026-09 至 2026-12 的其余新文（qwen3-custom-voices、deser、pdoom、interpreting-pangram、poisoning、irontown、bob、debugging-routers、a-language-for-nobody）正文不提 Pi，不收。
+- 2026-12-16 评估：Armin 2026-12-12「Debugging Routers」讲用 Pi 排查路由器与 ISP 故障（非编程用途，仅顺带提到 Pi），不收；该文确实两处提到 Pi，此前「其余新文正文不提 Pi」的评估对这篇有误。
 - 2026-12-15 评估：收 Lizard 博客的 Pi 指南与云沙箱实测（社区，厂商博客，文中有实际命令与输出）；不收 dvnc.dev 的 Pi 评测（带联盟链接的多主题 SEO 站）、betterclaw.io 的安装指南（SEO 搭建指南）、developersdigest.tech 的 pi Deep Dive（2026-08-23，二手整理）。Reddit r/PiCodingAgent 与 Hacker News 上关于 Pi 1.9.1 启动时展示 Radius 全屏介绍页的讨论、GitHub issue #13002 是用户反应，不是独立资料；相关产品变化已记在版本说明。检索未发现 2026-12-02 之后专门报道 Pi 或 Radius 的科技媒体文章。
 - 2026-12-02 评估后不收：CSDN「Pi 深度解析」（aicoding.csdn.net，README 转述，无实测）、agentic-ai.readthedocs.io 的 Pi 词条（二手整理）、Real Python 的 Pi 词条（Cloudflare 拦截，参考词条）、dev.to andrew-ooo 评测（404）、gradually.ai（SEO 站）。arXiv 2604.25850、2605.13357 是通用 harness engineering 论文，正文不提 Pi，留给 industry 评估。
 - 主流科技媒体（The New Stack、The Register、heise、InfoQ）2026-12-01 没有检索到专门报道；eWeek 2026-05-01 一篇是对 Armin 博客的转述，不收。2026-12-15 晚补查：The Register 2026-10-02「Pi coding agent pulls a 180 and adds MCP support」是专门报道，但内容为官方 1.0 公告与博客的复述，无采访或实测，不收；2026-12-07 的标准组织报道只顺带提到 Pi。CyberQ 2026-10-02 的 Pi 1.0 报道亦为公告介绍，未收。
