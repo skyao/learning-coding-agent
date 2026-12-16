@@ -25,8 +25,6 @@ dateNote: "date 取 Zenn API 的 publishedAt（日本时间 2026-12-15）；upda
 
 ---
 
----
-
 ## 引言
 
 2026 年 12 月，我以 GPT-6.3 Astra 的发布为契机，着眼于从 Claude Code 迁移到 Codex，进行了环境搭建。在此过程中，我尝试在 Linux 环境下搭建一套环境，使 Codex CLI、智能手机上的 ChatGPT 应用以及 PC 上的 ChatGPT 桌面应用能够操作同一个 Codex 会话。  
