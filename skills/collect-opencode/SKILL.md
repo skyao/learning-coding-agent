@@ -13,7 +13,7 @@ description: 收集 OpenCode（开源项目，由 Anomaly 维护）的资料时�
 | --- | --- |
 | 优先级 | P0（见 `skills/collect-sources/references/tracking.md`） |
 | 产品目录 | `content/zh-cn/docs/opencode/`（2026-12-01 建立） |
-| 最后收集日期 | 2026-12-15（第二批） |
+| 最后收集日期 | 2026-12-16（第三批） |
 
 ## 背景
 
@@ -31,7 +31,7 @@ description: 收集 OpenCode（开源项目，由 Anomaly 维护）的资料时�
 
 - 收：官网与文档（中文版优先）、仓库 README、按大版本的发布说明、Anomaly 官方博客、维护者访谈、专门写 OpenCode 的报道与实测、大规模使用 OpenCode 的企业工程博客（如 Cloudflare）。
 - 更新日志（`CHANGELOG.md`、`opencode.ai/changelog` 逐版页面）不收、不翻译、不分析（用户 2026-12-16 决定）；GitHub Releases 中单独成篇的大版本发布说明仍按版本节点收。
-- 文档只收核心机制类页面：agent、工具、压缩、权限、策略、技能、插件、MCP、指令、引用、快照、预热、模型、提供商、配置、CLI、ACP、控制台、企业版、V1 迁移、简介。安装细节、主题、键位、格式化、网络、故障排除、Console 的计费/成员/SSO/SCIM/API 参考、`build/` 下的 SDK 与插件开发文档（面向二次开发者的 API 手册）首批未收。
+- 文档只收核心机制类页面：agent、工具、压缩、权限、策略、技能、插件、命令、MCP、网页搜索、附件、指令、引用、快照、预热、模型、提供商、配置、CLI、ACP、Claude Agent、控制台（含预算）、企业版、V1 迁移、简介。安装细节、主题、键位、格式化、网络、故障排除、Console 的计费/成员/SSO/SCIM/API 参考、`build/` 下的 SDK 与插件开发文档（面向二次开发者的 API 手册）未收。
 - 模型资料按 tracking.md 的「模型资料的收录原则」判断；OpenCode 的模型目录、变体、上下文上限写在 `docs/models` 与 `docs/providers` 里，属于产品行为，收。
 - 源代码不存档，见 tracking.md 的「开源产品」；仓库里的 `AGENTS.md`、`CONTRIBUTING.md`、`packages/` 子目录 README 不收。
 - 法律文档按 tracking.md 不收。
@@ -68,14 +68,22 @@ description: 收集 OpenCode（开源项目，由 Anomaly 维护）的资料时�
 - 文档更新 2 篇：`docs/enterprise`（`updatedAt` `87d093b622`，2026-12-15：LiteLLM 多团队、`auth logout` 无交互终端、Azure/Vertex 身份、Portkey 开关、版本表）；`docs/providers`（`updatedAt` `baa97828b7`，2026-12-15：上下文上限重写、Azure/Vertex 组织配置与身份登录、Bifrost/Portkey 提供商、LiteLLM 多团队、`realtime` 字段、Vertex 默认 `global`）。
 - 第二批判断未收：Cloud Security Alliance 的 ClickFix 研究笔记（2026-12-11，转述 Microsoft 报告，无新一手事实）；AITamer 的 GHSA-6rrh 解读（2026-12-14，文末标注由 bot 撰写，属 AI 生成的搬运）；Google 官方博客 Google AI Ultra 面向编程智能体的试点（2026-12-09，OpenCode 只在列表中出现，按模型资料规则不收）；opencode.asia、aicoder、tpsreport 等版本汇总站；Muse Ember 1.1 免费模型推广。行业综合候选（按「一个产品一个会话」未收）：Rob's Lab 的 Pi vs Hermes vs OpenCode 源码对比（2026-12-09，涉及 Pi 与 OpenCode）；SnackOnAI 的 OpenCode V2 源码分析（2026-11-14）。
 
+第三批（2026-12-16）新增 6 篇：
+
+- 官方文档 5 篇（中文版，补首批未收的核心机制页）：Claude Agent（2026-11-28，`updatedAt` `1a7af0f7ab`，源页标有 `noindex: true`）、命令（2026-11-28，`67cef7e6af`）、网页搜索（2026-11-28，`1a7af0f7ab`）、预算（2026-11-28，`1a7af0f7ab`）、附件（2026-12-05，`8fbc3def19`，最后提交为 12-05 文档结构整理）。
+- 社区 1 篇：OrcaRouter 的《Microsoft: Fake PDF Viewer Ran OpenCode Unattended》（页面日期 2026-12-14，Rowan Sterling；分析 Microsoft 12-08 ClickFix 报告，区分已证实/推断/未说明，并引 THN 的域名注册日期、CSO 与 CloudSEK），`translation: 待翻译`。
+- 其他官方渠道未发现新节点：GitHub Releases 最新仍是 2026-12-11 的 `process-daemon-v0.6.1`（v2 最新 tag 为 `v2.5.1`，2026-12-09），安全公告最新仍是已收的 GHSA-6rrh-crf8-pfvx，anoma.ly 无新笔记；更新日志按 2026-12-16 决定未抓取。
+- 英文文档 2026-12-15/16 有新提交，中文版尚未跟进，本批未改：`8db90e8720`、`907357bdc1` 在 providers 增加 gateway model discovery（`discovery` 字段与 `openai`/`openrouter`/`litellm` 格式），enterprise 版本表加入对应行；`82c427994d` 在 mcp-servers 区分 `startup` 超时与请求等待工具的 2 秒上限；`c5d48e5230` 在 cli/tui 与 cli/config 说明 `/highlights` 的可用条件；`146d0b6a64` 给 cli/config 增加终端结果通知（OSC 7501）配置。等中文翻译提交后再按「原文更新」比对。
+- 第三批判断未收：How-To Geek 的个人使用体验（2026-12-13，Umair Khurshid；偏观点与入门介绍，无新机制或实测数据）；Medium 2026-12-14 至 12-16 的本地模型、v1/v2 并排安装、技能与命令上下文成本等文章（教程或个人配置，正文 403）；dev.to 12-13 的 DeepSeek V4 配置教程（作者为 provider 运营者，教程向）与 pyvren 的 v2.4.4「Benchmark」文（1 分钟阅读、引流到站外、无实际数据）；TechGig 12-15（转述已收的 The New Stack 文章）；SOC Prime 12-15 等 ClickFix 后续稿（Microsoft 报告的转述）；CSDN 一批 AI/SEO 文章；Fello AI 12-16 对比页（SEO，403）；知乎 12-15 入门指南。行业综合候选：Vercel 的《9 best agent harnesses in 2026 compared》（涉及多个产品，按一个产品一个会话未收）。
+
 以后待收：
 
-1. 文档原文更新：按「原文更新」流程比对 `updatedAt` 中的提交号；`docs/config`、`docs/providers`、`docs/enterprise` 变动最频繁。
+1. 文档原文更新：按「原文更新」流程比对 `updatedAt` 中的提交号；`docs/config`、`docs/providers`、`docs/enterprise` 变动最频繁。本批记录的 2026-12-15/16 英文提交（providers、enterprise、mcp-servers、cli/config、cli/tui）待中文版更新后处理；`console/models`、`console/go` 同期也有模型名单变动，但这两页未收。
 2. 新的版本节点：v2 系列的后续大版本、`cli-rs` 转正式版、`process-daemon` 首次进入文档时再看。
-3. 未收的文档页：`attachments`、`themes`、`network`、`formatters`、`websearch`、`troubleshooting`、`cli/{config,tui,web,commands,providers,plugins,keybinds,theme}`、`build/*`、`console/{billing,members,models,providers,go,api/*,scim,sso,workspaces,websearch,harnesses/*}`，按分析需要再评估。
-4. 取不到全文的：TowardsAI 的《OpenCode 2.0 Turned Your Coding Agent Into a Daemon》（403，无快照）、Medium（ai.sulat.com）的《How OpenCode went from zero to titan in eight months》（403，CDX 只有 307）、Medium 上的 `codexpedite` 评测（未尝试，疑为 AI 生成）。
+3. 未收的文档页：`themes`、`network`、`formatters`、`troubleshooting`、`cli/{config,tui,web,commands,providers,plugins,keybinds,theme}`、`build/*`、`console/{billing,members,models,providers,go,api/*,scim,sso,workspaces,websearch,harnesses/*}`，按分析需要再评估。
+4. 取不到全文的：TowardsAI 的《OpenCode 2.0 Turned Your Coding Agent Into a Daemon》（403，无快照）、Medium（ai.sulat.com）的《How OpenCode went from zero to titan in eight months》（403，CDX 只有 307）、Medium 上的 `codexpedite` 评测（未尝试，疑为 AI 生成）；Medium 2026-12-15/16 两篇（本地 AI 的技能/命令上下文成本、v1 与 v2 并排运行）直接下载 403。
 5. 判断后不收的评测站：deska.dev、swanbase.co、promptquorum、GILD、vdf.ai 的「OpenCode Review」类页面，内容为 SEO 横评或推广，且数字互相矛盾。
-6. 行业综合候选（本会话按「一个产品一个会话」未收）：JetBrains 的《AI Coding Agents: Adoption Trends》（2026-08，含 OpenCode 7% 采用率）；知乎《「从夯到拉」2026 年 AI 编程工具全景测评》（数字停留在 2025 年，需核实是否值得）。
+6. 行业综合候选（本会话按「一个产品一个会话」未收）：JetBrains 的《AI Coding Agents: Adoption Trends》（2026-08，含 OpenCode 7% 采用率）；知乎《「从夯到拉」2026 年 AI 编程工具全景测评》（数字停留在 2025 年，需核实是否值得）；Vercel 的《9 best agent harnesses in 2026 compared》。
 
 ## 媒体与社区检索
 
