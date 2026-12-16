@@ -90,7 +90,7 @@ description: 收集 Pi（开源编程智能体，作者 Mario Zechner，2026-04 
 以后待收：
 
 1. 1.x 以后的版本说明：按小版本系列收，见「命名约定」；下一批从 1.10.x 补丁和 1.11.0 起。以后每个大版本（2.0 等）同样处理。
-2. 0.99 以前的里程碑版本（如 0.74.0 改包名、0.50.0 等说明较长的版本）按分析需要再评估。
+2. 2026 年以前的版本说明不再补收（用户 2026-12-16 决定；含 0.74.0、0.50.0 等里程碑版本）；已收的 0.99.0 保留。
 3. `docs/` 其余文档：`usage`、`quickstart`、`models`、`providers`、`subscriptions`、`settings`、`tui`、`json`、`session-format`、`cli`、`keybindings`、`themes`、`custom-provider`、`message-types`、`rpc-commands`、`rpc-extension-ui`、`cli-integration`、`llama-cpp`、`windows`、`termux`、`tmux` 等，属操作细节或参考清单，按分析需要再评估。`packages/durable`、`packages/env` 的 spec 与 `packages/codemode/README` 与 Pi Durable 相关，分析时如需要再收。
 4. RFC 其余 6 篇（0019 已被 0038 取代、0031 终端复用、0039 动态模型配置、0043 实验特性开关、0044 首次设置、0047 锁定安装、0054 Responses Lite），按分析需要再评估。
 5. ~~两张 Earendil 图片~~：2026-12-02 已补。
