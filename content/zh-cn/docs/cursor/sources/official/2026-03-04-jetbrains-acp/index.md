@@ -44,7 +44,7 @@ Cursor 还使用安全的代码库索引和语义搜索来理解大型企业代�
 
 Aleksey Stukalov
 
-Head of IDEs Division, JetBrains
+JetBrains IDE 部门主管
 
 ### 入门
 

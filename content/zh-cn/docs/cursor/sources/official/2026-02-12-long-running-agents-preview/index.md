@@ -74,7 +74,7 @@ agent 通常运行超过一天，产出的 PR 只需最少的后续工作即可�
 
 Zack Jackson
 
-Infra Architect，Rspack
+基础设施架构师，Rspack
 
 与同步 agent 相比，长时间运行 agent 的方法更彻底，写出的代码更接近生产可用。
 

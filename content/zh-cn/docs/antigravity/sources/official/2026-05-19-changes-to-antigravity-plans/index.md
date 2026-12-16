@@ -53,7 +53,7 @@ Google Antigravity 现可通过 Gemini Enterprise Agent Platform 供 Google Clou
 
 每月 $100 的 Ultra 方案速率限制相当于每月 $20 的 Pro 方案的 5X tokens 价值，每月 $200 的 Ultra 方案速率限制相当于每月 $20 的 Pro 方案的 20X tokens 价值。当我们拥有额外容量时，这一比例在促销期间同样适用。
 
-## AI credits
+## AI 额度
 
 Google 正在简化订阅，从基础 Google AI 方案中移除 AI credits。相应地，我们上调了 Antigravity 上 Gemini 模型的基础方案权益。AI credits 现在仅用作超额机制。在有限时间内，我们为新老 Google AI Ultra 订阅者提供 USD $100 的 Antigravity 奖励 AI credits，可在达到方案配额上限时使用——请在你的 Antigravity App 中领取。优惠于 2026 年 5 月 25 日到期。适用条款。
 

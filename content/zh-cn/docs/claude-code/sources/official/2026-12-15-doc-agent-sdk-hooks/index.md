@@ -237,7 +237,7 @@ for await (const message of query({
 * **键**：[hook 事件名](#available-hooks)，例如 `'PreToolUse'`、`'PostToolUse'` 和 `'Stop'`
 * **值**：[matcher](#matchers) 的数组，每个 matcher 包含一个可选的过滤模式和你的[回调函数](#callback-functions)
 
-### Matcher
+### 匹配器（Matcher）
 
 使用 matcher 来过滤回调的触发时机。`matcher` 字段匹配的值因 hook 事件类型而异。例如，基于工具的 hooks 匹配工具名，而 `Notification` hooks 匹配通知类型。
 

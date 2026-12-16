@@ -170,7 +170,7 @@ Grok Build 同时支持 Claude Code 的嵌套 `hookSpecificOutput` 响应格式�
 
 Claude Code hook 名称会自动映射到 Grok Build hook 名称：
 
-| Claude Code Hook | Grok Build Hook |
+| Claude Code 钩子 | Grok Build 钩子 |
 |------------------|-------------|
 | `PreToolUse` | `preToolUse` |
 | `PostToolUse` | `postToolUse` |

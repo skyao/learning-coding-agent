@@ -164,7 +164,7 @@ Codex 会识别缺少的配置，并询问它无法推断的值。在环境配�
 
 **Use Codex in the cloud** 控制任务访问。**Manage workspace environments** 控制创建和编辑与工作区共享的环境。见[角色与工作区权限](https://learn.chatgpt.com/docs/enterprise/roles-and-workspace-permissions#review-codex-cloud-access-and-environment-administration)。
 
-## Agent Security
+## 智能体安全（Agent Security）
 
 环境的[互联网访问设置](#connect-to-services)定义其 VM 可以访问哪些公共互联网目标。VPN 设置则独立地把该 VM 连接到私有网络上的服务。
 

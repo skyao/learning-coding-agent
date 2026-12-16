@@ -930,7 +930,7 @@ exit 0  # exit 0 = no decision; the normal permission flow applies
 
 完整的配置选项见参考中的[基于智能体的 hooks](https://code.claude.com/docs/en/hooks.md#agent-based-hooks)。
 
-## HTTP hooks
+## HTTP 钩子（hooks）
 
 使用 `type: "http"` 的 hooks 把事件数据 POST 到某个 HTTP 端点，而不是运行 shell 命令。端点收到与命令 hook 在 stdin 上收到的相同 JSON，并通过 HTTP 响应体以相同的 JSON 格式返回结果。
 

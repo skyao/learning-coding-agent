@@ -133,61 +133,61 @@ auto mode 也是 Anthropic 内部所有 Claude Code 使用场景的默认设置�
 
 > 「前几天，我晚上 10 点启动了一个智能体，它一直跑到凌晨 5 点——早上给了我三个 PR。我觉得这相当厉害。只有 auto mode 才能支撑这种工作负载。」
 
-Kai Zhou，Staff Software Engineer
+Kai Zhou，主任软件工程师
 
 ![Gusto](images/img-06-5a53b6.svg)
 
 > 「auto mode 让我们在速度和控制之间取得了更安全的平衡。我们得以去掉重复的弹窗，在不牺牲安全的情况下提高生产力。我们能看到 auto mode 在恰当的时机拦截，这让我们有信心快速推进。」
 
-Martin Emde，Software Engineer
+Martin Emde，软件工程师
 
 ![Garner Health](images/img-07-9fa7d8.svg)
 
 > 「我们为整个工程组织建立了一套标准化的 SDLC，而这只有靠 auto mode 才有可能。员工觉得这是卸下了重担。他们不必再连续数小时盯着自己的智能体了。」
 
-Evan Magnussen，Platform Engineering Manager
+Evan Magnussen，平台工程经理
 
 ![Adobe](images/img-08-eb8568.svg)
 
 > 「在 Adobe，我们希望快速推进，同时不牺牲我们在 Adobe.com 上交付的客户体验质量。借助 Claude Code auto mode，我们构建了一个智能体循环，大幅加快了工作。Claude 构建用户界面，然后回环验证它是否符合预期设计，在我们看到之前就自动修复问题。这缩短了我们的开发周期，同时交付了像素级精确的结果。」
 
-Tomislav Reil，Director of Engineering
+Tomislav Reil，工程总监
 
 ![Nuro light](images/img-05-b23dc9.jpg)
 
 > 「前几天，我晚上 10 点启动了一个智能体，它一直跑到凌晨 5 点——早上给了我三个 PR。我觉得这相当厉害。只有 auto mode 才能支撑这种工作负载。」
 
-Kai Zhou，Staff Software Engineer
+Kai Zhou，主任软件工程师
 
 ![Gusto](images/img-06-5a53b6.svg)
 
 > 「auto mode 让我们在速度和控制之间取得了更安全的平衡。我们得以去掉重复的弹窗，在不牺牲安全的情况下提高生产力。我们能看到 auto mode 在恰当的时机拦截，这让我们有信心快速推进。」
 
-Martin Emde，Software Engineer
+Martin Emde，软件工程师
 
 ![Garner Health](images/img-07-9fa7d8.svg)
 
 > 「我们为整个工程组织建立了一套标准化的 SDLC，而这只有靠 auto mode 才有可能。员工觉得这是卸下了重担。他们不必再连续数小时盯着自己的智能体了。」
 
-Evan Magnussen，Platform Engineering Manager
+Evan Magnussen，平台工程经理
 
 ![Adobe](images/img-08-eb8568.svg)
 
 > 「在 Adobe，我们希望快速推进，同时不牺牲我们在 Adobe.com 上交付的客户体验质量。借助 Claude Code auto mode，我们构建了一个智能体循环，大幅加快了工作。Claude 构建用户界面，然后回环验证它是否符合预期设计，在我们看到之前就自动修复问题。这缩短了我们的开发周期，同时交付了像素级精确的结果。」
 
-Tomislav Reil，Director of Engineering
+Tomislav Reil，工程总监
 
 ![Nuro light](images/img-05-b23dc9.jpg)
 
 > 「前几天，我晚上 10 点启动了一个智能体，它一直跑到凌晨 5 点——早上给了我三个 PR。我觉得这相当厉害。只有 auto mode 才能支撑这种工作负载。」
 
-Kai Zhou，Staff Software Engineer
+Kai Zhou，主任软件工程师
 
 ![Gusto](images/img-06-5a53b6.svg)
 
 > 「auto mode 让我们在速度和控制之间取得了更安全的平衡。我们得以去掉重复的弹窗，在不牺牲安全的情况下提高生产力。我们能看到 auto mode 在恰当的时机拦截，这让我们有信心快速推进。」
 
-Martin Emde，Software Engineer
+Martin Emde，软件工程师
 
 1/4
 

@@ -96,7 +96,7 @@ Codex 会在你的仓库中搜索 `AGENTS.md` 文件，并遵循适用的代码�
 
 `@codex review for issues in the database migration`
 
-## Security Review
+## 安全审查（Security Review）
 
 Security Review 是为那些希望特别关注拉取请求中安全问题的客户提供的附加评审。它通过分析拉取请求 diff、辅助的仓库上下文以及配置的威胁模型或安全指引，在安全专属风险方面比 Code Review 更深入。
 

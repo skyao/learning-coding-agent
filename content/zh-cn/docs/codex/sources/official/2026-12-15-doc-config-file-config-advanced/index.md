@@ -125,7 +125,7 @@ openai_base_url = "https://us.api.openai.com/v1"
 
 项目配置文件不能覆盖以下设置：重定向凭据、改动主机拥有的应用请求元数据、更改提供方认证、选择配置档，或运行机器本地通知/遥测命令。Codex 会忽略项目本地 `.codex/config.toml` 中的以下键，并在发现它们时打印启动警告：`openai_base_url`、`chatgpt_base_url`、`apps_mcp_product_sku`、`model_provider`、`model_providers`、`notify`、`profile`、`profiles`、`experimental_realtime_ws_base_url` 和 `otel`。请在用户级 `~/.codex/config.toml` 中设置提供方、通知和遥测键；使用 `--profile profile-name` 和 `~/.codex/profile-name.config.toml` 选择配置档。
 
-## Hooks
+## 钩子（Hooks）
 
 Codex 还可以从 `hooks.json` 文件，或位于生效配置层旁边的 `config.toml` 文件中的内联 `[hooks]` 表加载生命周期 hooks。
 

@@ -2055,7 +2055,7 @@ MCP 服务器可以用 `mcpServer/elicitation/request` 中断回合。请求包�
 
 App（连接器）工具调用也可能需要审批。当 app 工具调用有副作用时，服务器可能用 `tool/requestUserInput` 及 **接受**、**拒绝** 和 **取消** 等选项征询审批。破坏性工具注解始终触发审批，即使该工具同时公布了较低权限的提示。如果用户拒绝或取消，相关 `mcpToolCall` 条目以错误完成，而不是运行该工具。
 
-## Skills
+## 技能（Skills）
 
 在用户文本输入中包含 `$<skill-name>` 即可调用 skill。添加 `skill` 输入条目（推荐），以便服务器注入完整 skill 指令，而不是依赖模型解析名称。
 ```json

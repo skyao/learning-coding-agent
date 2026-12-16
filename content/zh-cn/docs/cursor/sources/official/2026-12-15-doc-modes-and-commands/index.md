@@ -172,7 +172,7 @@ Always-approve 跳过工具调用的权限提示（`deny` 规则和 hook 仍适�
 | `/goal pause` | 暂停目标。目标无法删除，因此这是停止目标的方式。 |
 | `/goal resume` | 继续已暂停的目标。 |
 
-## Workflow
+## 工作流（Workflow）
 
 Workflow 在后台编排一组有边界的[子 agent](https://docs.grok.com/build/features/subagents)：分发工作、验证，然后返回结果。它们默认开启。Workflow 是一个 JavaScript 模块。当你按名称启动一个 Rhai workflow（`.rhai`）时，Grok 会把它转换为旁边的 `.js` 文件并启动那个文件。如果启动时设置的 agent 预算低于 1,024，Grok 只做转换；再次运行命令才会启动。
 

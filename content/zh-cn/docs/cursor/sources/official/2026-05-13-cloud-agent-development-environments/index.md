@@ -56,7 +56,7 @@ Amplitude、Decagon、Snyk、BILT（译注：原文此处为 "AmplitudeDecagonSn
 
 Steven Cheng
 
-Senior Engineering Manager, Amplitude
+Amplitude 高级工程经理
 
 ## 以代码形式配置环境
 

@@ -42,8 +42,8 @@ Grok Build 加载两种格式的插件，由它们的清单位置区分：
 
 | 格式 | 清单位置 | 组件 |
 |:-------|:------------------|:-----------|
-| [Agent Plugins](https://agent-plugins.org)（开放标准） | 插件根目录的 `plugin.json` | Skills、MCP servers |
-| Grok Build Plugins | `.cursor-plugin/plugin.json` | Skills、MCP servers、rules、agents、commands、hooks、variables |
+| [Agent Plugins](https://agent-plugins.org)（开放标准） | 插件根目录的 `plugin.json` | 技能（Skills）、MCP 服务器 |
+| Grok Build Plugins | `.cursor-plugin/plugin.json` | 技能（Skills）、MCP 服务器、规则、智能体、命令、钩子（hooks）、变量 |
 
 符合 [Agent Plugins 规范](https://github.com/agentplugins/agent-plugins-spec)的插件可以在 Grok Build 中加载。Grok Build 不会在 `mcp.json` 中展开标准的 `${PLUGIN_ROOT}` 和 `${PLUGIN_DATA}` 变量；参见 [MCP servers](#mcp-servers)。本参考其余部分介绍 Grok Build 插件格式，该格式与标准并行开发，并支持完整的 Grok Build 组件集。
 
