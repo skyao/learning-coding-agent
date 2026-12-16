@@ -13,7 +13,7 @@ description: 收集 OpenAI Codex（OpenAI）的资料时使用：OpenAI Codex �
 | --- | --- |
 | 优先级 | P0（见 `skills/collect-sources/references/tracking.md`） |
 | 产品目录 | `content/zh-cn/docs/codex/`（2026-12-01 建立） |
-| 最后收集日期 | 2026-12-15（第一批至第五批，见下面「收集进度」） |
+| 最后收集日期 | 2026-12-16（第一批至第六批，见下面「收集进度」） |
 
 ## 背景
 
@@ -92,6 +92,14 @@ description: 收集 OpenAI Codex（OpenAI）的资料时使用：OpenAI Codex �
 - 系统卡取文方法：`deploymentsafety.openai.com/<model>` 的 HTML 页面多数表格由 canvas/交互组件渲染，DOM 里拿不到数值；从页面「View PDF」或 openai.com 发布页链接下载官方 PDF，用 `pdftotext -layout` 抽取。删去封面页、Contents 目录页、每页页眉/页码，按 Deployment Safety Hub 小节的编号层级把标题转为 `##` 及以下，表格保留文本对齐，图表未单独保存图片并在收录说明写明。
 - `developer-commands` 取文方法：Markdown 版（带或不带 `?surface=`）里 `<ConfigTable client:load ... />` 只有组件占位，需下载 `learn.chatgpt.com/docs/developer-commands` 的 HTML（浏览器标识），取 `main > div.page-container`。每个表格有桌面版 `div.md:block` 和移动端 `div.md:hidden` 重复卡片，要删去 `md:hidden`；表格只保留桌面 `<table>`。表格行的 `<code>` 中含 `|`（如 `on-request | never`）需转义为 `\|` 才不破坏 Markdown 表格。页面里的站内链接是 `/codex/...`（308 重定向到 `/docs/...`），抽取时补为绝对地址并把 `/codex/` 改为 `/docs/`。页面顶部有界面标签图片和重复的「ChatGPT desktop app」文字，属于 UI 要删去。
 - 同一天也可能连续更新：提交前重抓所有已收文档页比对时，注意只比较去掉来源头后的正文（`original.md` 中标题已降为普通文本）；`guides-best-practices` 这类只有一处模型名的改写也要按原文更新规则回退翻译状态。openai.com `sitemap.xml` 的 `lastmod` 会批量刷新旧页面，不能单靠 `lastmod >= 日期` 判断新文章，应按 URL 集合与标题核对。
+
+第六批（2026-12-16，Zenn 社区）收 7 篇（codex 社区 4、industry 社区 3），全部待翻译：
+
+- codex 社区 4 篇：`2026-12-16-job-codex-exec-cloud`（Windows 上实测 Codex CLI 0.175 新增的 `codex exec --cloud`：无需 Git 仓库、stdin 传文件、`codex exec resume --cloud` 保留工作目录，并记录 JSON 输出与用量显示的限制）；`2026-12-15-daichim-codex-session-share-linux`（Linux 上用 socat 把 CLI 的 app-server Unix 域套接字转为本地 TCP，桌面应用通过 `CODEX_APP_SERVER_WS_URL` 接入，配合 Remote Control 让 CLI、手机、桌面应用共用同一会话；作者注明依赖内部实现的非官方绕过，无认证中继有安全风险）；`2026-12-15-tmiyachi-codex-goal-vs-persistent`（从回合结束条件分析 goal 与 Persistent 模式的内外循环、完成判定与验证角色）；`2026-12-14-u1-codex-astra-63-vs-62`（Astra 6.3 与 6.2 在 Codex 实际开发、PR 评审、咨询与 GUI 操作等场景的对比，含推理强度、fast 与利用额度取舍；原文是作者 X 文章的转载）。
+- industry 社区 3 篇：`2026-12-15-rining-sakura-ai-engine-codex`（さくらの AI Engine 月免费 3000 请求实测：Claude Code 可跑，Codex 因 Responses API 不接受 `namespace` 工具与 `web_search` 类型而卡住，作者用本地转换代理绕过，并顺带比较 Muse Ember 1.1）；`2026-12-16-doi-unattended-agent-budget-guard`（面向 Claude Code/Codex 夜间无人值守的事前预算估算、STOP 文件、PAUSED 安全等待与 Python 实现）；`2026-12-14-ac-ciano-parallel-agents-worktree`（Ordewell 作者讲同一仓库用 git worktree 并行运行 Claude Code/Codex/OpenCode，含任务图、`task_complete` 完成判定与人工合并）。
+- 官方：本轮没有新文档页；重抓已收文档页比对后，`developer-commands` 仅站内链接由 `/docs/` 改为 `/codex/` 并多出界面标签文字，`extend-mcp`、`amazon-bedrock`、`guides-build-ai-native-engineering-team` 仅图片引用格式变化，均非实质更新，未覆盖页面。openai.com 新增的 customer stories 按既定规则不收，`dynamic-weird-machine-programming` 是讲 GPT-6 Cyber 利用漏洞的安全研究，Codex 只在文末 CTA 出现，不收。README 未变，GitHub Releases 为逐版更新，未收；没有抓取更新日志。
+- 评估未收：The New Stack 2026-12-14 对 Freehand 论文的报道（已收一手论文，报道主要是转述，另有微软工程师复现与 GitHub 热度；不另收）；ITmedia/@IT 2026-12-15 转发的 CyberAgent「AI 手当」报道（会员限定，只有部分可见）；Crypto Briefing 2026-12-16 关于 Codex model previews waitlist 的报道（依据 TestingCatalog 截图，OpenAI 未确认，按传言不收）；The Decoder、Crypto Briefing、Beinsure 等对 Persistent mode 与 GPT-6.3 Astra 的转述（官方文档已更新，无新信息）；XDA 2026-12-14 Wispr Flow 语音快捷指令（第三方输入工具用法，非 Codex 产品信息）；The New Stack 2026-12-15 GitHub Noodles（正文未涉及 Codex）；BigGo Finance 的 Databricks Omnigent 摘要（聚合站转述）；help.openai.com 的 shared usage limits FAQ 与 Prism 迁移指南（帮助页/边缘页，共享用量已有已收文档，Prism 本身不是编程智能体）；Vite 凭据窃取事件已收 The Hacker News 一手报道（12-14），其余媒体转述重复。
+- Zenn 抓取（第六批）：`https://zenn.dev/api/articles/<slug>` 取文章 JSON（含 `body_html`、`published_at`、`body_updated_at`、`user`、`topics`，正文不含页面标题）；正文提示框是 `<aside class="msg message|alert">`（`span.msg-symbol` 是图标）、链接卡片是 `iframe[src*=embed.zenn.studio/card]`、Mermaid 图是 `iframe[src*=embed.zenn.studio/mermaid]`，原始内容在 `data-content` 里且 URL 编码；有文章用 `#` 一级标题作小节，按多一级标题规则统一降级；图片在 `static.zenn.studio`（带 `?sha=` 参数），个别图片用 urllib 偶发 SSL EOF，可用 curl 重下。搜索用 `https://zenn.dev/api/search?q=Codex&source=articles&order=latest`。Qiita 可查 `https://qiita.com/api/v2/items?query=Codex&per_page=30`，本轮多为应用教程、低信号，未收。Google News RSS 的文章跳转链接可用已知的 batchexecute 流程（先取文章页的 `data-n-a-sg`/`data-n-a-ts`/`data-n-a-id`）解析出原站地址。
 
 ## 媒体与社区检索
 
