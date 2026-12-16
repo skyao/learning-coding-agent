@@ -13,7 +13,7 @@ description: 收集 Google Antigravity（Google）的资料时使用：Google An
 | --- | --- |
 | 优先级 | P1（见 `skills/collect-sources/references/tracking.md`） |
 | 产品目录 | `content/zh-cn/docs/antigravity/`（2026-12-01 建立） |
-| 最后收集日期 | 2026-12-15（第二轮，累计 121 篇；更新日志 1 篇已于 2026-12-16 移除） |
+| 最后收集日期 | 2026-12-16（第三轮，累计 201 篇；不含更新日志） |
 
 ## 背景（2026-12-14 按官方资料核实）
 
@@ -40,7 +40,7 @@ description: 收集 Google Antigravity（Google）的资料时使用：Google An
 | 更新日志 | `antigravity.google/docs/changelog/` | App、CLI、IDE、IDE extensions、SDK 的逐版更新 | **不收**（2026-12-16 决定；不翻译、不分析）；不要抓取或更新 |
 | 官方博客 | `antigravity.google/blog/`；RSS `https://antigravity.google/blog/rss.xml` | 发布、功能、插件、模型搭配、案例 | HTML 正文容器 `div.content-section`；RSS 提供全部标题与日期 |
 | 发布页 | `antigravity.google/releases/` | 各表面版本发布 | 与更新日志重复，未单独收 |
-| Google 官方博客 | `developers.googleblog.com`、`blog.google` | Antigravity 发布、Gemini CLI 迁移、Jules 发布/停止 | HTML 正文容器 `div.blocks-container`（Google Developers Blog）或 `div.uni-blog-article-container`（blog.google） |
+| Google 官方博客 | `developers.googleblog.com`、`blog.google`、`cloud.google.com/blog`、`workspaceupdates.googleblog.com` | Antigravity 发布、Gemini CLI 迁移、Jules 发布/停止、Workspace 接入与插件公告 | HTML 正文容器 `section.blocks-container`（Google Developers Blog，2026-12-16 核实是 section 而非 div）或 `div.uni-blog-article-container`（blog.google）；Google Cloud Blog 用 `extract.py` 默认抽取后删去页首作者栏、CTA 与页尾推荐；Google Workspace Updates 直接 curl 返回验证码，改用官方 Blogger feed `https://workspaceupdates.googleblog.com/feeds/posts/default?alt=json&max-results=30` 取 `entry.content.$t`，日期、作者与 canonical 链接也在 feed 中 |
 | Jules 更新日志 | `jules.google/docs/changelog/2026-10-29/` | Jules Turndown 停止服务公告 | HTML 正文容器 `div.sl-markdown-content` |
 | 官方 GitHub 仓库 | `github.com/google-antigravity/antigravity-cli`、`github.com/google-antigravity/antigravity-sdk-python` | CLI 与 SDK 的 README、发布说明 | 经 `raw.githubusercontent.com/<repo>/main/README.md` 取 README；`date` 取 README.md 最后提交日期，`updatedAt` 记提交号（可用 `https://github.com/<repo>/commits/main/README.md.atom` 查，避免 GitHub API 限流） |
 | 用户论坛 | `discuss.ai.google.dev` | 用户反馈、账户限制争议 | 有具体细节的帖子可作社区资料，首轮只经媒体转引，未直接收 |
@@ -63,12 +63,19 @@ description: 收集 Google Antigravity（Google）的资料时使用：Google An
 - **官方博客 5 篇**：Expanding the Antigravity plugin ecosystem（2026-11-23）、Custom agents in Google plugins（2026-09-28）、Google Antigravity in Gemini Enterprise（2026-05-19，早于 08-20 版）、Google Antigravity for Knowledge Work（2026-11-09）、Voice mode in Antigravity（2026-11-06）。
 - **社区 1 篇**：Richard Seroter（在文首声明自己在 Google 工作）的个人博客评测 Wait, is Google Antigravity good now?（2026-11-18）。
 
+第三轮（2026-12-16）收 80 篇，文档已收齐：
+
+- **官方文档 74 篇**（`2026-12-16-doc-*`）：补全 sitemap 中除更新日志外的全部剩余文档页，包括新增的 `business/*`（总览、authentication、gemini-admin-console、models、networking、security、troubleshooting）、teams、workspace、workspace-trust、gemini-api、install、faq、troubleshooting、cli/{artifacts,credits,prompting,statusline,title,troubleshooting,vim-editor-mode,commands/{codesearch,credits,effort,statusline,title,usage,voice}}、commands 其余页（agy-customizations、antigravity-guide、browser、btw、generative-ui、goal、grill-me、learn、mcp-app-development）、ide/* 各单页与 extensions 各编辑器单页、learn/* 概念页与教程、sdk/{quickstart,examples}、firebase-studio-migration、fork、plan、remote-control、sidecars、ssh、jupyter-notebooks、artifact-review、at-mentions、cheatsheet。未收 `docs/changelog` 与 `cli/commands/changelog`。
+- **官方其他 3 篇**：Google Cloud Blog 的 Build and query Looker from Antigravity with new plugin（2026-12-11）、Google Workspace Updates 的 Workspace 账号启用 Antigravity 与 AI discovery hub（2026-12-15）、Google Developers Blog 的 Bringing Google Antigravity to Your Eclipse IDE!（2026-12-03，前两轮漏收）。
+- **媒体 1 篇**：9to5Google 的 Antigravity 500 万周活、Gemini 额度重置与远程 agent 升级（2026-12-05，前两轮漏收）。
+- **社区 2 篇**：GitHub issue #1641 后台任务日志每秒全量重写导致大量磁盘写入（2026-11-18，含截至 12-15 的 25 条评论）与 issue #2579 对 CLI 1.5.31 修复的确认（2026-12-15）。
+
 以后待收：
 
-1. 文档其余 64 页（按分析需要再评估）：CLI 外围与命令（`cli/artifacts`、`cli/credits`、`cli/prompting`、`cli/statusline`、`cli/title`、`cli/troubleshooting`、`cli/vim-editor-mode`、`cli/commands/{changelog,codesearch,credits,effort,statusline,title,usage,voice}`）、SDK 的 `quickstart` 与 `examples`、`ide/*` 各单页（agent-side-panel、allowlist-denylist、browser、browser-recordings、extensions 各编辑器单页、review-changes-editor、separate-chrome-profile、tab、workflows）、`commands/*` 其余页（agy-customizations、antigravity-guide、browser、btw、generative-ui、goal、grill-me、learn、mcp-app-development）、`learn/*` 概念页与教程（how-agents-work、context-and-tokens、prompting、working-remotely、knowledge-work 及 build-* 教程）、`migration/firebase-studio-migration`，以及 install、faq、fork、plan、workspace、ssh、remote-control、sidecars、jupyter-notebooks、artifact-review、at-mentions、cheatsheet。
-2. 官方博客未收：纯模型更新（Gemini 3 Flash、3.1 Pro、3.5–3.8 Flash、Gemini 4 Argon、Neon；`gemini-4-argon-trillion-edge-graphs-and-tpu-kernels` 为研究案例）、Nano Banana Pro/3（图像模型）、案例文章（game development、visualizing、teamwork research、modernizing scientific code、leveling up 等）。其中部分可按分析需要补收。
-3. 媒体与社区：TechCrunch 2026-05-19 Antigravity 2.0 报道与 The Verge 2026-10-29 Jules 停止服务报道都只复述官方公告，未收；The Register 2026-09-17 四家编程智能体 0-click RCE（涉及多个产品，属 industry 候选）；用户论坛讨论帖（账户封禁/申诉主题在 2026-11–12 有较多新帖）；2026-12 用户报告 `antigravity-cli` 磁盘写入过大（GitHub issue #1641 与 Hacker News 讨论）尚未评估。
-4. 已收仓库 README 与文档的原文更新：重新取 README.md 最后提交日期/提交号，与 `updatedAt` 对比（2026-12-15 检查 CLI 与 SDK README 未变）。
+1. 官方文档：除更新日志（`docs/changelog`、`cli/commands/changelog`）外 sitemap 上的文档页已全部收齐（2026-12-16 第三轮）；以后定期核对 sitemap 新页面与已收文档的原文更新。
+2. 官方博客未收：纯模型更新（Gemini 3 Flash、3.1 Pro、3.5–3.8 Flash、Gemini 4 Argon、Neon；`gemini-4-argon-trillion-edge-graphs-and-tpu-kernels` 为研究案例）、Nano Banana Pro/3（图像模型）、案例文章（game development、visualizing、teamwork research、modernizing scientific code、leveling up、2026-12-15 三条 Gemini 4 科学研究文章等）。其中部分可按分析需要补收。
+3. 媒体与社区：TechCrunch 2026-05-19 Antigravity 2.0 报道与 The Verge 2026-10-29 Jules 停止服务报道都只复述官方公告，未收；The Register 2026-09-17 四家编程智能体 0-click RCE（涉及多个产品，属 industry 候选）；用户论坛讨论帖（账户封禁/申诉主题在 2026-11–12 有较多新帖）；Google Developers Blog 2026-12-10 AX 控制面文章（以 Antigravity CLI 跑本地与 GKE 示例，主体是 AX 非 Antigravity）与 2026-12-07 健康 agent 模拟评测文章（仅把 Antigravity 当评测运行环境）暂列候选；多产品评测如 CAPIT 2026-12-12 七模型 AGY vs Claude 评测、Braintrust 2026-12-04 Pi vs Antigravity MCP 对比、EyesInAI 24 任务四 agent 横评属 industry 候选。
+4. 已收仓库 README 与文档的原文更新：重新取 README.md 最后提交日期/提交号，与 `updatedAt` 对比（2026-12-15 检查 CLI 与 SDK README 未变；2026-12-16 未复查）。
 
 ## 媒体与社区检索
 
@@ -77,7 +84,8 @@ description: 收集 Google Antigravity（Google）的资料时使用：Google An
 - 首轮评估后的来源：
   - 媒体：The Register（Thomas Claburn 等，产品/价格/企业/安全线，多篇）、Cybernews 上手评测、TechCrunch I/O 报道。
   - 社区：Pillar Security 安全披露、Thomas Wiegold 个人博客实测、heyuan110 中文实测、Richard Seroter 个人博客评测（正文容器 `div.entry-content`，删去 `### Share this:` 之后内容）；`antigravity.codes` 等站点内容疑为 SEO/自动生成，不收。
-  - 尚可再评估：The Register 0-click RCE 报道（多产品，放 industry）；Google AI Developers Forum 上的具体用户问题帖；ZDNET 2025-11 首次体验（主要基于视频，未收）；GitHub issue #1641 磁盘写入问题。
+  - 尚可再评估：The Register 0-click RCE 报道（多产品，放 industry）；Google AI Developers Forum 上的具体用户问题帖；ZDNET 2025-11 首次体验（主要基于视频，未收）；GitHub issue #1641 磁盘写入问题已在第三轮收录，HN 讨论（item 50888073）与 follow-up #2579 已收。
+  - 官方公告补充渠道：Google Cloud Blog（插件与集成公告）、Google Workspace Updates（Workspace 账号与计费/管理公告，通过 Blogger feed）、Google Developers Blog（IDE 扩展与生态文章）。
 - 检索结果中的 SEO 横评站、AI 生成的「Best AI coding agents 2026」类榜单不收（2026-12-01 选品时见到大量此类页面，排名和模型版本互相矛盾）。
 
 ## 已知问题
@@ -95,6 +103,8 @@ description: 收集 Google Antigravity（Google）的资料时使用：Google An
 - **文档与博客 `sourceUrl` 尾部斜杠。** antigravity.google 的规范地址带尾部斜杠；`.md` 地址放在 `altUrls` 便于去重。
 - **文档 `.md` 里的外部 SVG 图片。** 2026-12-15 `marketplace` 页有一张 gstatic 的 Notion SVG 以 `<svg` 换行开头，`localize_images.py` 判为「不是图片」而保留远程地址；可从页面下载后手工存进 `images/` 并改链接。
 - **官方博客的 CTA。** 正文末尾的 CTA 有时单独成行（如 `[Browse the Marketplace]...[Download Antigravity]`），有时带正文句子的 `[Download Google Antigravity](...) to try...`，抽取后按行删去，并检查删去后是否留下悬空引用句。
+- **Google Cloud Blog 与 Google Workspace Updates。** Looker 插件一文直接用 `extract.py` 默认抽取后，删去页首分类、作者栏、Try Gemini CTA、嵌入代码块残留的 `Loading...` 和重复图片，以及页尾 `Posted in` 后的分类与相关文章。Workspace Updates 直接下载返回验证码，改走 Blogger feed；feed 的 `content.$t` 用 `markdownify` 转 Markdown 时无 alt 的 `<img>` 会丢失，且图片放在布局表格里，需要手工还原为图片行并去掉空表格；`h3` 保留为 `###`。
+- **GitHub issue 页面。** 网页内嵌 `script[type="application/json"]` 的 `payload.issueViewerRoute.data.repository.issue` 含 issue 正文、作者、状态、时间；评论在 `timelineItems.edges`（前段）与 `backTimelineItems.edges`（后段），按 `node.id` 去重后按 `createdAt` 排序，保留每条评论作者、时间标题。GitHub API 未登录会 403/限流，不用 API。
 
 ## 命名约定
 
