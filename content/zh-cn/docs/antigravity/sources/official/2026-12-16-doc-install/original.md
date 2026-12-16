@@ -1,0 +1,320 @@
+来源：https://antigravity.google/docs/install/
+取文：2026-12-16，直接下载（页面地址加 .md 取 Markdown）
+
+Authenticate
+
+Available on: Antigravity App, Antigravity CLI, IDE extensions (VS Code, Visual Studio, Eclipse, JetBrains, Android Studio, Zed, Xcode)
+
+Antigravity uses a unified authentication layer across **Antigravity App**, **Antigravity CLI**, and **Antigravity for IDEs**, so signing in on one local surface shares your credentials across your local environment. The **Antigravity SDK** authenticates per application using API keys, Google Cloud Application Default Credentials (ADC), or local models.
+
+Need to install Antigravity first?
+
+Follow the [Quickstart](https://antigravity.google/docs/getting-started) to download and install **Antigravity App**, **Antigravity CLI**, an **IDE Extension**, or the **Antigravity SDK**.
+
+* * *
+
+## Sign in by surface
+
+Select your surface below to authenticate your account, switch credentials, or configure headless and enterprise environments.
+
+### Antigravity App
+
+#### Personal Google Account
+
+1.  Launch **Antigravity App**.
+2.  Click **Sign in** to open the browser authentication flow.
+3.  Complete the browser-based OAuth flow using your personal Google Account (Free, Pro, or Ultra plan).
+4.  Once authenticated, the browser redirects back to Antigravity App. On first launch (`v2.30.0+`), select what best describes your work (or click **Skip** for the default **Software Engineering** setup) and confirm **Terms & Data Use** to configure your initial [interface layout](https://antigravity.google/docs/settings#interface-layout) and starter prompts on **Home** (refer to [Get started](https://antigravity.google/docs/getting-started)).
+
+Signing in with a Google Workspace account?
+
+Follow [Google Workspace user onboarding](https://antigravity.google/docs/workspace#sign-in-with-a-workspace-account) to sign in or request access—or [administrator setup](https://antigravity.google/docs/workspace#set-up-pay-as-you-go) to enable pay-as-you-go with prepaid credits in the Gemini Admin Console.
+
+Bring your own Gemini API key
+
+After signing in with a personal Google Account in the desktop **Antigravity App** (`v2.38.0+`), you can optionally add a personal Gemini API key under **Settings** > **Models** > **API Keys** to bill local conversations to your Gemini Developer API account instead of your Antigravity plan quota. This option is for personal Google Accounts only and isn’t available for Google Workspace or Gemini Enterprise accounts. Refer to [Bring your own Gemini API key](https://antigravity.google/docs/models#bring-your-own-gemini-api-key) for setup steps and limitations.
+
+#### Business, Google Workspace, and Gemini Enterprise account
+
+Google Antigravity uses a single sign-on (SSO) flow for business accounts across Google Workspace pay-as-you-go, Gemini Enterprise, and Google Cloud projects:
+
+1.  Start **Antigravity App** and choose your organization’s sign-in method:
+    *   **Google Workspace, Google Cloud, or Cloud Identity accounts**: Click **Continue with Google**.
+    *   **BYOID / Workforce Identity Federation (WIF)**: Skip **Continue with Google** (selecting it can route you to the wrong tenant). Click **Use enterprise SSO (Workforce Identity Federation)**, paste your organization’s **Workforce Identity Federation URL**, and click **Sign in with SSO**.
+2.  Complete authentication in your browser.
+3.  If your account has a single business plan (such as Workspace pay-as-you-go), Antigravity selects it automatically. Otherwise, on **Select plan**, choose how your session is billed and click **Next**:
+    *   **Your plans**: Select your Google Workspace pay-as-you-go plan, Gemini Admin Console plan, or Google Cloud console Gemini Enterprise license.
+    *   **Use a Google Cloud project ID**: Choose **Gemini Enterprise** to enter a Google Cloud Project ID and location (`Global`, `United States`, or `Europe`) for a self-assigned or project-scoped license, or choose **Gemini platform API** to pay per token on your own Google Cloud project (refer to [Pay As You Go](https://antigravity.google/docs/gemini-api)).
+
+Note
+
+**Plan and Project Switching**: To switch to a different plan, Google Cloud project, or location later, open **Settings > Account** and click **Manage** next to **Your plan** (or run `/logout` and sign back in when using the CLI). When connecting a Google Cloud project directly, ensure the **Gemini Platform API** (`aiplatform.googleapis.com`) is enabled in your project. See the [Enterprise guide](https://antigravity.google/docs/business) for full administrator setup, BYOID/WIF, and VPC Service Controls details.
+
+#### Application Default Credentials (ADC)
+
+For automated or headless workflows, you can authenticate Antigravity App using Google Cloud [Application Default Credentials](https://antigravity.google/docs/business/authentication#application-default-credentials-adc):
+
+1.  Generate local Application Default Credentials for your project:
+    
+    ```bash
+    gcloud auth application-default login --project {GCP_PROJECT}
+    ```
+    
+2.  Enable ADC in Antigravity App using either option:
+    *   Launch from a terminal with `export AGY_ADC_AUTH=true` (or `$env:AGY_ADC_AUTH = "true"` in Windows PowerShell).
+    *   Or enable the `enableAdc` user setting in `~/.gemini/config/config.json`:
+        
+        ```json
+        {
+          "userSettings": {
+            "enableAdc": true
+          }
+        }
+        ```
+
+### Antigravity CLI
+
+Antigravity CLI (`agy`) uses secure credentials and token profiles to communicate with the shared agent harness.
+
+#### Local silent keyring sign-in
+
+When launching `agy` on your local machine, the CLI attempts to access your operating system’s native secure keyring (such as Apple Keychain, Linux Secret Service/dbus, or Windows Credential Manager). If a valid token profile is found, the CLI authenticates your session silently without opening a browser.
+
+If no saved session is found:
+
+1.  Run `agy` (or run `/logout` first if you need to switch accounts).
+2.  Choose your sign-in method:
+    *   **Personal, Google Workspace, Google Cloud, or Cloud Identity accounts**: Select **Continue with Google** and pick your personal plan, [Google Workspace pay-as-you-go plan](https://antigravity.google/docs/workspace), [Gemini Enterprise license](https://antigravity.google/docs/business), or **Other billing options** to connect a Google Cloud project _(on earlier CLI versions, select **Google OAuth** for a personal account or **Use a Google Cloud project** → **Continue with Google Cloud** for business accounts)_.
+    *   **BYOID / Workforce Identity Federation (WIF)**: Skip **Continue with Google** (selecting it can route you to the wrong tenant). Select **Use Advanced SSO** (**Use advanced SSO config** on earlier CLI versions), enter your administrator’s provider path or URL at the **SSO Endpoint:** prompt, and press Enter.
+3.  Complete authentication in the web browser window that opens automatically.
+
+#### Signing in and checking status from the shell
+
+You can sign in or verify your authentication status directly from your shell without starting the interactive TUI:
+
+```bash
+# Open a browser to sign in
+agy login
+
+# Print the sign-in URL and paste the authorization code (for headless or SSH environments)
+agy login --no-browser
+
+# Check whether you are signed in (exits 0 if signed in, 1 otherwise)
+agy login --status
+```
+
+`--no-browser` and `--status` cannot be combined.
+
+#### Remote SSH OAuth flow
+
+When running over SSH, the CLI detects the remote connection environment. Because it cannot launch a local web browser, the CLI initiates a manual URL loop:
+
+1.  Launch `agy` in your remote terminal session.
+2.  The CLI detects the SSH environment and prints a unique, secure authorization URL.
+3.  Copy this URL and paste it into a web browser on your local machine.
+4.  Sign in with your approved credentials and complete the authentication.
+5.  The browser displays a unique alphanumeric authorization code.
+6.  Copy this code, return to your remote SSH terminal, and paste it into the prompt.
+
+#### Using a Gemini API key
+
+Run Antigravity CLI with your own Gemini API key instead of a signed-in Google account. Model requests go directly to the Gemini API, and the CLI never establishes an account session. This suits headless and CI runs, where no browser is available to complete a sign-in. Create a key in [Google AI Studio](https://aistudio.google.com/app/api-keys).
+
+To use a Gemini API key, you have to set a provider and an environment variable with the API key. Only setting a `GEMINI_API_KEY` environment variable on its own has no effect.
+
+##### Enable the Gemini API key
+
+1.  Set `modelProvider` to `gemini` in `~/.gemini/antigravity-cli/settings.json`:
+    
+    ```json
+    {
+      "modelProvider": "gemini"
+    }
+    ```
+    
+2.  Export your key as `GEMINI_API_KEY`:
+    
+    ```bash
+    export GEMINI_API_KEY="your-api-key"
+    ```
+    
+    This applies to the current shell only. Add the same line to your shell profile, such as `~/.zshrc` or `~/.bashrc`, to persist it across sessions.
+    
+    On Windows PowerShell, run `$env:GEMINI_API_KEY = "your-api-key"` instead. To persist the key for new terminals, run `setx GEMINI_API_KEY "your-api-key"`.
+    
+3.  Start the CLI:
+    
+    ```bash
+    agy
+    ```
+    
+
+The CLI skips the sign-in screen and opens the main interface directly. The header shows **Gemini API key** instead of your account email:
+
+![Antigravity CLI authenticated with a Gemini API key, with "Gemini API key" shown in the header in place of an account email](images/img-01-490a7b.png)
+
+> **Note:** When you use the authentication with a `GEMINI_API_KEY`, `/logout` has no effect because there is no stored session to clear.
+
+##### Point the CLI to a custom endpoint
+
+To send model requests to a different Gemini-compatible endpoint, set the `GOOGLE_GEMINI_BASE_URL` environment variable:
+
+```bash
+export GOOGLE_GEMINI_BASE_URL="https://your-endpoint.example.com"
+```
+
+On Windows PowerShell, run `$env:GOOGLE_GEMINI_BASE_URL = "https://your-endpoint.example.com"`.
+
+##### Revert to default authentication
+
+If you want to revert back to using the default account based authentication:
+
+1.  Remove `modelProvider` from `~/.gemini/antigravity-cli/settings.json`.
+2.  Restart the CLI to sign in to your account.
+
+> **Note:** The CLI cannot start if you unset the `GEMINI_API_KEY` environment variable, but still have the `modelProvider` set to `gemini`.
+
+##### Troubleshooting API key authentication
+
+| Symptom | Cause | Resolution |
+| --- | --- | --- |
+| The CLI exits at startup reporting that `GEMINI_API_KEY` is not set | `modelProvider` is `gemini` but the key is missing from the environment | Export `GEMINI_API_KEY`, or remove `modelProvider` to use the default authentication |
+| The CLI signs in normally and ignores the setting | `modelProvider` holds an unrecognized value | `gemini` is the only accepted value. Check the spelling and restart the CLI |
+| A key set through `GOOGLE_API_KEY` or a `.env` file has no effect | The CLI reads the credential only from `GEMINI_API_KEY` in the environment, and does not load `.env` files | Export `GEMINI_API_KEY` in your shell or shell profile |
+| Requests fail mid-session with a generic model error | The key is invalid, revoked, or lacks access to the requested model | Verify the key in Google AI Studio. The CLI checks only that the key is non-empty at startup, so an unusable key only surfaces on the first conversation |
+
+#### Application Default Credentials (ADC)
+
+For headless enterprise environments and automated terminal workflows, Antigravity CLI supports Google Cloud [Application Default Credentials](https://antigravity.google/docs/business/authentication#application-default-credentials-adc) (ADC):
+
+1.  Generate local ADC credentials for your project:
+    
+    ```bash
+    gcloud auth application-default login --project {GCP_PROJECT}
+    ```
+    
+2.  Enable ADC in the CLI by setting `AGY_ADC_AUTH=true` (and optionally `GOOGLE_CLOUD_QUOTA_PROJECT` and `GOOGLE_CLOUD_LOCATION`):
+    
+    ```bash
+    export AGY_ADC_AUTH=true
+    ```
+    
+    On Windows PowerShell, run `$env:AGY_ADC_AUTH = "true"`.
+3.  To sign out of ADC on the CLI, unset the environment variable (`unset AGY_ADC_AUTH`, or `Remove-Item Env:AGY_ADC_AUTH` in PowerShell) and restart your terminal session.
+
+#### Managing your session (logging out)
+
+Terminating your session clears active credentials and local cache directories. To disconnect your account and purge saved authentication profiles from your operating system’s keyring, run `/logout` in the CLI prompt box or `agy logout` from your shell:
+
+```bash
+agy logout
+```
+
+#### Installation flags
+
+When executing the CLI installation scripts (see [Quickstart](https://antigravity.google/docs/getting-started?tab=cli#setup)), you can append the following customization flags:
+
+*   `--skip-aliases`: Bypasses shell profile alias purging (prevents the script from purging or updating legacy `agy` or `antigravity` shell aliases).
+*   `--skip-path`: Bypasses shell profile `PATH` appending (prevents the script from modifying your shell profile’s dynamic environment variables).
+
+On Windows, download the script first so that you can pass a flag to it. In PowerShell:
+
+```powershell
+irm https://antigravity.google/cli/install.ps1 -OutFile install.ps1; powershell -ExecutionPolicy Bypass -File .\install.ps1 --skip-path; del install.ps1
+```
+
+In Command Prompt:
+
+```cmd
+curl -fsSL https://antigravity.google/cli/install.cmd -o install.cmd && install.cmd --skip-path && del install.cmd
+```
+
+### For IDEs
+
+#### Unified sign-in across IDE extensions
+
+Antigravity uses a unified authentication system across all [IDE extensions](https://antigravity.google/docs/ide/extensions) ([Visual Studio Code](https://antigravity.google/docs/ide/extensions/vscode), [IntelliJ-based IDEs](https://antigravity.google/docs/ide/extensions/jetbrains), [Android Studio](https://antigravity.google/docs/ide/extensions/android-studio), [Visual Studio](https://antigravity.google/docs/ide/extensions/visual-studio), [Zed](https://antigravity.google/docs/ide/extensions/zed), [Xcode](https://antigravity.google/docs/ide/extensions/xcode), and [Eclipse](https://antigravity.google/docs/ide/extensions/eclipse)), the Antigravity CLI, and Antigravity App.
+
+*   **Individual developers**: Sign in with your personal Google Account from your editor’s Antigravity panel or AI agent settings to complete authentication in your default web browser.
+*   **Business and enterprise teams**: Sign in with **Continue with Google** using your [Google Workspace or Gemini Team plan](https://antigravity.google/docs/workspace#sign-in-with-a-workspace-account) or **Gemini Enterprise** account (including BYOID / Workforce Identity Federation).
+
+For step-by-step sign-in instructions for your editor, see [Authentication and licensing on IDE extensions](https://antigravity.google/docs/ide/extensions#authentication-and-licensing) and [Enterprise authentication](https://antigravity.google/docs/business/authentication).
+
+### Antigravity SDK
+
+#### Programmatic authentication
+
+The **Google Antigravity SDK** (`google-antigravity`) supports the following authentication methods for Python 3.10+ applications. For endpoint precedence, `GeminiAPIEndpoint`, and `VertexEndpoint` options, see [SDK authentication](https://antigravity.google/docs/sdk/authentication) and the [SDK overview](https://antigravity.google/docs/sdk/overview):
+
+1.  **Gemini Developer API key**: Export `GEMINI_API_KEY` in your environment (or pass `LocalAgentConfig(api_key="...")`) before initializing `Agent`:
+    
+    ```bash
+    export GEMINI_API_KEY="your_api_key_here"
+    ```
+    
+    On Windows PowerShell, run `$env:GEMINI_API_KEY = "your_api_key_here"`.
+2.  **Gemini Platform API (Express Mode)**: Pass `vertex=True` with an `api_key` on `LocalAgentConfig` (or configure `VertexEndpoint(api_key="...")` inside `ModelTarget`) to authenticate without setting a Google Cloud project, location, or Application Default Credentials:
+    
+    ```python
+    from google.antigravity import Agent, LocalAgentConfig
+    
+    config = LocalAgentConfig(
+        vertex=True,
+        api_key="your_api_key_here",
+    )
+    ```
+    
+3.  **Gemini Platform API (Standard Mode with ADC)**: Pass `vertex=True` with your Google Cloud `project` and `location` on `LocalAgentConfig` (or configure `VertexEndpoint(project="...", location="...")`) to route requests to a regional endpoint using Application Default Credentials:
+    
+    ```python
+    from google.antigravity import Agent, LocalAgentConfig
+    
+    config = LocalAgentConfig(
+        vertex=True,
+        project="your-gcp-project",
+        location="us-central1",
+    )
+    ```
+    
+    You can also configure Standard Mode through environment variables (explicit `LocalAgentConfig` arguments take precedence):
+    
+    ```bash
+    # Either GOOGLE_GENAI_USE_VERTEXAI or GOOGLE_GENAI_USE_ENTERPRISE enables Gemini Enterprise.
+    export GOOGLE_GENAI_USE_VERTEXAI=True
+    export GOOGLE_CLOUD_PROJECT="your-gcp-project"
+    export GOOGLE_CLOUD_LOCATION="us-central1"
+    gcloud auth application-default login
+    ```
+    
+    On Windows PowerShell, set each variable with `$env:NAME = "value"` instead of `export NAME="value"`.
+4.  **Local models (offline, no API key required)**: Run agents directly on-device using `LiteRTAgentConfig` or connect to a local OpenAI-compatible server (`Ollama`, `LM Studio`, `vLLM`) using `LocalOpenAIAgentConfig`. See [Local models](https://antigravity.google/docs/sdk/local-models).
+
+* * *
+
+## Next steps
+
+[
+
+Get started
+
+Quickstart
+
+Install Antigravity and complete your first end-to-end agent workflow.
+
+](https://antigravity.google/docs/getting-started)[
+
+Models
+
+Choose a model
+
+Configure Gemini 4 Neon, Gemini 4 Carbon, Gemini 4 Hydrogen, Claude, and reasoning effort.
+
+](https://antigravity.google/docs/models)[
+
+Cloud & APIs
+
+Build with Google
+
+Connect Vertex AI, Cloud Run, Firebase, and Google Cloud MCP tools.
+
+](https://antigravity.google/docs/build-with-google)

@@ -1,0 +1,218 @@
+来源：https://antigravity.google/docs/learn/
+取文：2026-12-16，直接下载（页面地址加 .md 取 Markdown）
+
+Learn with Antigravity
+
+Effective work with AI agents starts with how you frame problems, share the right context, and verify outputs. Use **Learn** to build practical AI fundamentals, choose the right Antigravity setup for writing, research, or coding, and apply both in step-by-step guides you can launch directly in Google Antigravity.
+
+## Choose your path
+
+| Your goal | Start here | What you get |
+| --- | --- | --- |
+| **Writing, research, and everyday knowledge work** | [Getting started with Knowledge Work](https://antigravity.google/docs/learn/knowledge-work) and [Knowledge Work guides](#knowledge-work-guides) | Day-1 workspace setup, Google Workspace connections, inline document review, safe team sharing, and a 10 to 15 minute walkthrough with a sample folder. |
+| **New to AI agents** | [AI foundations](#ai-foundations) in order | Core mental models for prompting, context hygiene, tools, and verification. |
+| **Matching features to a task** | [Choosing your workflow](#choosing-your-workflow) | Side-by-side guides for picking where to work, adding extensions, using multiple agents, working remotely, setting permissions, and setting up Knowledge Work. |
+| **Learn by building software** | [Build guides](#build-guides) | Playable 3D worlds and real-time browser games built from an empty folder with runnable prompts. |
+| **Scaling existing workflows** | [Context windows and tokens](https://antigravity.google/docs/learn/context-and-tokens) and [Verification and guardrails](https://antigravity.google/docs/learn/verification-and-guardrails) | Antigravity context commands (`/compact`, `/btw`), sandboxing, hooks, and review gates. |
+
+* * *
+
+## AI foundations
+
+Start here to sharpen your mental models for prompting, context hygiene, multi-agent coordination, and verification guardrails. These fundamentals apply across every Antigravity surface and any frontier model.
+
+[
+
+Foundations
+
+Prompting and instructions
+
+Turn vague requests into clear specifications using goals, constraints, rules, and examples.
+
+](https://antigravity.google/docs/learn/prompting/)[
+
+Foundations
+
+Context windows and tokens
+
+Understand how models read tokens, keep active context focused, and avoid context bloat.
+
+](https://antigravity.google/docs/learn/context-and-tokens/)[
+
+Agents
+
+How AI agents work
+
+See how agents plan, call tools, connect via MCP, and split work across parallel swarms.
+
+](https://antigravity.google/docs/learn/how-agents-work/)[
+
+Quality
+
+Verification and guardrails
+
+Pair automated tests, live browser checks, permissions, hooks, and sandboxing to ship reliable code.
+
+](https://antigravity.google/docs/learn/verification-and-guardrails/)
+
+* * *
+
+## Choosing your workflow
+
+Pick the simplest setup for the task in front of you: where to work, how to extend Antigravity, when to use multiple agents, how to work remotely, what can run without asking, and how to set up the Knowledge Work workspace.
+
+[
+
+Workflows
+
+Choosing a surface
+
+Compare the desktop App, terminal CLI, code-editor extensions, and Python library (SDK), and see what carries over when you switch.
+
+](https://antigravity.google/docs/learn/choosing-a-surface/)[
+
+Workflows
+
+Extending Antigravity
+
+Start with built-in tools, then add only what you need: skills, external connections (MCP), interactive panels, background helpers, or plugins.
+
+](https://antigravity.google/docs/learn/extending-antigravity/)[
+
+Workflows
+
+Choosing an agent pattern
+
+Match your task to a single chat, Orchestrator (planner + fast model), /boost for one tough problem, /swarm for collaborating helpers, or /run-workflow for repeatable multi-step runs.
+
+](https://antigravity.google/docs/learn/choosing-an-agent-pattern/)[
+
+Workflows
+
+Working remotely
+
+Choose between Connect over SSH, Remote Control, and Remote Agents based on where you type and where Antigravity works.
+
+](https://antigravity.google/docs/learn/working-remotely/)[
+
+Workflows
+
+Permissions and unattended runs
+
+Set how much Antigravity can do without asking, and pick between in-chat timers (/schedule), background jobs (/automation), and one-shot terminal runs (agy -p).
+
+](https://antigravity.google/docs/learn/permissions-and-unattended-runs/)[
+
+Knowledge Work
+
+Getting started with Knowledge Work
+
+Set up the Knowledge Work layout, connect local folders and Google Workspace, review drafts with inline comments, and share work safely with teammates.
+
+](https://antigravity.google/docs/learn/knowledge-work/)
+
+* * *
+
+## Build guides
+
+Move from concepts to working software. Each guide builds a complete project from an empty folder using runnable prompts in Google Antigravity.
+
+[
+
+![Skycrest Archipelago at Golden Sunset showing a low-poly pine island, floating sky islands with glowing crystals, and a flying glider.](images/img-01-37f2ab.webp)
+
+Build guide
+
+Build a playable 3D browser world
+
+Build a playable Three.js archipelago with glider physics and three sky presets from an empty folder in one /swarm prompt, then verify it live with /browser.
+
+1 prompt/swarm + /browserApp & CLI
+
+Open build guide
+
+](https://antigravity.google/docs/learn/build-3d-browser-world/)
+
+[
+
+![BounceOdds dark-glass pegboard game showing a glowing bouncing ball, live Left vs. Right odds sparkline, 50-share trading controls, and automated bot tape feed.](images/img-02-51fc7b.webp)
+
+Build guide
+
+Build a live bouncing-ball odds game
+
+Build BounceOdds, a zero-dependency Node.js and HTML5 Canvas prediction market game with live SSE odds and three rival bots, using /plan to lock down architecture and /browser for a targeted smoke check.
+
+1 prompt/plan + /browserApp & CLI
+
+Open build guide
+
+](https://antigravity.google/docs/learn/build-live-bouncing-ball-odds-game/)
+
+[
+
+![Kyoto Twilight poster centered on an Ambient Dark backdrop under a frosted dark-glass 1 flat poster to 3D pop-out title pill, showing a vermilion Torii gate, stone steps, lantern, and calico cat.](images/img-03-b59592.webp)
+
+Build guide
+
+Build a 3D pop-out poster studio
+
+Build a zero-dependency Node.js studio powered by Nano Banana 3 that splits flat posters into editable floating 3D layers, using /rewind to snap bold visual experiments back cleanly and /copy btw to paste tailored layer-swap prompts.
+
+1 prompt/rewind + /copyApp & CLI
+
+Open build guide
+
+](https://antigravity.google/docs/learn/build-3d-pop-out-poster-studio/)
+
+* * *
+
+## Knowledge Work guides
+
+Practice everyday knowledge work workflows with downloadable sample files. Follow step-by-step guides built for writing, research, and team review in the Antigravity App.
+
+[
+
+![Google Antigravity Knowledge Work hands-on guide title card on an Ambient Dark backdrop reading Draft a launch brief from messy files, four source files, one ready-to-share brief.](images/img-04-f9812e.webp)
+
+Knowledge Work guide
+
+Draft a launch brief from messy files
+
+Turn four sample launch files into a polished one-page brief in 10 to 15 minutes, refine it with inline draft comments, and package it for team review.
+
+10 to 15 minSample folderApp only
+
+Open guide
+
+](https://antigravity.google/docs/learn/draft-a-launch-brief/)
+
+* * *
+
+## Ready to go deeper?
+
+[
+
+Setup
+
+Get started
+
+Install the Antigravity App, CLI, or IDE extensions and run your first task.
+
+](https://antigravity.google/docs/getting-started/)[
+
+Models
+
+Choose a model
+
+Compare frontier models, Orchestrator mode, and reasoning effort controls across plans.
+
+](https://antigravity.google/docs/models/)[
+
+Workflows
+
+Slash commands
+
+Explore built-in workflow commands including /plan, /swarm, /browser, /btw, and /compact.
+
+](https://antigravity.google/docs/slash-commands/)
