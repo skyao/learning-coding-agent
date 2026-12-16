@@ -13,13 +13,15 @@ description: 收集 Cursor（2026-11-30 起改名 Grok Build）的资料时使�
 | --- | --- |
 | 优先级 | P0（见 `skills/collect-sources/references/tracking.md`） |
 | 产品目录 | `content/zh-cn/docs/cursor/`（2026-12-01 建立） |
-| 最后收集日期 | 2026-12-15（第三批，50 篇；累计 137 篇；更新日志合辑 4 篇已于 2026-12-16 移除） |
+| 最后收集日期 | 2026-12-16（第四批，71 篇；累计 208 篇；更新日志合辑 4 篇已于 2026-12-16 移除） |
 
 首轮按用户 2026-12-13 的决定「精选约 40 篇」：官方博客 26 篇（2026 年为主，含 harness、云 agent、安全、路由、模型等主题）、官方文档 12 页、改名公告 1 篇、媒体 2 篇。
 
 第二批（2026-12-15，46 篇）：官方博客 22 篇（补齐首轮待收的 2023–2025 年与 2026 年关键文章，以及 SDK、云端环境、Design Mode），文档 15 页（Agents Window 的 Origin、worktrees、permissions.json、Extension API、models 与 pricing；Terminal UI 的 features 机制页），`grok.com/news` 9 篇（原 Grok Build 的 CLI、插件市场、Agent Dashboard、/goal、开源、Workflows、Memory、后量子迁移与 SDLC，经 Wayback 抓取）。原另有更新日志合辑 3 篇，已于 2026-12-16 按用户决定移除（更新日志不收集、不翻译、不分析）。
 
 第三批（2026-12-15，50 篇）：官方博客 16 篇（automations、security-agents、Bugbot 两篇、canvas、organizations、browser-visual-editor、jetbrains-acp、ios-mobile-app、self-hosted-cloud-agents、cloud-agent-development-environments、increased-agent-usage、better-models-ambitious-work、cursor-support、Teams 定价与 Cursor Start 印度套餐）、文档 33 页（Terminal UI 的 plan mode、remote control、dashboard、worktrees、hooks、MCP servers、status line、headless/CLI、settings 及其 reference、modes and commands、whats-new、enterprise；Agents Window 的 agent review、plan/debug/design mode、Browser、Canvas、voice chat、plugins 与插件参考、.cursorignore、第三方 hooks、automations、self-hosted machines、cloud environment setup、security review、rollouts、PR 路由审批、evals、SDK Bridge）、社区实测 1 篇（Kingy.ai 对重写版 Agents Window 的切换计时、worktree 恢复与文件选择器测试）。原另有更新日志合辑 1 篇，已于 2026-12-16 按用户决定移除。
+
+第四批（2026-12-16，71 篇）：官方博客 16 篇（Composer 2 发布与技术训练系列：Composer 2、real-time RL、autoinstall；Bugbot Autofix、用法计费更新与 6 月性能更新；multi-agent kernels、warp decode、Mixture-of-Kittens、Git at any scale；Cursor Router；Notion 用 SDK 嵌入编程智能体；Firetiger 加入 Cursor、Cursor 与 SpaceX 模型训练合作；Navan 与 Basis 两篇客户案例，取正文并删去侧栏数据卡片）、文档 55 页（Terminal UI 剩余的主题、快捷键、终端支持、ZDR 视频存储；Agents Window 的窗口、提示、安全、终端与搜索工具；Agent SDK 的概览、构建、部署、Cloud Agents/GitHub/Slack/peer agents 指南及配置、工具、hooks、instructions、subagents、sessions、memory、skills 参考；Cloud Agents 的能力、OIDC 令牌、跨仓库访问、安全概览、基础配置、HTTP secrets、代码中配置、自托管运行位置、computer use、Kubernetes；平台安全概览、网络控制、OAuth 应用、会话管理；企业控制项、自定义角色、IAM、LLM 安全控制、按仓库控制、隐私与数据治理；Origin 的 agents、PR、git、访问策略、设置、CLI、代表用户操作与 Grants API；GitHub、Slack 集成与 Bugbot）。本轮按用户 2026-12-16 要求不再采集 2026 年以前的资料；Grok 4.5/4.6 模型公告与 model card 按模型收录原则未收，客户案例与认证营销资料逐篇判断后只收 Navan、Basis 两篇有可核对产品细节的，详见待收与报告。
 
 ## 背景（2026-12-13 按一手资料核实）
 
@@ -33,6 +35,7 @@ description: 收集 Cursor（2026-11-30 起改名 Grok Build）的资料时使�
 ## 收录范围
 
 - 收：Cursor/Grok Build 的博客（产品、研究、公司类）、文档中描述机制与配置的页面、收购与改名的一手公告、专门写 Cursor 的媒体实测与一手报道。
+- 时间范围：不采集 2026 年以前的资料（用户 2026-12-16 要求；已入库的旧页面保留不动，不再补收旧博客、旧公告）。文档按现行页面收集，以收集日期记 `date`。
 - 更新日志（`cursor.com/changelog`、`grok.com/product/build/changelog` 及按版本汇总的合辑）不收、不翻译、不分析（用户 2026-12-16 决定，量太大；已收的 4 篇 changelog 合辑已移除）。单独成篇的官方博客发布公告不属此类。
 - Cursor 自研模型（Composer 系列，及改名后的 Grok 4.x 相关文章）：随产品发布、讲明在 Cursor 中如何使用的收；只讲模型能力与跑分的不收。
 - 官方客户案例（`/blog/topic/customers`）、合规认证（AIUC-1、Gartner MQ）、CFO Council、IDC MarketScape、The Total Economic Impact 类内容：属营销，暂未收，下一轮按「是否有可核对的产品细节」逐篇判断。
@@ -80,8 +83,8 @@ description: 收集 Cursor（2026-11-30 起改名 Grok Build）的资料时使�
 ## 待收（下一轮）
 
 - 更新日志不收集、不翻译、不分析（2026-12-16 决定），不再列入待收。
-- 博客：其余产品/研究文章（`bugbot-autofix`、`bugbot-updates-june-2026`、`may-2026-bugbot-changes`、`bugbot-out-of-beta`、`router`、`reward-hacking-coding-benchmarks` 等）；技术基础设施/研究（`mixture-of-kittens`、`warp-decode`、`multi-agent-kernels`、`real-time-rl-for-composer`、`tab-rl`、`kernels`、`bootstrapping-composer-with-autoinstall`）；Grok 4.5/4.6/4.7 模型公告与 model card 按模型收录原则逐篇判断（实际看只讲模型能力与跑分，暂未收）；公司、定价、客户案例与认证营销（`firetiger`、`aiuc-1`、`series-d`、`cfo-council`、Gartner、CFO Council、各类客户案例）暂未收，需逐篇判断；2024–2025 年更早的旧博客（如 `series-a` 至 `series-c`、`instant-apply`、`problems-2023/2024`、`tab-update`、`java`、`gpt-5`、`aug-2025-pricing` 等）未收。
-- 文档：Terminal UI 剩余的 `features/theming`、`keyboard-shortcuts`、`cli/terminal-support`、`settings/zdr-video-storage`；Agents Window 剩余的 `agent/agents-window`、`agent/prompting`、`tools/terminal`、`tools/search`、cloud agent 的设置/安全/自托管子页、Origin 子页与 API、SDK 的 TypeScript/Python 参考与 API 概览、Bugbot 页面、企业子页、模型页与 guides/help 页面。
+- 博客：2026 年剩余的客户案例与认证/营销类文章（`salesforce`、`dropbox`、`nvidia`、`box`、`stripe`、`planetscale`、`money-forward`、`amplitude`、`nab`、`paypal`、`faire`、`wayfair`、`coinbase`、`vercel`、`imdex`、`nokia`、`grab`、`aiuc-1`、`cursor-leads-gartner-mq-2026`、`cfo-council`）、Grok 4.5/4.6 模型公告与 model card（按模型收录原则暂未收）、`grok-4-5`/`grok-4-6` 相关；2024–2025 年的旧博客不再补收（用户 2026-12-16 要求）。
+- 文档：Terminal UI 已收齐；Agents Window 剩余的 cloud agent 子页（`settings`、`metadata`、`security-network`、`private-connectivity`、`builds`、`self-hosted/integrations`、`self-hosted/my-machines`、`self-hosted/pool`、`self-hosted/worker-reference`、`apps`、`vpn`、`windows`、`mobile`、`api/endpoints`、`api/v0`、`api/webhooks`）、Origin 其余子页与 API（`origin/apps`、`origin/apps/build-app`、`origin/apps/publish`、`origin/clonekit-ci`、`origin/create-repository`、`origin/mirror-github`、`origin/gt-cli`、`origin/cli/reference/*`、`api/origin`、`api/origin/mcp`、`api/origin/mcp/tools` 等）；SDK 其余参考与指南（`reference/access`、`artifacts`、`channels`、`connections`、`evals`、`extensions`、`project-layout`、`schedules`、`limits`、`http-api`、`cli`、`guides/*`、`templates/*`、`troubleshooting`）；安全剩余（`security/api-keys`、`security/trusted-issuers` 及子页、`security/workload-identity`、`vulnerability-remediation`）；企业剩余（`deployment-patterns`、`model-and-integration-management`、`network-configuration`、`opentelemetry-export`、`organization-groups`、`security-hardening`、`organizations`、`teams-vs-enterprise`、`pooled-usage`）；其余集成页、`customizing/aws-bedrock`、`mcp/install-links`、`reference/deeplinks`、`reference/keyboard-shortcuts`、模型页、`guides/*`、`help/*`、`learn/*`、团队/组织 Admin API 页。
 - `grok.com/news` 其余 Build 相关：`grok-build-mode`、`grok-build-for-everyone`（消费端生成应用，暂未收，待用户判断）、`idc-marketscape-leader-*`、`total-economic-impact`（分析师营销，未收）、`composer-2-5`（与已收博客重复）、`grok-build-0-1`（模型 API 发布）、`x-subscription`（套餐，含多产品）。
 - 媒体：收购完成的一手报道（Reuters/Bloomberg 付费墙或 401）、改名的独立报道（Business Insider 付费墙、9to5Mac 只是复述公告；TheNextWeb 经 Wayback 抓取后内容基本复述公告，未收）、DevOps.com 关于改名的报道、OpenAI 关于 Cursor 模型供应的公告（`openai.com/blog/our-decision-on-cursor-following-its-acquisition-by-spacex`，属另一厂商的官方帖，是否收与放哪个目录需用户决定）。Claroc 报告的 Grok Build 应用默认公开暴露属聊天里的 Build mode（生成应用平台），按 tracking.md 未收，是否收由用户决定。
 - 社区：Kingy.ai 的 Agents Window 实测已收；可继续找第三方对 Cursor/Grok Build harness、router、自托管机器的独立实测或源码分析。
