@@ -26,7 +26,8 @@ description: 收集 Claude Code（Anthropic）的资料时使用：Claude Code �
 
 ## 收录范围
 
-- 收：Claude Code 的发布与更新公告、官方文档、更新日志、Anthropic 工程博客中讲 Claude Code 或 agent harness 设计的文章、专门写 Claude Code 的报道与实测。
+- 收：Claude Code 的发布与更新公告、官方文档、Anthropic 工程博客中讲 Claude Code 或 agent harness 设计的文章、专门写 Claude Code 的报道与实测。
+- 更新日志（`CHANGELOG.md`、文档站 changelog 页）不收、不翻译、不分析（用户 2026-12-16 决定，取代 2026-12-02 的整篇一页做法；已收的 `2026-12-02-changelog` 已移除）。`claude.com/changelog/<slug>` 中单独成篇的产品更新仍按普通官方资料收集。
 - Claude Agent SDK：讲它作为 Claude Code 内核、或基于它构建编程智能体的资料收；只讲通用 agent 开发的不收。
 - Claude 模型发布：按 tracking.md 的模型原则，只收明确说明与 Claude Code 相关的部分。
 - 其他 Anthropic 产品（Claude Cowork、Claude Duet 等）不收；Claude Duet 在 learning-personal-agent 中跟踪。
@@ -37,7 +38,7 @@ description: 收集 Claude Code（Anthropic）的资料时使用：Claude Code �
 | 渠道 | 地址 | 内容 | 抓取方法 |
 | --- | --- | --- | --- |
 | 官方文档 | `code.claude.com/docs/en/<页面>`（旧地址 `docs.anthropic.com/en/docs/claude-code` 重定向到这里） | 227 页（2026-12-15），索引在 `code.claude.com/docs/llms.txt` | 页面地址加 `.md` 直接取 Markdown；2026-12-14 取到的 `.md` 开头多了一段给 agent 的 YAML frontmatter（search API 说明），连同「Documentation Index」引用块一起删去，唯一的一级标题降为普通文本；图片链接里的 `\&` 先换成 `&` 再下载 |
-| 更新日志 | `github.com/anthropics/claude-code` 的 `CHANGELOG.md`；文档站 `/docs/en/changelog` 由它生成 | 459 个版本（0.2.21–2.1.347），约 166 万字符 | `raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md`；版本标题不带日期，日期从 `registry.npmjs.org/@anthropic-ai/claude-code` 的 `time` 字段取（8 个早期版本查不到） |
+| 更新日志 | `github.com/anthropics/claude-code` 的 `CHANGELOG.md`；文档站 `/docs/en/changelog` 由它生成 | 逐版更新日志 | **不收**（2026-12-16 决定；不翻译、不分析）；不要抓取或更新 |
 | 开发者博客 | `claude.dev/blog/<slug>` | 工程实践：代码评审与审批、harness 设计、验证、云会话、多智能体 | 页面提供同名的 `<slug>.md`（页内「Copy markdown」），直接下载；`.md` 开头是 `Author/Published/URL` 列表和一条 `---`，删去；一级标题降为普通文本；部分文章的图表在 `.md` 里以斜体「*Figure: …*」文字说明代替图片，照录，不收图 |
 | 产品更新 | `claude.com/changelog/<slug>`；按产品筛选 `?product=claude-code` | 功能发布、管理控制、版本与计划要求 | 直接下载网页后 `extract.py`；正文很短，删去页首的 Product/Feature/Surface/Department/Account type 标签、Related links/Share 和页尾「Earlier updates」列表。页面不署名，`author` 写「未署名」。列表首屏 20 条，没有可用的分页参数；`claude.com/changelog/rss.xml` 返回最近 48 条的标题和链接，但 `pubDate` 是入库/更新时间，不是页面显示的发布日期，日期仍以页面为准；更早的条目从 `claude.com/sitemap.xml` 或站内链接找 |
 | 工程博客 | `anthropic.com/engineering/<slug>`；部分文章移到 `/research/` | harness、上下文工程、权限与沙箱 | 列表页的 slug 在 Next.js 内嵌数据里（`slug…current`），`anthropic.com/sitemap.xml` 不含 engineering；直接下载后 `extract.py` |
@@ -47,17 +48,18 @@ description: 收集 Claude Code（Anthropic）的资料时使用：Claude Code �
 
 ## 收集进度
 
-第一批（2026-12-02）收 52 篇，除更新日志外全部待翻译：
+2026-12-16 按用户决定移除更新日志 1 篇（`2026-12-02-changelog`），此后不收集、不翻译、不分析更新日志；下文早期批次中关于更新日志的数量与更新记录仅作历史保留。
+
+第一批（2026-12-02）收 51 篇（原 52 篇，含已移除的更新日志）：
 
 - 文档 22 页：overview、how-claude-code-works、features-overview、context-window、memory、sessions、best-practices、large-codebases、sub-agents、agent-teams、hooks-guide、skills、mcp、plugins/overview、permissions、permission-modes、sandboxing、checkpointing、tools-reference、claude-code-on-the-web、agent-sdk/overview、agent-sdk/agent-loop。
 - 工程博客 10 篇：auto mode、sandboxing（Beyond permission prompts）、How we contain Claude、Effective context engineering、Effective harnesses for long-running agents、Harness design for long-running apps、Writing tools for agents、Agent Skills、Claude Code 质量问题复盘（2026-04-23）、C 编译器（agent teams）。
 - claude.com 文章 13 篇：Web 版、plugins、subagents 用法、routines、dynamic workflows、agent view、auto mode 成为默认、mods、Slack、桌面版重设计、self-hosted environments、How Anthropic teams use Claude Code、Building agents with the Claude Agent SDK。
 - 新闻 6 篇：Claude 3.7 Sonnet and Claude Code、Introducing Claude 4（Claude Code GA）、Enabling Claude Code to work more autonomously、收购 Bun、Team/Enterprise 管理控制、Claude Code Security。
-- 更新日志整篇一页（`2026-12-02-changelog`）。用户 2026-12-02 决定：更新日志不太关注，不逐版本收、不全文翻译（`translation: 不需要`），只需要知道哪些版本有较大的特性增加；这份总结属于分析，由分析一侧按需整理。以后更新时覆盖 `original.md`，更新 `updatedAt`。
 
 判定为重复：`anthropic.com/engineering/claude-code-best-practices` 重定向到文档 best-practices；`anthropic.com/engineering/building-agents-with-the-claude-agent-sdk` 重定向到 claude.com 同名文章；claude.com 的「Beyond permission prompts」（标 2025-10-08）与工程博客 sandboxing 是同一篇的两个版本，只收工程博客版。地址都记在对应页面的 `altUrls`。
 
-第二批（2026-12-14，增量）新收 11 篇、更新 1 篇，除更新日志外全部待翻译：
+第二批（2026-12-14，增量）新收 11 篇、更新更新日志 1 篇（更新日志已于 2026-12-16 移除）：
 
 - claude.dev 开发者博客 2 篇（2026-12-14 新发现的渠道）：Our PRs doubled every 45 days（12-08，Mohamed Hegazy，代码评审与 Claude Approvals）、Unhobbling agent harnesses（12-08，Lance Martin，harness 反模式与 harness-audit/prompt-audit）。
 - claude.com 文章 1 篇：Understanding the business value of Claude Code（12-03，IDC 委托的研究，四家企业的 SDLC 数据）。
@@ -69,7 +71,7 @@ description: 收集 Claude Code（Anthropic）的资料时使用：Claude Code �
 
 第二批没收的：claude.com/changelog 的 status page uptime 条目（运维计量方式，不是产品功能）；「Also shipped this week: December 7–11」（多产品周报，Claude Code 部分与 changelog 重复）；AI Tracker、sysnote、darkfactory、AI Gazette、claude-news.today、aftergradient、aiparabellum 等聚合站或疑似 AI 生成的内容；Sulat 对 harness 指南的七模型复现（有实验数据，但页面不署名作者，无法确认来源）；The New Stack 的 harness 报道（正文被站点拒绝直接下载，且主要是官方文章的转述）。
 
-第三批（2026-12-15，补充）新收 24 篇、更新 1 篇，除更新日志外全部待翻译：
+第三批（2026-12-15，补充）新收 24 篇、更新更新日志 1 篇（更新日志已于 2026-12-16 移除）：
 
 - claude.dev 开发者博客 4 篇：A practical guide to shipping with Claude Code（11-24，Addy Osmani，`/ship`、`/steward`、REVIEW.md 与工作流偏好）、How the Claude Code team thinks about verification（11-16，E2E/属性/差分测试与验证机制）、How the Claude Code team does code review（10-15，按风险分层的评审流程与人工保留环节）、Claude Code in the cloud（10-06，云会话原理、七种工作流与 GitHub 连接）。
 - claude.com 文章 5 篇：Introducing Claude Ship（11-23，Code Review、PR Steward、Claude Approvals 与 `/ship`）、The enterprise guide to securing coding agents（11-23，安全风险与治理指南）、Claude Opus 5.5 coding sessions（09-24，Claude Code 使用趋势与缓存成本）、Claude Code 支持 artifacts（06-18）、How Claude Code works in large codebases（05-14，大代码库部署模式）。
@@ -80,7 +82,7 @@ description: 收集 Claude Code（Anthropic）的资料时使用：Claude Code �
 
 第三批没收的：新检索到的 `plugins-api-is-generally-available`（Enterprise 插件管理 API，页面不提 Claude Code）、`auto-model-router-beta` 与 claude.com 文章 `auto-model-router`（Claude Enterprise 统一体验的模型路由，非 Claude Code）、`dont-let-infrastructure-slow-down-your-agent-build`（Claude Platform 的 agent 基础设施，非 Claude Code）；`tags-on-chats-and-sessions-beta`（跨 chat / Claude Code session / Cowork 的 Enterprise 费用标签）、`mcp-elicitation`、`background-mcp-tasks`、`charts-in-claude-code`（easel 内置 mod 画终端图表）、`enterprise-admin-console-adds-products`、`github-org-link-limits` 属小型或跨产品更新，本轮未收；`status-page-uptime-from-requests`（运维计量）与 `also-shipped-december-7-2026`（多产品周报）不收。claude.com 文章 `steering-claude-code-skills-hooks-rules-subagents-and-more` 与已收的 docs/features-overview、memory、skills 等页重复，不收。claude.dev 其余 4 篇未收：`chaos-loop-claude-docs-launch`（Claude Docs 服务可靠性，Claude Code 只是协调工具）、`safely-scaling-multi-agent-teams-with-fable-5-2`（1000 个 agent 证明费马大定理，正文不提 Claude Code）、`which-claude-model-should-you-build-with`（主要是模型选择与价格，按模型收录原则未收，留给用户判断）、`building-effective-agent-automations`（Claude Managed Agents 自动化，Claude Code 只是配置命令）。Anthropic Institute 的 `scaling-agents`（12-15，Anthropic 内部 agent 团队规模与 team scaling factor，正文不提 Claude Code，可考虑放 industry）与 `research/multi-agent-governance`（12-09）未收。
 
-第四批（2026-12-15，补官方文档与社区）先检查增量：GitHub 更新日志仍到 2.1.347，claude.dev 无新文章，claude.com/changelog 的 Claude Code 条目第三批已评估完；本轮补官方文档 backlog 与检索到的社区实测，新收 53 篇（官方文档 50、社区 3），官方文档全部待翻译，社区中文原文直接入页：
+第四批（2026-12-15，补官方文档与社区）先检查增量：claude.dev 无新文章，claude.com/changelog 的 Claude Code 条目第三批已评估完；本轮补官方文档 backlog 与检索到的社区实测，新收 53 篇（官方文档 50、社区 3）：
 
 - 官方文档 50 页，均为 `2026-12-15-doc-*`，`translation: 待翻译`：
   - hooks 与扩展机制 2 页：hooks（参考页）、plugins/mods/overview。
@@ -94,7 +96,7 @@ description: 收集 Claude Code（Anthropic）的资料时使用：Claude Code �
 
 以后待收：
 
-1. claude.com/changelog 在 2026-11-13 及更早的 Claude Code 条目（sitemap 中 `/changelog/claude-code-*` 约 30 条），与 GitHub 版本更新日志重复度较高，按分析需要再评估；2026-11-14 至 12-04 的条目第三批已逐条评估（收 7 篇，其余见第三批）。
+1. claude.com/changelog 在 2026-11-13 及更早的 Claude Code 单篇更新条目（sitemap 中 `/changelog/claude-code-*` 约 30 条），与 GitHub 版本更新日志重复度较高，按分析需要再评估；2026-11-14 至 12-04 的条目第三批已逐条评估（收 7 篇，其余见第三批）。GitHub `CHANGELOG.md` 本身的更新日志不收集。
 2. 文档新增的 `sandbox-admin-config`、`sandbox-reference`、`sandbox-setup`、`sandbox-troubleshooting` 是从 sandboxing 页拆出的，内容重复；`vs-code-guide`、`vs-code-settings`、`vs-code-troubleshooting` 属 IDE 配置与排错页，默认不收。
 3. 文档剩余页按清单继续评估：plugins 其余约 24 页（create、components、dependencies、security、marketplaces、publish、org、mods 其余 8 页等）；agent-sdk 剩余约 12 页（quickstart、troubleshooting、examples、todo-tracking、session-storage、streaming-vs-single-mode、typescript/python 参考、typescript-v2-preview 等）；集成与形态页（headless、desktop、mobile、chrome、computer-use、remote-control、claude-projects、artifacts、github-actions、gitlab-ci-cd、claude-security、security-guidance）；配置与安全页（security、auto-mode-config、sandbox-environments、fast-mode、cloud-environments/self-hosted-environments 其余子页等）。
 4. 工程博客第一批没收的：advanced-tool-use、code-execution-with-mcp（正文不提 Claude Code）、infrastructure-noise（agent 编码评测的基础设施噪声，可考虑放 industry）、components-of-agent-memory、redesigning-source-control（只顺带提到 Claude Code），按分析需要再评估。
@@ -132,5 +134,4 @@ description: 收集 Claude Code（Anthropic）的资料时使用：Claude Code �
 ## 命名约定
 
 - 文档页：`YYYY-MM-DD-doc-<页面名>`，子目录用连字符连接（`doc-agent-sdk-agent-loop`、`doc-plugins-overview`）。
-- 更新日志：`YYYY-MM-DD-changelog`，日期取最新条目。
 - 博客、文章、新闻：取标题关键词，不加前缀；同一主题有文档页和文章时用后缀区分（`auto-mode-engineering`、`sandboxing-engineering`）。

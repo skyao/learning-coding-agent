@@ -27,7 +27,8 @@ description: 收集 OpenAI Codex（OpenAI）的资料时使用：OpenAI Codex �
 
 ## 收录范围
 
-- 收：Codex 的发布与更新公告、官方文档、更新日志、开源仓库的发布说明、OpenAI 工程博客中讲 Codex harness 的文章、专门写 Codex 的报道与实测。
+- 收：Codex 的发布与更新公告、官方文档、开源仓库的发布说明、OpenAI 工程博客中讲 Codex harness 的文章、专门写 Codex 的报道与实测。
+- 更新日志（`learn.chatgpt.com/docs/changelog`）不收、不翻译、不分析（用户 2026-12-16 决定，取代 2026-12-04 的整篇一页做法；已收的 `2026-12-04-changelog` 已移除）。GitHub Releases 中的单个版本发布说明按「开源产品」规则判断，只收大版本或单独发布公告。
 - GPT 模型发布：只收明确说明为 Codex 训练或优化的模型（codex 系列）的资料，按 tracking.md 的模型原则判断。GPT-6 系列等通用模型的发布文章不收。
 - ChatGPT 桌面应用与 ChatGPT Work：讲到 Codex 形态变化的部分收（如 2026-07-09 合并公告）；只讲 ChatGPT、dots、ChatGPT Space、Sites、Atlas 的不收。dots 在 learning-personal-agent 中跟踪。
 - 文档站与 ChatGPT 文档合并后，企业管理（`enterprise/*`）、dots、Space、Sites、Codex Security 子站（`security/*`）等页面默认不收。
@@ -39,17 +40,19 @@ description: 收集 OpenAI Codex（OpenAI）的资料时使用：OpenAI Codex �
 | 渠道 | 地址 | 内容 | 抓取方法 |
 | --- | --- | --- | --- |
 | 官方文档 | `learn.chatgpt.com/docs/<页面>`（旧地址 `developers.openai.com/codex/...` 重定向到这里，与 ChatGPT 文档合并） | 页面与 ChatGPT 文档合并、数量持续增加（2026-12-15 查看），索引在 `learn.chatgpt.com/docs/llms.txt` | 页面地址加 `.md` 直接取 Markdown；删去开头「For the complete documentation index」引用行，唯一的一级标题降为普通文本；MDX 组件（`<ContentModeSwitch>`、`<PricingCard>`、`<ModelDetails>` 等）照原样保留 |
-| 更新日志 | `learn.chatgpt.com/docs/changelog`（没有 `.md` 版本） | 217 个条目（2025-05-19–2026-12-14）：Codex CLI、Codex app、ChatGPT for iOS、模型公告 | 直接下载网页（约 4.7 MB），从 `#codex-changelog-content` 按 `section[id^=month-]` 与 `li.scroll-mt-28` 重建「月份 → 条目」，日期在 `<time>`，标题在 `<h3>`；脚本做法见下面「已知问题」 |
-| 开源仓库 | `github.com/openai/codex` | README、CLI 发布说明（GitHub Releases，`rust-v0.x.y`） | README 用 raw 地址下载；`docs/` 目录下的文件只剩指向文档站的跳转，不收；Releases 与文档站更新日志的 CLI 条目相同，不另收。GitHub API 分页取全部 releases 时出现过 504 |
+| 更新日志 | `learn.chatgpt.com/docs/changelog` | 逐版更新日志 | **不收**（2026-12-16 决定；不翻译、不分析）；不要抓取或更新 |
+| 开源仓库 | `github.com/openai/codex` | README、CLI 发布说明（GitHub Releases，`rust-v0.x.y`） | README 用 raw 地址下载；`docs/` 目录下的文件只剩指向文档站的跳转，不收；GitHub Releases 逐版条目与更新日志相同，不收，只收单独成篇的大版本发布公告。GitHub API 分页取全部 releases 时出现过 504 |
 | 新闻与工程博客 | `openai.com/index/<slug>/` | 发布公告、Codex 专用模型、harness 工程文章 | `openai.com/sitemap.xml` 是索引，Codex 相关文章在 `sitemap.xml/page/`、`/product/`、`/engineering/`、`/research/` 子地图里；直接下载（浏览器标识）后 `extract.py` |
 
 ## 收集进度
 
-第一批（2026-12-04）收 51 篇，除更新日志外全部待翻译：
+2026-12-16 按用户决定移除更新日志 1 篇（`2026-12-04-changelog`），此后不收集、不翻译、不分析更新日志；下文早期批次中关于更新日志的数量与更新记录仅作历史保留。
+
+第一批（2026-12-04）收 50 篇（原 51 篇，含已移除的更新日志）：
 
 - openai.com 23 篇：Introducing Codex、upgrades（GPT-5-Codex）、GA、GPT-5.1-Codex-Max、GPT-5.2-Codex、Unrolling the Codex agent loop、Codex app、App Server（Unlocking the Codex harness）、GPT-5.3-Codex、Harness engineering、GPT-5.3-Codex-Spark、Beyond rate limits、Codex Security 研究预览、团队按量计费、Codex for (almost) everything、Responses API WebSockets、Symphony、Windows 沙箱、Work with Codex from anywhere、AWS 上架、Codex for every role、ChatGPT Work 发布（Codex app 合并）、Inside the Codex sandbox。
 - 文档 26 页：codex/cli、codex/ide、cloud、features、agent-approvals-security、sandboxing、sandboxing/auto-review、permissions、agent-configuration 下的 agents-md、subagents、rules，hooks、extend/mcp、build-skills、plugins、environments 下的 cloud-environments、git-worktrees，app-server、codex-sdk、non-interactive-mode、long-running-work、models、code-review、customization/memories、pricing、guides/best-practices。
-- 仓库 README 1 篇；更新日志整篇一页（`2026-12-04-changelog`），按用户 2026-12-04 的决定（与 Claude Code 相同）不逐版本收、不全文翻译（`translation: 不需要`），以后更新时覆盖 `original.md`，更新 `updatedAt`。
+- 仓库 README 1 篇。
 
 没收的：DevDay 2026 Recap（`devday-2026-recap`，正文只抽出约 220 词，各节标题下没有内容，像是由脚本渲染）；`devday-2026`（报名页）。
 
@@ -110,8 +113,6 @@ description: 收集 OpenAI Codex（OpenAI）的资料时使用：OpenAI Codex �
 - openai.com 的视频是 Vimeo，只在页面内嵌的 Next.js 数据里（`"videoEmbedUrl":"https://player.vimeo.com/video/<ID>..."`，`altText` 是说明），DOM 里没有。占位行写成 `[视频：<altText>](https://vimeo.com/<ID>)`，位置按数据里前一段文字推断；`altText` 为空时数据里是 `\\`，写成 `[视频]`。模型公告里的交互示例是 `cdn.openai.com/gpt-examples/...html` 的 iframe，写成 `[交互示例：<文件名>](<地址>)`。
 - 判断「一级标题只有一个」时要跳过代码块：系统提示词、shell 注释在代码块里常以 `# ` 开头。
 - Introducing Codex（2025-05-16）页首和正文开头各有一份「This launch post is outdated」提示，只保留一处。
-- 更新日志用 markdownify 重建时，HTML 里的站内相对链接与图片（如 `/images/codex/...`）会保留为相对地址，需统一补成 `https://learn.chatgpt.com`；月度和条目间必须保留空行。2026-12-15 重建发现旧版缺少 2026-12-01 的 Codex app 26.1123 与 iOS 1.2026.328、2026-11-25 的 iOS 1.2026.321、2026-08-27 的 CLI 0.150.1 共 4 条，已补入。
-- 文档站更新日志抽取后每个条目是列表项，条目内的 `## New Features` 等标题会和月份标题同级；重建时先去掉列表缩进再判断代码块，条目内标题降到四级以下（第一行是 ```` - ``` ```` 时不去缩进会让代码块判断错位）。
 - 2026-12-15 第四批发现 `developer-settings` 的 `.md` 包含全部四个 `codex-surface` 的 `<ContentModeSwitch>` 区块（web/app/cli/ide），不是单界面版本；`developer-commands` 的 `.md` 里 `<ConfigTable client:load options={...} />` 只有组件占位，交互表中的选项和说明不随 Markdown 导出。
 - 2026-12-15 第四批：openai.com 文章 `building-self-improving-tax-agents-with-codex`、`how-openai-performance-factory-keeps-chatgpt-fast`、`shipping-sora-for-android-with-codex` 的代码块也是带行号的 `pre`（每行 `div.flex-row`，代码在 `div.flex-1`），抽取前要还原；Performance Factory 的回归流程交互图在 Markdown 中只剩拆分的 SVG 片段和阶段文字。
 
@@ -125,6 +126,6 @@ description: 收集 OpenAI Codex（OpenAI）的资料时使用：OpenAI Codex �
 ## 命名约定
 
 - 文档页：`YYYY-MM-DD-doc-<页面路径>`，子目录用连字符连接（`doc-agent-configuration-subagents`、`doc-codex-cli`）；`learn.chatgpt.com/guides/` 下的页面加 `guides-`（`doc-guides-best-practices`）。
-- 更新日志：`YYYY-MM-DD-changelog`，日期取最新条目；README：`YYYY-MM-DD-repo-readme`，日期取最后一次提交。
+- README：`YYYY-MM-DD-repo-readme`，日期取最后一次提交。
 - 公告与文章：取标题关键词，不加前缀；工程文章与同主题的文档页区分时加 `-engineering`（`windows-sandbox-engineering`）。
 - 媒体与社区：发布方或作者名加标题关键词（`willison-codex-app`、`latent-space-harness-engineering`、`accomplish-codex-sandbox-escapes`）。

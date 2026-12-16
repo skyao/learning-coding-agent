@@ -69,6 +69,8 @@ def sources():
             if not os.path.isdir(kd):
                 continue
             for d in sorted(os.listdir(kd)):
+                if d.endswith('-changelog'):
+                    continue  # 更新日志不收集、不分析（用户 2026-12-16 决定）
                 p = os.path.join(kd, d, 'index.md')
                 if os.path.isfile(p):
                     fm = frontmatter(p)

@@ -93,5 +93,6 @@ content/zh-cn/docs/
 - 不合并多篇资料为一页，不把一篇资料拆成多页。
 - 不修改 `analysis/` 下的任何页面。
 - 不使用词表以外的标签。
+- 不收集更新日志（CHANGELOG.md、文档站 changelog 页、按版本汇总的更新日志合辑），也不翻译、不分析（用户 2026-12-16 决定，量太大；范围见 tracking.md「不收的资料类型」）。
 - 不在 skill、任务说明、脚本里写死 home 路径，写 `$HOME/...` 或相对路径；这条和推送、shell 等通用约定见 [skills/repo-conventions/SKILL.md](../repo-conventions/SKILL.md)。
 - 不为了凑数收录低质量资料；一轮没有新资料是正常结果。

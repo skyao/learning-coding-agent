@@ -29,6 +29,7 @@ description: 收集 Pi（开源编程智能体，作者 Mario Zechner，2026-04 
 ## 收录范围
 
 - 收：仓库 README、`packages/coding-agent/docs/` 中讲设计与机制的文档、大版本的发布说明、作者博客中讲 Pi 的文章、Earendil 博客中讲 Pi 的文章与 RFC、pi.dev 的博客文章与首页、专门写 Pi 的报道与实测、有官方文字稿的播客与演讲。
+- 更新日志（`CHANGELOG.md`、`pi.dev/changelog` 的逐版合集）不收、不翻译、不分析（用户 2026-12-16 决定）；GitHub Releases 中单独成篇的版本说明仍按版本节点收。
 - 作者与维护方的归类：Mario Zechner 的博客一律归 official（作者即维护者）；Armin Ronacher 的博客，2026-04-08 收购之后的归 official，之前（如 2026-01-31「Pi: The Minimal Agent Within OpenClaw」）作者还是用户，归 community。维护者上别人的播客、会议演讲，按发布方归 community。
 - 讲 OpenClaw 的资料：只收讲 OpenClaw 如何基于 Pi 构建的部分；只讲 OpenClaw 产品本身的不收。
 - Earendil 博客中与 Pi 无关的不收：`invitation`、`the-high-ground`、`measuring-code-sloppiness`。`system-theme`（Pi 终端配色的实现）与 agent 无关，`there-are-many-agent-harnesses-but-this-one-is-mine`（非工程师用 Pi 处理邮件等日常事务）不涉及编程，第一批未收。
@@ -43,7 +44,7 @@ description: 收集 Pi（开源编程智能体，作者 Mario Zechner，2026-04 
 | 代码仓库 | `github.com/earendil-works/pi` | 根目录 README、`packages/coding-agent/docs/`（约 40 篇） | `gh api repos/earendil-works/pi/contents/<path> --jq .content \| base64 -d`；最后提交用 `gh api "repos/earendil-works/pi/commits?path=<path>&per_page=1"` |
 | 文档站 | `docs.pi.dev/latest/<名称>` | 由仓库 `packages/coding-agent/docs/<名称>.md` 生成 | 直接取仓库文件，文档站地址填 `altUrls` |
 | GitHub Releases | `github.com/earendil-works/pi/releases` | 每个版本一条，正式版，无预发布 | `gh api repos/earendil-works/pi/releases/tags/<tag> --jq .body`；`pi.dev/changelog/releases/<版本>` 内容相同，填 `altUrls` |
-| 更新日志 | `packages/coding-agent/CHANGELOG.md`（约 75 万字符，近 300 个版本） | 与 Releases 相同 | 只作核对，不整篇收 |
+| 更新日志 | `packages/coding-agent/CHANGELOG.md` | 逐版更新日志 | **不收、不翻译、不分析**（2026-12-16 决定）；版本说明只按 GitHub Releases 的单独发布页判断 |
 | pi.dev | `pi.dev`、`pi.dev/news/YYYY/M/D/<slug>` | 首页、博客 | 首页用 `extract.py <html> 'div.page-shell--home'`；`pi.dev/news` 列表由脚本渲染，静态 HTML 和 `news.xml` 都只有版本说明，博客文章靠 Wayback CDX（`/cdx/search/cdx?url=pi.dev/news/*`）查到，2026-12-01 只有一篇 |
 | Earendil 博客 | `earendil.com/posts/<slug>/` | 信件体文章 | 列表在 `earendil.com/posts/`，RSS `posts/feed.rss` 只含最近 10 篇；直接下载后 `extract.py` |
 | Earendil RFC | `rfc.earendil.com/<编号>/` | 公开设计提案，`/keyword/pi` 列出 Pi 相关的 | 直接下载后 `extract.py` |

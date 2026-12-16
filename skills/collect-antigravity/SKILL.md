@@ -13,7 +13,7 @@ description: 收集 Google Antigravity（Google）的资料时使用：Google An
 | --- | --- |
 | 优先级 | P1（见 `skills/collect-sources/references/tracking.md`） |
 | 产品目录 | `content/zh-cn/docs/antigravity/`（2026-12-01 建立） |
-| 最后收集日期 | 2026-12-15（第二轮，累计 122 篇） |
+| 最后收集日期 | 2026-12-15（第二轮，累计 121 篇；更新日志 1 篇已于 2026-12-16 移除） |
 
 ## 背景（2026-12-14 按官方资料核实）
 
@@ -25,7 +25,8 @@ description: 收集 Google Antigravity（Google）的资料时使用：Google An
 
 ## 收录范围
 
-- 收：Antigravity 的发布与更新公告、官方文档、更新日志、官方博客中讲产品机制与多智能体/模型搭配的文章、专门写 Antigravity 的报道与实测。
+- 收：Antigravity 的发布与更新公告、官方文档、官方博客中讲产品机制与多智能体/模型搭配的文章、专门写 Antigravity 的报道与实测。
+- 更新日志（`antigravity.google/docs/changelog/`）不收、不翻译、不分析（用户 2026-12-16 决定，量太大；已收的 `2026-12-15-changelog` 已移除）。发布页与更新日志重复，同样不收。
 - Gemini CLI 与 Jules：收讲它们并入 Antigravity 的官方公告与一手报道，以及说明其设计、对理解 Antigravity 来历有帮助的少量官方资料；它们各自的历史版本更新不逐一收。
 - Gemini 模型发布：只收明确讲 Antigravity 的部分。纯模型更新公告（如 Gemini 3 Flash / 3.1 Pro / 3.5–3.8 Flash、Gemini 4 Argon / Neon 等）按 `tracking.md` 的模型资料原则不收；讲 `/swarm`、Orchestrator 多模型搭配的文章因涉及 harness 机制收。
 - P1 产品收集频率低于 P0，用户安排时再收。
@@ -36,7 +37,7 @@ description: 收集 Google Antigravity（Google）的资料时使用：Google An
 | 渠道 | 地址 | 内容 | 抓取方法 |
 | --- | --- | --- | --- |
 | 官网与文档 | `antigravity.google/docs/<path>/` | 产品文档、子系统、CLI、SDK、SDK 参考、企业版、套餐 | **文档页有 `.md` 接口**：在地址后加 `.md`（如 `https://antigravity.google/docs/overview.md`）返回干净的 Markdown；图片路径 `/assets/...` 改成绝对地址后下载 |
-| 更新日志 | `antigravity.google/docs/changelog/` | App、CLI、IDE、IDE extensions、SDK 的逐版更新 | 同样用 `.md` 接口；整页很长（约 82 万字符），首轮整篇存为一页，未逐版本拆 |
+| 更新日志 | `antigravity.google/docs/changelog/` | App、CLI、IDE、IDE extensions、SDK 的逐版更新 | **不收**（2026-12-16 决定；不翻译、不分析）；不要抓取或更新 |
 | 官方博客 | `antigravity.google/blog/`；RSS `https://antigravity.google/blog/rss.xml` | 发布、功能、插件、模型搭配、案例 | HTML 正文容器 `div.content-section`；RSS 提供全部标题与日期 |
 | 发布页 | `antigravity.google/releases/` | 各表面版本发布 | 与更新日志重复，未单独收 |
 | Google 官方博客 | `developers.googleblog.com`、`blog.google` | Antigravity 发布、Gemini CLI 迁移、Jules 发布/停止 | HTML 正文容器 `div.blocks-container`（Google Developers Blog）或 `div.uni-blog-article-container`（blog.google） |
@@ -46,10 +47,11 @@ description: 收集 Google Antigravity（Google）的资料时使用：Google An
 
 ## 收集进度
 
-第一轮（2026-12-14）收 68 篇，除中文社区一篇外全部待翻译：
+2026-12-16 按用户决定移除更新日志 1 篇（`2026-12-15-changelog`），下文早期批次的数量与「待翻译」记录仅作历史保留。
+
+第一轮（2026-12-14）收 67 篇（原 68 篇，含已移除的更新日志）：
 
 - **官方文档 36 篇**（`2026-12-14-doc-*`）：overview、features、agent、agent-settings、models、permissions、sandbox、browser、artifacts、implementation-plan、walkthrough、projects、remote-agents、skills、rules、hooks、mcp、plugins、subagents、swarm、teamwork、dynamic-workflows、boost、cli-modes、cli-headless、cli-acp、cli-gcli-migration、sdk-overview、sdk-lifecycle、sdk-sessions、sdk-subagents、sdk-policies、enterprise、plans、pay-as-you-go。
-- **更新日志 1 篇**（`2026-12-15-changelog`）：整页一页，覆盖 Antigravity App / CLI / IDE / IDE extensions / SDK。用户尚未决定是否像 Claude Code、Codex 一样不全文翻译。
 - **官方博客 18 篇**：Introducing Google Antigravity（2025-11-18）、Introducing Antigravity 2.0 / CLI / SDK、Google Antigravity @ I/O 2026、I/O 2026 feature deep dive、Changes to Antigravity plans、Antigravity built an OS（均 2026-05-19）；Introducing custom agents（08-12）、Introducing IDE extensions 与 Antigravity in Gemini Enterprise（08-20）、Remote Control（08-21）、VCS and terminal（08-24）、Plugin Marketplace（10-29）、Gemini 4 Carbon and /swarm（11-10）、Gemini 4 Hydrogen and Orchestrator（11-12）、MCP Apps（11-24）、Autonomous codebase optimization（12-03）。
 - **官方其他 7 篇**：Google Developers Blog 的 Build with Google Antigravity（2025-11-20）与 Transitioning Gemini CLI to Antigravity CLI（2026-05-19）、blog.google 的 Gemini CLI 发布（2025-06-25）与 Jules 发布（2025-05-20）、Jules Turndown（2026-10-29）、antigravity-cli 与 antigravity-sdk-python 的 README。
 - **媒体 4 篇**：The Register 三篇（2026-02-23 账户封禁与算力压力、2026-05-20 Gemini CLI 迁移、2026-08-21 企业管控）、Cybernews 的 Antigravity 上手评测（2025-12-05，Wayback 快照）。
@@ -67,7 +69,6 @@ description: 收集 Google Antigravity（Google）的资料时使用：Google An
 2. 官方博客未收：纯模型更新（Gemini 3 Flash、3.1 Pro、3.5–3.8 Flash、Gemini 4 Argon、Neon；`gemini-4-argon-trillion-edge-graphs-and-tpu-kernels` 为研究案例）、Nano Banana Pro/3（图像模型）、案例文章（game development、visualizing、teamwork research、modernizing scientific code、leveling up 等）。其中部分可按分析需要补收。
 3. 媒体与社区：TechCrunch 2026-05-19 Antigravity 2.0 报道与 The Verge 2026-10-29 Jules 停止服务报道都只复述官方公告，未收；The Register 2026-09-17 四家编程智能体 0-click RCE（涉及多个产品，属 industry 候选）；用户论坛讨论帖（账户封禁/申诉主题在 2026-11–12 有较多新帖）；2026-12 用户报告 `antigravity-cli` 磁盘写入过大（GitHub issue #1641 与 Hacker News 讨论）尚未评估。
 4. 已收仓库 README 与文档的原文更新：重新取 README.md 最后提交日期/提交号，与 `updatedAt` 对比（2026-12-15 检查 CLI 与 SDK README 未变）。
-5. 更新日志是否翻译：整页 82 万字符，待用户决定（2026-12-15 检查内容未变）。
 
 ## 媒体与社区检索
 
@@ -81,7 +82,7 @@ description: 收集 Google Antigravity（Google）的资料时使用：Google An
 
 ## 已知问题
 
-- **文档页不标发布日期。** `date` 取收集日期（首轮 2026-12-14、第二轮 2026-12-15），`dateNote` 说明；更新日志的 `date` 取最新条目日期（2026-12-15）。文档 `.md` 接口返回的标题在首行 `# `，入库存为正文第一行纯文本（标题本身由 frontmatter 提供）。
+- **文档页不标发布日期。** `date` 取收集日期（首轮 2026-12-14、第二轮 2026-12-15），`dateNote` 说明。文档 `.md` 接口返回的标题在首行 `# `，入库存为正文第一行纯文本（标题本身由 frontmatter 提供）。
 - **文档 `.md` 的站内链接是相对路径。** `(/docs/...)`、`(/blog/...)` 等补成 `https://antigravity.google` 开头的绝对地址；图片 `/assets/...` 先补绝对地址再下载。
 - **官方博客正文抽取。** 用 `extract.py <html> 'div.content-section'`，但正文末尾常带下载引导（`[Download Antigravity...]`）、docs 跳转链接等 CTA，需按行删去；官方博客正文里的 YouTube 嵌入在静态 HTML 中是 `img.youtube.com/vi/<ID>/maxresdefault.jpg` 缩略图，要改为 `[视频：<说明>](https://www.youtube.com/watch?v=<ID>)` 占位行。博客作者在页面 meta 里，多数是 The Antigravity Team，也有个人作者（如 Nohe、Nick Van der Auwermeeren）与联合署名，收集时从页面作者栏取。
 - **官方博客图片。** 图片地址在 `antigravity.google/assets/image/...`，部分 URL 带 `?v=` 查询串；直接用 `localize_images.py` 下载，单张超过 600 KB 用 `shrink_images.py` 压缩；**大于上限的动图不下载**，改为 `[动图：说明](原图地址)` 链接行（首轮 `introducing-ide-extensions` 的 4.6 MB 动图即如此处理）。
@@ -98,7 +99,6 @@ description: 收集 Google Antigravity（Google）的资料时使用：Google An
 ## 命名约定
 
 - 官方文档：`YYYY-MM-DD-doc-<页面路径>`，日期取收集日期，子目录用连字符连接，如 `2026-12-14-doc-sdk-overview`、`2026-12-14-doc-cli-gcli-migration`。
-- 更新日志：`YYYY-MM-DD-changelog`，日期取最新条目日期。
 - 官方博客：`YYYY-MM-DD-<标题关键词>`，如 `2026-05-19-introducing-google-antigravity-2`、`2026-11-10-gemini-4-carbon-and-swarm`。
 - Google 官方公告：`YYYY-MM-DD-<主题>`，如 `2025-11-20-build-with-google-antigravity`、`2026-05-19-transitioning-gemini-cli-to-antigravity-cli`、`2026-10-29-jules-turndown`。
 - 仓库 README：`YYYY-MM-DD-repo-readme-cli`、`YYYY-MM-DD-repo-readme-sdk`，日期取 README.md 最后提交日期。

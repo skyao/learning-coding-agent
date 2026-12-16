@@ -13,13 +13,13 @@ description: 收集 Cursor（2026-11-30 起改名 Grok Build）的资料时使�
 | --- | --- |
 | 优先级 | P0（见 `skills/collect-sources/references/tracking.md`） |
 | 产品目录 | `content/zh-cn/docs/cursor/`（2026-12-01 建立） |
-| 最后收集日期 | 2026-12-15（第三批，51 篇；累计 141 篇） |
+| 最后收集日期 | 2026-12-15（第三批，50 篇；累计 137 篇；更新日志合辑 4 篇已于 2026-12-16 移除） |
 
 首轮按用户 2026-12-13 的决定「精选约 40 篇」：官方博客 26 篇（2026 年为主，含 harness、云 agent、安全、路由、模型等主题）、官方文档 12 页、改名公告 1 篇、媒体 2 篇。
 
-第二批（2026-12-15，49 篇）：官方博客 22 篇（补齐首轮待收的 2023–2025 年与 2026 年关键文章，以及 SDK、云端环境、Design Mode），文档 15 页（Agents Window 的 Origin、worktrees、permissions.json、Extension API、models 与 pricing；Terminal UI 的 features 机制页），更新日志合辑 3 篇（覆盖 2026-03-05 至 2026-12-07 的 55 个条目），`grok.com/news` 9 篇（原 Grok Build 的 CLI、插件市场、Agent Dashboard、/goal、开源、Workflows、Memory、后量子迁移与 SDLC，经 Wayback 抓取）。
+第二批（2026-12-15，46 篇）：官方博客 22 篇（补齐首轮待收的 2023–2025 年与 2026 年关键文章，以及 SDK、云端环境、Design Mode），文档 15 页（Agents Window 的 Origin、worktrees、permissions.json、Extension API、models 与 pricing；Terminal UI 的 features 机制页），`grok.com/news` 9 篇（原 Grok Build 的 CLI、插件市场、Agent Dashboard、/goal、开源、Workflows、Memory、后量子迁移与 SDLC，经 Wayback 抓取）。原另有更新日志合辑 3 篇，已于 2026-12-16 按用户决定移除（更新日志不收集、不翻译、不分析）。
 
-第三批（2026-12-15，51 篇）：官方博客 16 篇（automations、security-agents、Bugbot 两篇、canvas、organizations、browser-visual-editor、jetbrains-acp、ios-mobile-app、self-hosted-cloud-agents、cloud-agent-development-environments、increased-agent-usage、better-models-ambitious-work、cursor-support、Teams 定价与 Cursor Start 印度套餐）、文档 33 页（Terminal UI 的 plan mode、remote control、dashboard、worktrees、hooks、MCP servers、status line、headless/CLI、settings 及其 reference、modes and commands、whats-new、enterprise；Agents Window 的 agent review、plan/debug/design mode、Browser、Canvas、voice chat、plugins 与插件参考、.cursorignore、第三方 hooks、automations、self-hosted machines、cloud environment setup、security review、rollouts、PR 路由审批、evals、SDK Bridge）、更新日志合辑 1 篇（覆盖 2025-10-29 至 2026-03-04 的 15 个条目）、社区实测 1 篇（Kingy.ai 对重写版 Agents Window 的切换计时、worktree 恢复与文件选择器测试）。
+第三批（2026-12-15，50 篇）：官方博客 16 篇（automations、security-agents、Bugbot 两篇、canvas、organizations、browser-visual-editor、jetbrains-acp、ios-mobile-app、self-hosted-cloud-agents、cloud-agent-development-environments、increased-agent-usage、better-models-ambitious-work、cursor-support、Teams 定价与 Cursor Start 印度套餐）、文档 33 页（Terminal UI 的 plan mode、remote control、dashboard、worktrees、hooks、MCP servers、status line、headless/CLI、settings 及其 reference、modes and commands、whats-new、enterprise；Agents Window 的 agent review、plan/debug/design mode、Browser、Canvas、voice chat、plugins 与插件参考、.cursorignore、第三方 hooks、automations、self-hosted machines、cloud environment setup、security review、rollouts、PR 路由审批、evals、SDK Bridge）、社区实测 1 篇（Kingy.ai 对重写版 Agents Window 的切换计时、worktree 恢复与文件选择器测试）。原另有更新日志合辑 1 篇，已于 2026-12-16 按用户决定移除。
 
 ## 背景（2026-12-13 按一手资料核实）
 
@@ -32,7 +32,8 @@ description: 收集 Cursor（2026-11-30 起改名 Grok Build）的资料时使�
 
 ## 收录范围
 
-- 收：Cursor/Grok Build 的博客（产品、研究、公司类）、文档中描述机制与配置的页面、更新日志、收购与改名的一手公告、专门写 Cursor 的媒体实测与一手报道。
+- 收：Cursor/Grok Build 的博客（产品、研究、公司类）、文档中描述机制与配置的页面、收购与改名的一手公告、专门写 Cursor 的媒体实测与一手报道。
+- 更新日志（`cursor.com/changelog`、`grok.com/product/build/changelog` 及按版本汇总的合辑）不收、不翻译、不分析（用户 2026-12-16 决定，量太大；已收的 4 篇 changelog 合辑已移除）。单独成篇的官方博客发布公告不属此类。
 - Cursor 自研模型（Composer 系列，及改名后的 Grok 4.x 相关文章）：随产品发布、讲明在 Cursor 中如何使用的收；只讲模型能力与跑分的不收。
 - 官方客户案例（`/blog/topic/customers`）、合规认证（AIUC-1、Gartner MQ）、CFO Council、IDC MarketScape、The Total Economic Impact 类内容：属营销，暂未收，下一轮按「是否有可核对的产品细节」逐篇判断。
 - 在 Grok 聊天里直接生成网站/应用的 Build Mode（`grok.com/news/grok-build-mode`、`grok-build-for-everyone`）：属生成应用平台，暂按 tracking.md 不纳入，是否收由用户决定。
@@ -44,7 +45,7 @@ description: 收集 Cursor（2026-11-30 起改名 Grok Build）的资料时使�
 | 渠道 | 地址 | 内容 | 抓取方法 |
 | --- | --- | --- | --- |
 | 博客 | `cursor.com/blog` | 发布、研究、公司 | 直接下载（浏览器 UA）；正文用 `extract.py` 默认选择器即可。`sitemap.xml` 有全部历史文章但**不含最近几篇**，新文章从 `/blog` 首页与 `/blog/topic/{product,research,company,ideas}` 补；`/blog/page/N` 不生效 |
-| 更新日志 | `cursor.com/changelog` | 版本更新，每条一个地址 `/changelog/<slug>` | 列表页分页 `/changelog/page/N`（2026-12 时 10 页覆盖 2026-04 至 2026-12），列表页只展开首条正文，其余条目需逐页抓。版本号与日期在列表页可读 |
+| 更新日志 | `cursor.com/changelog` | 版本更新，每条一个地址 `/changelog/<slug>` | **不收**（2026-12-16 决定；不翻译、不分析）；不要抓取或更新 |
 | 文档 | `docs.grok.com/build`（旧 `cursor.com/docs` 301） | 两套产品文档：`/build`（TUI/CLI）与 `/build/agents-window`（桌面端 Agents Window），另有 `/build/agents-window/agent-sdk`、`/build/agents-window/origin`、`/build/features/*` | **页面地址加 `.md` 直接取 Markdown**，最省事；`.md` 开头是一行小节面包屑（`#### Agent`）和唯一一级标题，原页面不标日期。全站文档地址可从 `https://docs.grok.com/llms.txt` 取，筛 `/build` 路径即得 Build 文档清单 |
 | 新闻页 | `grok.com/news/<slug>` | 改名、品牌级发布、原 Grok Build 产品公告 | 直接下载可能被 Cloudflare 403，改用 Wayback 快照（响应可能 gzip 压缩，用 `curl --compressed` 或先解压）；`extract.py 'article div.prose'`。抽取前删去脚本渲染的界面演示（`div.not-prose` 中不含 `<pre>` 的块）与文末安装引导；详见已知问题 |
 | 论坛 | `forum.cursor.com` | 官方公告与用户反馈 | Discourse：帖子地址加 `.json` 取 `post_stream.posts[0].cooked`；`staff`/`admin` 为真即官方帖，归 `official/`。官方公告帖常是新闻页的摘要版，按重复处理，列入 `altUrls` |
@@ -63,7 +64,6 @@ description: 收集 Cursor（2026-11-30 起改名 Grok Build）的资料时使�
 - **Mux 视频取不到**：`cursor-3`、`projects`、`agent-sdk`、`agent-computer-use`、`self-driving-codebases`、`projects-multiplayer` 及第二批不少博客与更新日志条目的演示视频是 `<figure>` 里的 `background-image: url(https://image.mux.com/<id>/thumbnail...)`，`extract.py` 与 `figures.py` 都不输出。抽取前可把含 Mux URL 的 `<figure>` 替换成段落占位行 `[视频：…](https://stream.mux.com/<id>.m3u8)`；`projects-multiplayer` 等处还有脚本渲染的示意图，抽取后只剩重复标签文字，照录并在收录说明写明。页面开头有些「图片」实际是链接到 `.mp4` 的动图/海报，应改为视频占位行，不下载。
 - **grok.com/news 的 Cloudflare 拦截**：2026-12-15 起文章页直接下载返回 403「Just a moment...」验证页（`/news` 列表页仍可访问）。改用 Wayback 快照，按转载处理，`fidelity` 用「转载全文」、填 `reprintUrl` 和 `dateNote`；快照响应可能是 gzip 压缩，需解压或加 `--compressed`。
 - **新闻页脚本演示**：`grok.com/news` 正文里的终端/仪表盘/记忆浏览器演示是脚本渲染的 `div.not-prose` 假界面，抽取后剩零散界面文字，抽查前先删；代码块也在 `div.not-prose` 里但含 `<pre>`，不要一起删。文末的 `Install Grok Build.` 等安装引导同为 `div.not-prose`，删去并在收录说明写明。代码块后有时会带一行 `bash` 语言标签，抽取后删去。
-- **更新日志页面结构**：条目页正文容器选 `div.prose`（不是 `main`，后者会混入日期/版本、面包屑和底部分页）；日期取 `<time datetime>`，版本号取 `span.label`（有些条目没有版本号）。条目页里的视频也是 Mux `<figure>`，抽取前替换为占位行。合并合辑时把各条目的原 H1 写成 `## 日期（版本）· 标题`，条目内小标题降一级。
 - **文档站偶发连接失败**：连续抓取 `docs.grok.com` 的 `.md` 时偶发返回 `curl 000` 或空文件，间隔重试即可。
 - **文档 `.md` 中的图示**：部分 `.md` 文本用 `\[Figure: …\]` 文本描述图示/演示，而不是图片 Markdown，抽取后照录，不要当成漏抽；原页面上的视觉演示以网页为准。
 - **改名前后名称混用**：同一页面里可能同时出现 Cursor、Grok Build、SpaceXSI（SpaceX Super Intelligence）；原文怎么写就怎么存，摘要里按当时名称写，不改写原文。
@@ -79,7 +79,7 @@ description: 收集 Cursor（2026-11-30 起改名 Grok Build）的资料时使�
 
 ## 待收（下一轮）
 
-- 更新日志：`/changelog/page/15` 及以后更早的页面（2025-09-29 及以前）；2026-12-07 之后的增量条目（2026-12-15 时页面最新仍为 2026-12-07）。
+- 更新日志不收集、不翻译、不分析（2026-12-16 决定），不再列入待收。
 - 博客：其余产品/研究文章（`bugbot-autofix`、`bugbot-updates-june-2026`、`may-2026-bugbot-changes`、`bugbot-out-of-beta`、`router`、`reward-hacking-coding-benchmarks` 等）；技术基础设施/研究（`mixture-of-kittens`、`warp-decode`、`multi-agent-kernels`、`real-time-rl-for-composer`、`tab-rl`、`kernels`、`bootstrapping-composer-with-autoinstall`）；Grok 4.5/4.6/4.7 模型公告与 model card 按模型收录原则逐篇判断（实际看只讲模型能力与跑分，暂未收）；公司、定价、客户案例与认证营销（`firetiger`、`aiuc-1`、`series-d`、`cfo-council`、Gartner、CFO Council、各类客户案例）暂未收，需逐篇判断；2024–2025 年更早的旧博客（如 `series-a` 至 `series-c`、`instant-apply`、`problems-2023/2024`、`tab-update`、`java`、`gpt-5`、`aug-2025-pricing` 等）未收。
 - 文档：Terminal UI 剩余的 `features/theming`、`keyboard-shortcuts`、`cli/terminal-support`、`settings/zdr-video-storage`；Agents Window 剩余的 `agent/agents-window`、`agent/prompting`、`tools/terminal`、`tools/search`、cloud agent 的设置/安全/自托管子页、Origin 子页与 API、SDK 的 TypeScript/Python 参考与 API 概览、Bugbot 页面、企业子页、模型页与 guides/help 页面。
 - `grok.com/news` 其余 Build 相关：`grok-build-mode`、`grok-build-for-everyone`（消费端生成应用，暂未收，待用户判断）、`idc-marketscape-leader-*`、`total-economic-impact`（分析师营销，未收）、`composer-2-5`（与已收博客重复）、`grok-build-0-1`（模型 API 发布）、`x-subscription`（套餐，含多产品）。

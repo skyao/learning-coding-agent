@@ -30,6 +30,7 @@ description: 收集 OpenCode（开源项目，由 Anomaly 维护）的资料时�
 ## 收录范围
 
 - 收：官网与文档（中文版优先）、仓库 README、按大版本的发布说明、Anomaly 官方博客、维护者访谈、专门写 OpenCode 的报道与实测、大规模使用 OpenCode 的企业工程博客（如 Cloudflare）。
+- 更新日志（`CHANGELOG.md`、`opencode.ai/changelog` 逐版页面）不收、不翻译、不分析（用户 2026-12-16 决定）；GitHub Releases 中单独成篇的大版本发布说明仍按版本节点收。
 - 文档只收核心机制类页面：agent、工具、压缩、权限、策略、技能、插件、MCP、指令、引用、快照、预热、模型、提供商、配置、CLI、ACP、控制台、企业版、V1 迁移、简介。安装细节、主题、键位、格式化、网络、故障排除、Console 的计费/成员/SSO/SCIM/API 参考、`build/` 下的 SDK 与插件开发文档（面向二次开发者的 API 手册）首批未收。
 - 模型资料按 tracking.md 的「模型资料的收录原则」判断；OpenCode 的模型目录、变体、上下文上限写在 `docs/models` 与 `docs/providers` 里，属于产品行为，收。
 - 源代码不存档，见 tracking.md 的「开源产品」；仓库里的 `AGENTS.md`、`CONTRIBUTING.md`、`packages/` 子目录 README 不收。
@@ -39,14 +40,14 @@ description: 收集 OpenCode（开源项目，由 Anomaly 维护）的资料时�
 
 | 渠道 | 地址 | 内容 | 抓取方法 |
 | --- | --- | --- | --- |
-| 官网 | `opencode.ai`（多语言，`/zh` 为简体） | 产品页、下载、changelog | 直接 curl；营销页内容少，一般只用于核对 |
+| 官网 | `opencode.ai`（多语言，`/zh` 为简体） | 产品页、下载 | 直接 curl；营销页内容少，一般只用于核对；changelog 不收 |
 | 文档 | `opencode.ai/docs`，简体在 `/zh/docs` | 功能与配置说明 | **`https://opencode.ai/zh/docs/<path>.md` 直接返回该页的 Markdown 正文**（标题、代码块、`{title=}` 路径标签都在，链接为站内相对路径）；英文版把 `/zh` 去掉。正文也可从仓库 `services/site/src/docs/content/zh/*.mdx` 取，两边同源 |
 | 文档的更新时间 | 仓库 `services/site/src/docs/content/zh/` | 文件最后提交日期与提交号 | `gh api "repos/anomalyco/opencode/commits?path=<path>&per_page=1"` |
-| 代码仓库 | `github.com/anomalyco/opencode`，默认分支 `dev` | README（含 20 多种语言的 `README.<lang>.md`）、`CHANGELOG.md` | `raw.githubusercontent.com/anomalyco/opencode/dev/<path>`；README 收 `README.zh.md`（官方简体中文），英文版填 `altUrls` |
+| 代码仓库 | `github.com/anomalyco/opencode`，默认分支 `dev` | README（含 20 多种语言的 `README.<lang>.md`）；`CHANGELOG.md` 不收 | `raw.githubusercontent.com/anomalyco/opencode/dev/<path>`；README 收 `README.zh.md`（官方简体中文），英文版填 `altUrls` |
 | GitHub Releases | `github.com/anomalyco/opencode/releases` | `v2.x`、`v1.19.x`、`cli-rs-v*`（opencode-native）、`process-daemon-v*`、`vscode-v*` 等标签 | `gh api repos/anomalyco/opencode/releases/tags/<tag> --jq .body`；收大版本节点与形态变化（v1.0.0、Rust 客户端 preview.1） |
 | 安全公告 | `github.com/anomalyco/opencode/security/advisories/GHSA-*` | 官方仓库发布的安全公告（严重性、受影响版本、修复版本、报告者与正文） | `gh api repos/anomalyco/opencode/security-advisories/<GHSA-ID>` 取 description 与元数据；公告正文常不含元数据，写进收录说明与摘要 |
 | 官方笔记 | `anoma.ly/notes/` | Anomaly 团队的架构文章，现有 `opencode-2-0`（2026-10-12）与 `opencode-reloaded`（2026-09-21） | 正文是逐词 span 的动效排版，需按词还原（见「已知问题」） |
-| Changelog 站 | `opencode.ai/changelog`、`/changelog/<version>` | 逐版发布说明，最早的页面是 v2.2.0 | 版本页有 JSON-LD 日期；只用于核对版本节点 |
+| Changelog 站 | `opencode.ai/changelog`、`/changelog/<version>` | 逐版更新日志 | **不收、不翻译、不分析**（2026-12-16 决定）；不要抓取或更新 |
 | Console | `opencode.ai/console`、`docs/console/*` | 工作区、推理网关、策略、预算、harness 接入 | 同文档；计费与成员管理等操作页不收 |
 | 社区 | Discord、X（`@opencode`） | 公告与讨论 | 不作为资料；公司在 X 上的声明可写进媒体报道的收录说明 |
 
